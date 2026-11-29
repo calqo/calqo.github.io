@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자동차 할부 리스 렌트 비교 계산기 · 현금 vs 할부 | 캘코</title>
+<meta name="description" content="현금·할부·리스·장기렌트로 차를 살 때 처음 낼 돈, 매달 낼 돈, 4년 실제 비용을 한 번에 비교해요.">
+<link rel="canonical" href="https://calqo.kr/car-buy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="자동차 할부 리스 렌트 비교 계산기 · 현금 vs 할부 | 캘코">
+<meta property="og:description" content="현금·할부·리스·장기렌트로 차를 살 때 처음 낼 돈, 매달 낼 돈, 4년 실제 비용을 한 번에 비교해요.">
+<meta property="og:url" content="https://calqo.kr/car-buy/">
+<meta property="og:image" content="https://calqo.kr/assets/og/car-buy.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="자동차 할부 리스 렌트 비교 계산기 · 현금 vs 할부 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="자동차 할부 리스 렌트 비교 계산기 · 현금 vs 할부 | 캘코">
+<meta name="twitter:description" content="현금·할부·리스·장기렌트로 차를 살 때 처음 낼 돈, 매달 낼 돈, 4년 실제 비용을 한 번에 비교해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/car-buy.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car" class=on aria-current=page>자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#car">자동차·교통</a></div>
+    <h1>자동차 사는 방법 비교 계산기 (현금·할부·리스·렌트)</h1>
+    <p class="lead">차값과 타는 기간만 넣으면 현금·할부·리스·장기렌트로 샀을 때 처음 낼 돈, 매달 낼 돈, 놓친 예금 이자와 끝날 때 남는 차 값까지 합친 실제 비용을 비교해요. 할부 금리가 몇 %부터 현금이 이득인지도 알려 드려요.</p>
+    <span class="tag">할부 금리 2026년 11월 · 취득세·자동차세 2026년 기준</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <style>
+      details.cb-more{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+      details.cb-more summary{cursor:pointer;font-weight:600;font-size:14px}
+      details.cb-more .row2{margin-top:10px}
+      .cb-bars{display:flex;flex-direction:column;gap:9px;font-size:13.5px;margin:6px 0 4px}
+      .cb-bars .bar{margin-top:4px;height:12px}
+      .cb-bars .best i{background:var(--accent)}
+      .cb-bars .row{display:flex;justify-content:space-between;gap:8px}
+      .cb-bars .row b{font-variant-numeric:tabular-nums}
+      .cb-grp{font-weight:700;font-size:14px;margin:14px 0 2px;color:var(--ink-2)}
+      </style>
+      <div class="row2">
+        <label for="price">차값 (만원)<input id="price" type="number" inputmode="numeric" min="0" step="10" value="3000"><span class="hint">옵션·할인 반영한 출고가(부가세 포함)</span></label>
+        <label for="n">타는 기간 (계약 기간)<select id="n"><option value="36">3년 (36개월)</option><option value="48" selected>4년 (48개월)</option><option value="60">5년 (60개월)</option></select></label>
+      </div>
+      <div class="row2">
+        <label for="kind">차 종류<select id="kind"><option value="n" selected>일반 승용 (휘발유·경유·하이브리드·LPG)</option><option value="light">경차 (1,000cc 이하)</option><option value="ev">전기·수소차</option></select><span class="hint">취득세 감면이 달라져요</span></label>
+        <label for="cc">배기량 (cc)<input id="cc" type="number" inputmode="numeric" min="0" step="1" value="1999"><span class="hint">자동차세 계산용, 전기차는 비워도 돼요</span></label>
+      </div>
+      <div class="row2">
+        <label for="ins">1년 자동차 보험료 (만원)<input id="ins" type="number" inputmode="numeric" min="0" step="5" value="100"><span class="hint">현금·할부·리스는 내가 따로 내요</span></label>
+        <label for="dep">예금 금리 (연 %)<input id="dep" type="number" inputmode="decimal" min="0" step="0.1" value="3.0"><span class="hint">목돈을 예금에 두면 받을 이자(세금 15.4% 빼고 계산)</span></label>
+      </div>
+      <div class="cb-grp">할부</div>
+      <div class="row2">
+        <label for="down">선수금 (%)<input id="down" type="number" inputmode="numeric" min="0" max="100" step="5" value="20"></label>
+        <label for="irate">할부 금리 (연 %)<input id="irate" type="number" inputmode="decimal" min="0" step="0.1" value="5.5"><span class="hint">캐피탈 표준 48개월 5.5%, 무이자면 0</span></label>
+      </div>
+      <div class="cb-grp">리스 · 장기렌트</div>
+      <div class="row2">
+        <label for="ldep">리스 보증금 (%)<input id="ldep" type="number" inputmode="numeric" min="0" max="100" step="5" value="20"></label>
+        <label for="rdep">렌트 보증금 (%)<input id="rdep" type="number" inputmode="numeric" min="0" max="100" step="5" value="20"></label>
+      </div>
+      <div class="row2">
+        <label for="lq">리스 견적 월 납입금 (원)<input id="lq" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 캘코 어림값"><span class="hint" id="lq-h"></span></label>
+        <label for="rq">렌트 견적 월 납입금 (원)<input id="rq" type="number" inputmode="numeric" min="0" step="1000" placeholder="비우면 캘코 어림값"><span class="hint" id="rq-h"></span></label>
+      </div>
+      <details class="cb-more"><summary>더 자세히 고치기 (잔존가치·금리·부대비용)</summary>
+        <div class="row2">
+          <label for="resid">끝날 때 남는 차 값 (%)<input id="resid" type="number" inputmode="numeric" min="0" max="100" step="1" value="55"><span class="hint">출고가 대비 · 리스·렌트 잔존가치도 이 값</span></label>
+          <label for="extra">등록 부대비용 (만원)<input id="extra" type="number" inputmode="numeric" min="0" step="5" value="30"><span class="hint">공채 할인·번호판·탁송 등</span></label>
+        </div>
+        <div class="row2">
+          <label for="lrate">리스 금리 (연 %)<input id="lrate" type="number" inputmode="decimal" min="0" step="0.1" value="6.0"></label>
+          <label for="rrate">렌트 금리 (연 %)<input id="rrate" type="number" inputmode="decimal" min="0" step="0.1" value="6.5"></label>
+        </div>
+        <p class="hint" style="margin:8px 0 0">리스·렌트는 견적서 월 납입금을 넣으면 금리 대신 그 금액으로 계산해요. 리스는 자동차세 포함·보험 별도, 렌트는 보험·자동차세 포함 금액으로 넣어 주세요.</p>
+      </details>
+      <span class="hint">예시: 쏘나타급 3,000만원 차를 4년 타는 경우예요. 리스·렌트는 4년 뒤 반납, 현금·할부는 4년 뒤 차 값(55%)이 내 재산으로 남아요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>사는 방법 비교 결과 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-best">가장 싼 방법</span><b id="o-min"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="cb-bars" id="o-bars"></div>
+      <div class="lines" id="o-lines"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>이렇게 계산해요</h2>
+    <p>월 납입금만 보면 리스·렌트가 싸 보이고, 현금은 이자가 없어 보여요. 그래서 네 가지를 같은 기준으로 맞췄어요. <b>실제 비용 = 낸 돈 전부 + 그 돈을 예금에 넣었으면 받았을 이자 − 끝날 때 돌려받는 것</b>이에요. 현금·할부는 끝날 때 차가 내 것으로 남고(중고차 값), 리스·렌트는 반납하고 보증금을 돌려받아요.</p>
+    <p>예시(3,000만원 차, 4년, 예금 연 3%)에서는 <b>현금</b>가 실제 비용 2,555만원로 가장 싸고, 두 번째 장기렌트보다 15만원, 가장 비싼 리스보다 273만원 덜 들어요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>예시 (4년)</th><th>처음 낼 돈</th><th>매달 낼 돈</th><th>끝날 때 돌려받는 것</th><th>실제 비용</th></tr></thead>
+      <tbody><tr><td>현금</td><td>3,221만원</td><td>0원</td><td>1,650만원</td><td><b>2,555만원</b></td></tr><tr><td>할부</td><td>821만원</td><td>558,000원</td><td>1,650만원</td><td><b>2,715만원</b></td></tr><tr><td>리스</td><td>600만원</td><td>463,000원</td><td>600만원</td><td><b>2,827만원</b></td></tr><tr><td>장기렌트</td><td>600만원</td><td>497,000원</td><td>600만원</td><td><b>2,570만원</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">현금·할부의 '돌려받는 것'은 4년 뒤 차 값(출고가의 55%, 캘코 가정)이고, 리스·렌트는 보증금이에요. 보험료(1년 100만원)와 자동차세는 현금·할부·리스에 따로 더했어요.</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>네 가지 방법 한눈에</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>현금</th><th>할부</th><th>리스</th><th>장기렌트</th></tr></thead>
+      <tbody>
+        <tr><td>차 주인</td><td>나</td><td>나 (근저당)</td><td>리스사</td><td>렌트사</td></tr>
+        <tr><td>취득세</td><td>7% 내가</td><td>7% 내가</td><td>7% 리스료에 포함</td><td>4% 렌트료에 포함</td></tr>
+        <tr><td>자동차세</td><td>내가 (비영업)</td><td>내가 (비영업)</td><td>리스료에 포함</td><td>렌트료에 포함 (영업용이라 쌈)</td></tr>
+        <tr><td>보험</td><td>내 이름</td><td>내 이름</td><td>내 이름</td><td>렌트사 (경력 안 쌓이는 편)</td></tr>
+        <tr><td>번호판</td><td>일반</td><td>일반</td><td>일반</td><td>하·허·호</td></tr>
+        <tr><td>신용·DSR</td><td>영향 없음</td><td>대출로 잡힘</td><td>상품마다 확인</td><td>상품마다 확인</td></tr>
+        <tr><td>계약 끝나면</td><td>내 차</td><td>내 차</td><td>반납·인수</td><td>반납·인수</td></tr>
+      </tbody>
+    </table></div>
+    </div></details>
+    <details class="sec"><summary><h2>할부 금리가 몇 %면 현금이 이득일까?</h2></summary><div class="sec-b">
+    <p>현금으로 사면 목돈을 예금에 둘 때 받을 이자를 포기해요. 그래서 <b>할부 금리가 예금 이자(세후)보다 낮으면 할부</b>, 높으면 현금이 유리해요. 예시 조건에서 할부 금리만 바꿔 보면 이래요 — 연 2.6%가 갈림길이에요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>할부 금리</th><th>매달 할부금</th><th>현금보다 더 내는 돈</th><th>예금 이자까지 따지면</th></tr></thead>
+      <tbody><tr><td>무이자</td><td>500,000원</td><td>0원</td><td><b>현금보다 133만원 이득</b></td></tr><tr><td>연 2.0%</td><td>521,000원</td><td>99만원</td><td><b>현금보다 29만원 이득</b></td></tr><tr><td>연 3.0%</td><td>531,000원</td><td>150만원</td><td><b>현금보다 25만원 더 들어요</b></td></tr><tr><td>연 4.0%</td><td>542,000원</td><td>201만원</td><td><b>현금보다 79만원 더 들어요</b></td></tr><tr><td>연 5.5%</td><td>558,000원</td><td>279만원</td><td><b>현금보다 161만원 더 들어요</b></td></tr><tr><td>연 7.0%</td><td>575,000원</td><td>359만원</td><td><b>현금보다 244만원 더 들어요</b></td></tr></tbody>
+    </table></div>
+    <p>2026년 11월 현대캐피탈 표준형 할부 금리는 36개월 5.4%, 48개월 5.5%, 60개월 5.6%예요. 카드사 신차 할부는 3%대 후반~4%대가 많고, 제조사 프로모션은 무이자~3%대까지 내려가요(2026년 11월엔 싼타페·팰리세이드 60개월 무이자). 같은 차라도 프로모션 차종인지 먼저 확인해 보세요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>목돈이 있고 오래 탈 거예요:</b> 현금이나 무이자·저금리 할부가 대부분 가장 싸요. 오래 탈수록 리스·렌트의 이자 부담이 커져요.</li>
+      <li><b>몇 년마다 새 차로 바꾸고 싶어요:</b> 리스·렌트는 중고차 팔 걱정 없이 반납하면 돼서 편해요. 편한 대신 실제 비용이 얼마나 더 드는지 이 계산기로 확인하세요.</li>
+      <li><b>사고 이력이 있거나 보험료가 비싸요:</b> 장기렌트는 보험료가 렌트료에 들어 있어서 내 보험료가 비쌀수록 유리해져요. '1년 자동차 보험료'에 내 견적을 넣어 보세요.</li>
+      <li><b>곧 주담대를 받아야 해요:</b> 할부는 DSR에 잡혀서 집 대출 한도가 줄 수 있어요. <a href="/mortgage-limit/">주담대 한도 계산기</a>로 할부 원리금을 넣어 한도를 먼저 확인하세요.</li>
+      <li><b>전기차·하이브리드도 고민 중이에요:</b> 사는 방법보다 연료가 더 큰 차이를 만들 수 있어요. <a href="/car-cost/">내 차 유지비 비교 계산기</a>로 같이 비교해 보세요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <ul>
+      <li>리스·렌트 월 납입금은 캘코 어림값이에요. 회사·신용등급·프로모션·주행거리 약정(보통 연 2만km)·정비 포함 여부에 따라 크게 달라요. 견적서 숫자를 넣으면 정확해져요.</li>
+      <li>약정 주행거리를 넘기거나, 계약 도중에 해지하면 위약금·초과 운행료가 나와요. 반납할 때 흠집·사고 수리비도 따로 낼 수 있어요.</li>
+      <li>끝날 때 남는 차 값(감가)은 1년에 약 14%씩 빠진다고 본 캘코 가정이에요. 인기 차종은 더 많이 남고, 수입차·전기차는 더 빨리 떨어지기도 해요.</li>
+      <li>주유비·정비·주차비·통행료는 네 방법 모두 비슷해서 뺐어요. 전기차 취득세 감면(140만원)은 정부가 2027년부터 70만원으로 줄이는 안을 내서 국회 확정 후 다시 반영할게요.</li>
+      <li>계산 결과는 참고용이에요. 계약 전엔 견적서의 총 납입금, 보증금 반환 조건, 중도 해지 수수료를 꼭 확인하세요.</li>
+    </ul>
+    <p class="hint">기준: 현대캐피탈 모빌리티 할부 표준형 금리(현대자동차 2026년 11월 이벤트 안내), 지방세법 취득세·자동차세 세율, 지방세특례제한법 경차·전기차 감면, 업무용 승용차 비용처리 한도(법인세법·소득세법). 리스·렌트 금리, 잔존가치, 부대비용은 캘코 가정이에요.</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>현금이랑 할부 중에 뭐가 이득이에요?</summary><p>할부 금리와 예금 이자(세후)를 비교하면 돼요. 현금으로 내면 그 돈을 예금에 넣어 받을 이자를 포기하는 셈이라, 예시(3,000만원 차·선수금 20%·4년·예금 연 3%)에서는 할부 금리가 연 2.6% 아래면 할부가, 그보다 높으면 현금이 유리해요. 무이자 할부라면 거의 항상 할부가 이득이에요.</p></details><details><summary>리스와 장기렌트는 뭐가 달라요?</summary><p>둘 다 차 주인은 금융사·렌트사이고 계약이 끝나면 반납하거나 인수해요. 리스는 내 이름으로 보험에 들고 일반 번호판을 달아요. 장기렌트는 보험료·자동차세가 월 렌트료에 들어 있고 &#x27;하·허·호&#x27; 번호판을 달아요. 렌트는 영업용이라 취득세(4%)와 자동차세가 훨씬 싸요.</p></details><details><summary>장기렌트하면 보험 경력이 쌓이나요?</summary><p>장기렌트는 렌트사 이름으로 보험에 들어서 보통 내 보험 경력으로 쌓이지 않아요. 렌트사에서 &#x27;보험 경력 인정 확인서&#x27;를 받으면 다음 보험 가입 때 인정해 주는 보험사도 있어서, 계약 전에 꼭 물어보세요.</p></details><details><summary>할부는 대출로 잡히나요?</summary><p>자동차 할부는 대출 상품이라 신용 정보에 남고 DSR(총부채원리금상환비율) 계산에도 들어가요. 차에 근저당도 설정돼요. 리스·렌트가 대출로 잡히는지는 상품과 금융사마다 달라서 주담대를 앞두고 있다면 상담할 때 꼭 확인하세요.</p></details><details><summary>리스·렌트 월 납입금은 어떻게 계산했어요?</summary><p>차값과 취득세에서 보증금과 계약 끝날 때 남는 차 값(잔존가치)을 빼고, 리스 연 6.0%·렌트 연 6.5% 이자를 붙여 매달 나눈 캘코 어림값이에요. 실제 견적은 회사·신용·프로모션마다 크게 달라서, 견적서를 받았다면 &#x27;견적서 월 납입금&#x27; 칸에 넣어 주세요.</p></details><details><summary>사업자는 뭐가 유리해요?</summary><p>개인사업자·법인은 현금·할부·리스·렌트 모두 업무용 승용차 비용처리 한도가 같아요(감가상각비 연 800만원). 그래서 세금만 보고 리스·렌트를 고를 이유는 크지 않고, 이 계산기의 실제 비용과 관리 편의로 고르면 돼요. 정확한 절세액은 세무사와 확인하세요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "현금이랑 할부 중에 뭐가 이득이에요?", "acceptedAnswer": {"@type": "Answer", "text": "할부 금리와 예금 이자(세후)를 비교하면 돼요. 현금으로 내면 그 돈을 예금에 넣어 받을 이자를 포기하는 셈이라, 예시(3,000만원 차·선수금 20%·4년·예금 연 3%)에서는 할부 금리가 연 2.6% 아래면 할부가, 그보다 높으면 현금이 유리해요. 무이자 할부라면 거의 항상 할부가 이득이에요."}}, {"@type": "Question", "name": "리스와 장기렌트는 뭐가 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 차 주인은 금융사·렌트사이고 계약이 끝나면 반납하거나 인수해요. 리스는 내 이름으로 보험에 들고 일반 번호판을 달아요. 장기렌트는 보험료·자동차세가 월 렌트료에 들어 있고 '하·허·호' 번호판을 달아요. 렌트는 영업용이라 취득세(4%)와 자동차세가 훨씬 싸요."}}, {"@type": "Question", "name": "장기렌트하면 보험 경력이 쌓이나요?", "acceptedAnswer": {"@type": "Answer", "text": "장기렌트는 렌트사 이름으로 보험에 들어서 보통 내 보험 경력으로 쌓이지 않아요. 렌트사에서 '보험 경력 인정 확인서'를 받으면 다음 보험 가입 때 인정해 주는 보험사도 있어서, 계약 전에 꼭 물어보세요."}}, {"@type": "Question", "name": "할부는 대출로 잡히나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동차 할부는 대출 상품이라 신용 정보에 남고 DSR(총부채원리금상환비율) 계산에도 들어가요. 차에 근저당도 설정돼요. 리스·렌트가 대출로 잡히는지는 상품과 금융사마다 달라서 주담대를 앞두고 있다면 상담할 때 꼭 확인하세요."}}, {"@type": "Question", "name": "리스·렌트 월 납입금은 어떻게 계산했어요?", "acceptedAnswer": {"@type": "Answer", "text": "차값과 취득세에서 보증금과 계약 끝날 때 남는 차 값(잔존가치)을 빼고, 리스 연 6.0%·렌트 연 6.5% 이자를 붙여 매달 나눈 캘코 어림값이에요. 실제 견적은 회사·신용·프로모션마다 크게 달라서, 견적서를 받았다면 '견적서 월 납입금' 칸에 넣어 주세요."}}, {"@type": "Question", "name": "사업자는 뭐가 유리해요?", "acceptedAnswer": {"@type": "Answer", "text": "개인사업자·법인은 현금·할부·리스·렌트 모두 업무용 승용차 비용처리 한도가 같아요(감가상각비 연 800만원). 그래서 세금만 보고 리스·렌트를 고를 이유는 크지 않고, 이 계산기의 실제 비용과 관리 편의로 고르면 돼요. 정확한 절세액은 세무사와 확인하세요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-11-29</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/car-cost/" data-k="내 차 유지비 비교 계산기 (전기차·하이브리드) 휘발유·하이브리드·경유·LPG·전기차 한 달 유지비와 5년 총비용, 전기차 본전 시점 비교 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>내 차 유지비 비교 계산기 (전기차·하이브리드)</strong><span>휘발유·하이브리드·경유·LPG·전기차 한 달 유지비와 5년 총비용, 전기차 본전 시점 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-acquisition-tax/" data-k="자동차 취득세 계산기 신차·중고차 취득세와 경차·전기차·다자녀 감면 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차 취득세 계산기</strong><span>신차·중고차 취득세와 경차·전기차·다자녀 감면 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-tax/" data-k="자동차세 계산기 (연납·차령 경감) 1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차세 계산기 (연납·차령 경감)</strong><span>1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const RES={"36": 64, "48": 55, "60": 47},NM={"cash": "현금", "inst": "할부", "lease": "리스", "rent": "장기렌트"},ORD=["cash", "inst", "lease", "rent"];
+const v=id=>Math.max(0,+$(id).value||0);
+const ga=s=>{const c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이':'가'};
+const wa=s=>{const c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'과':'와'};
+function acq(P,k,biz){let t=Math.floor(P/1.1*((biz||k==='light')?.04:.07)/10)*10;if(!biz&&k==='light')t-=Math.min(t,75e4);if(k==='ev')t-=Math.min(t,14e5);return Math.max(0,t)}
+function ctax(cc,k,y,biz){if(biz)return k==='ev'?2e4:cc*(cc<=1600?18:cc<=2500?19:24);const r=k==='ev'?1e5:cc*(cc<=1000?80:cc<=1600?140:200);return r*(1-(y>=3?Math.min(.5,(y-2)*.05):0))*1.3}
+function pmt(pv,fv,rate,n){const i=rate/100/12;if(!i)return (pv-fv)/n;const w=Math.pow(1+i,-n);return (pv-fv*w)*i/(1-w)}
+function model(){
+  const P=v('price')*1e4,n=+$('n').value,Y=n/12,k=$('kind').value,cc=k==='ev'?0:v('cc'),INS=v('ins')*1e4,EX=v('extra')*1e4,rv=P*v('resid')/100;
+  const j=v('dep')*(1-.154)/100/12,fv=(a,t)=>a*Math.pow(1+j,n-t);
+  const tx=[];for(let y=1;y<=Y;y++)tx.push(ctax(cc,k,y,false));const txs=tx.reduce((a,b)=>a+b,0);
+  const own=[],ins=[];for(let y=0;y<Y;y++){own.push([INS+tx[y],12*y]);ins.push([INS,12*y])}
+  const a=acq(P,k,false),ra=acq(P,k,true),R={};
+  const fin=(key,fl,back,first,month,extra)=>{const paid=fl.reduce((s,x)=>s+x[0],0),f=fl.reduce((s,x)=>s+fv(x[0],x[1]),0);R[key]=Object.assign({key,paid,lost:f-paid,back,real:f-back,first,month,mreal:(f-back)/n},extra||{})};
+  const mon=(m)=>{const o=[];for(let t=1;t<=n;t++)o.push([m,t]);return o};
+  fin('cash',[[P+a+EX,0]].concat(own),rv,P+a+EX,0,{acq:a});
+  const d=P*v('down')/100,mi=pmt(P-d,0,v('irate'),n);
+  fin('inst',[[d+a+EX,0]].concat(mon(mi),own),rv,d+a+EX,mi,{acq:a,intr:mi*n-(P-d)});
+  const D=P*v('ldep')/100,lq=v('lq'),ml=lq>0?lq:pmt(P+a+EX-D,rv-D,v('lrate'),n)+txs/n;
+  fin('lease',[[D,0]].concat(mon(ml),ins),D,D,ml,{q:lq>0,est:pmt(P+a+EX-D,rv-D,v('lrate'),n)+txs/n});
+  const Dr=P*v('rdep')/100,rq=v('rq'),est=pmt(P+ra+EX-Dr,rv-Dr,v('rrate'),n)+(INS+ctax(cc,k,1,true))/12,mr=rq>0?rq:est;
+  fin('rent',[[Dr,0]].concat(mon(mr)),Dr,Dr,mr,{q:rq>0,est,racq:ra});
+  R._={n,P,rv,a,ra,txs,INS,j};return R}
+function calc(){
+  const st=$('o-status');
+  if(!(v('price')>0)){st.className='status warn';st.textContent='차값을 넣어 주세요.';$('o-min').textContent='–';$('o-bars').innerHTML='';$('o-lines').innerHTML='';return}
+  const R=model(),M=R._,L=ORD.map(k=>R[k]).sort((a,b)=>a.real-b.real),best=L[0],mx=Math.max(...L.map(x=>x.real)),Y=M.n/12;
+  $('lq-h').textContent=R.lease.q?'견적 금액으로 계산 중':'어림값 월 '+won(Math.round(R.lease.est/1000)*1000)+' (자동차세 포함)';
+  $('rq-h').textContent=R.rent.q?'견적 금액으로 계산 중':'어림값 월 '+won(Math.round(R.rent.est/1000)*1000)+' (보험·세금 포함)';
+  $('o-sub').textContent=man(M.P)+' · '+Y+'년';
+  $('o-best').textContent=Y+'년 실제 비용이 가장 싼 방법: '+NM[best.key];$('o-min').textContent=man(best.real);
+  let msg=NM[best.key]+ga(NM[best.key])+' 두 번째인 '+NM[L[1].key]+'보다 '+man(L[1].real-best.real)+', 가장 비싼 '+NM[L[3].key]+'보다 '+man(L[3].real-best.real)+' 덜 들어요.';
+  const dI=R.inst.real-R.cash.real,after=(v('dep')*(1-.154)).toFixed(2).replace(/\.?0+$/,'');
+  msg+=dI<0?' 할부 금리('+v('irate')+'%)가 예금 세후 이자(약 '+after+'%)를 넘지 않아 현금보다 할부가 '+man(-dI)+' 이득이에요.':' 할부 금리('+v('irate')+'%)가 예금 세후 이자(약 '+after+'%)보다 높아 현금이 할부보다 '+man(dI)+' 싸요.';
+  st.className='status ok';st.textContent=msg;
+  $('o-bars').innerHTML=L.map((x,i)=>'<div class="'+(i===0?'best':'')+'"><div class="row"><span>'+(i===0?'★ ':'')+NM[x.key]+' <small>한 달로 치면 '+man(x.mreal)+'</small></span><b>'+man(x.real)+'</b></div><div class="bar"><i style="width:'+Math.max(2,x.real/mx*100)+'%"></i></div></div>').join('');
+  const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+  const ins='보험 1년 '+man(M.INS);
+  let rows=[];
+  rows.push(line('현금 · 처음 낼 돈',man(R.cash.first),'차값 + 취득세 '+man(M.a)+' + 부대비용 · 그 뒤 '+ins+'·자동차세 따로'));
+  rows.push(line('할부 · 처음 낼 돈',man(R.inst.first),'선수금 '+man(M.P*v('down')/100)+' + 취득세 + 부대비용'));
+  rows.push(line('할부 · 매달 할부금',won(Math.round(R.inst.month)),M.n+'개월 · 이자 합계 '+man(R.inst.intr)+' · '+ins+'·자동차세 따로'));
+  rows.push(line('리스 · 처음 낼 돈',man(R.lease.first),'보증금 (끝나면 돌려받아요)'));
+  rows.push(line('리스 · 매달 리스료',won(Math.round(R.lease.month)),(R.lease.q?'견적 금액':'캘코 어림값')+' · 취득세·자동차세 포함 · '+ins+' 따로'));
+  rows.push(line('장기렌트 · 처음 낼 돈',man(R.rent.first),'보증금 (끝나면 돌려받아요)'));
+  rows.push(line('장기렌트 · 매달 렌트료',won(Math.round(R.rent.month)),(R.rent.q?'견적 금액':'캘코 어림값')+' · 보험·자동차세 포함, 영업용 취득세 '+man(M.ra)));
+  L.forEach(x=>rows.push(line(NM[x.key]+' · '+Y+'년 실제 비용',man(x.real),'낸 돈 '+man(x.paid)+' + 놓친 예금 이자 '+man(x.lost)+' − '+(x.key==='cash'||x.key==='inst'?Y+'년 뒤 차 값 ':'보증금 ')+man(x.back))));
+  rows.push(line('리스·렌트 끝나고 인수하면',man(M.rv),'잔존가치를 내고 차를 가져와요 · 차 값과 같아서 실제 비용은 거의 그대로'));
+  $('o-lines').innerHTML=rows.join('');
+}
+$('n').addEventListener('change',e=>{if(e.isTrusted){$('resid').value=RES[$('n').value];calc()}});
+$('kind').addEventListener('change',()=>{if($('kind').value==='light'&&v('cc')>1000)$('cc').value=998;if($('kind').value!=='light'&&v('cc')<=1000&&$('kind').value!=='ev')$('cc').value=1999;calc()});
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{const D={price:3000,cc:1999,ins:100,dep:3.0,down:20,irate:5.5,ldep:20,rdep:20,resid:55,extra:30,lrate:6.0,rrate:6.5};
+  Object.keys(D).forEach(k=>$(k).value=D[k]);$('n').value='48';$('kind').value='n';$('lq').value='';$('rq').value='';calc()});
+const q0=new URLSearchParams(location.search);if(q0.get('price'))$('price').value=+q0.get('price')||3000;
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+</body>
+</html>
