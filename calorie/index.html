@@ -160,7 +160,7 @@ function calc(){
   const dp=K/day*100,sp=S/SDAY*100,walk=K/pm(4.3);
   $('o-main').textContent=kc(K);$('o-sub').textContent=names.length+'가지 · 몸무게 '+f1(w)+'kg';
   const s=$('o-status');s.className='status '+(dp>=50||sp>100?'warn':'ok');
-  s.textContent='밥 '+f1(K/RICE)+'공기예요. 빠르게 걸어서 쓰려면 '+mins(walk)+' 걸려요.'+(sp>100?' 당류는 하루 기준을 넘었어요.':dp>=50?' 하루 권장 열량의 절반이 넘어요.':'');
+  s.textContent='밥 '+f1(K/RICE)+'공기예요. 빠르게 걸어서 쓰려면 '+mins(walk)+' 걸려요.'+(sp>100?' 당류는 하루 기준을 넘었어요.':dp>=100?' 하루 권장 열량을 넘었어요.':dp>=50?' 하루 권장 열량의 절반이 넘어요.':'');  // v42-1: 100% 넘으면 '넘었어요'로
   $('o-dl').innerHTML='하루 권장 열량('+day.toLocaleString('ko-KR')+'kcal)의 <b>'+Math.round(dp)+'%</b>';$('o-db').style.width=Math.min(100,dp)+'%';
   $('o-sl').innerHTML='하루 당류 기준('+SDAY+'g)의 <b>'+Math.round(sp)+'%</b>';$('o-sb').style.width=Math.min(100,sp)+'%';
   const rows=[line('담은 것',names.length+'가지',names.join(' · ')),line('밥으로 치면',f1(K/RICE)+'공기','쌀밥 1공기 약 '+RICE+'kcal'),
