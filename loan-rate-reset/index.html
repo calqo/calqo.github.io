@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대출 금리 바뀌는 달력 · 영끌 이자 계산기 | 캘코</title>
+<meta name="description" content="주담대·신용대출·마이너스통장 금리가 바뀌는 달과 그달부터 한 달 상환액이 얼마로 느는지 한 번에 계산해요.">
+<link rel="canonical" href="https://calqo.kr/loan-rate-reset/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="대출 금리 바뀌는 달력 · 영끌 이자 계산기 | 캘코">
+<meta property="og:description" content="주담대·신용대출·마이너스통장 금리가 바뀌는 달과 그달부터 한 달 상환액이 얼마로 느는지 한 번에 계산해요.">
+<meta property="og:url" content="https://calqo.kr/loan-rate-reset/">
+<meta property="og:image" content="https://calqo.kr/assets/og/loan-rate-reset.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="대출 금리 바뀌는 달력 · 영끌 이자 계산기 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대출 금리 바뀌는 달력 · 영끌 이자 계산기 | 캘코">
+<meta name="twitter:description" content="주담대·신용대출·마이너스통장 금리가 바뀌는 달과 그달부터 한 달 상환액이 얼마로 느는지 한 번에 계산해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/loan-rate-reset.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#loan">대출·금융</a></div>
+    <h1>대출 금리 바뀌는 달력 (영끌 이자 계산기)</h1>
+    <p class="lead">주담대·신용대출·마이너스통장·전세대출을 한꺼번에 넣으면 대출마다 금리가 바뀌는 달과, 그달부터 한 달에 갚는 돈이 얼마로 늘어나는지 달력으로 보여 드려요. 소득 대비 비율과 어떤 빚부터 갚을지도 알려 드려요.</p>
+    <span class="tag">한국은행 가중평균금리 2026년 10월 · 기준금리 3.25%(2026.11.26) 반영</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <style>
+      .lr-loan{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin:0;display:flex;flex-direction:column;gap:10px}
+      .lr-loan legend{font-weight:700;font-size:14px;padding:0 6px;color:var(--ink-2)}
+      .lr-loan.off{opacity:.55}
+      .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+      @media(max-width:640px){.row3{grid-template-columns:1fr 1fr}.row3>label:first-child{grid-column:1/-1}}
+      details.lr-more summary{cursor:pointer;font-size:13.5px;color:var(--ink-2)}
+      details.lr-more .row2{margin-top:8px}
+      .lr-chart{display:flex;align-items:flex-end;gap:2px;height:120px;margin:10px 0 2px;padding-top:6px}
+      .lr-chart i{flex:1;background:var(--accent-soft);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+      .lr-chart i.up{background:var(--accent)}
+      .lr-ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2)}
+      .lr-ev{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+      .lr-ev .d{flex:0 0 74px;font-weight:700;color:var(--accent)}
+      .lr-ev .x{flex:1}
+      .lr-ev .x small{display:block;color:var(--ink-2)}
+      .lr-ev b{white-space:nowrap}
+      .lr-grp{font-weight:700;font-size:14px;margin:4px 0 0;color:var(--ink-2)}
+      </style>
+      <fieldset class="lr-loan" id="lf1"><legend>대출 1</legend>
+        <div class="row3">
+          <label for="k1">종류<select id="k1"><option value="mort" selected>주담대</option><option value="credit">신용대출</option><option value="minus">마이너스통장</option><option value="jeonse">전세대출</option><option value="etc">기타 대출</option></select></label>
+          <label for="b1">남은 잔액 (만원)<input id="b1" type="number" inputmode="numeric" min="0" step="100" value="40000" placeholder="없으면 비워 두기"></label>
+          <label for="r1">지금 금리 (연 %)<input id="r1" type="number" inputmode="decimal" min="0" step="0.01" value="4.60"></label>
+        </div>
+        <div class="row3">
+          <label for="t1">금리 방식<select id="t1"><option value="var" selected>변동</option><option value="mix">혼합형(고정 후 변동)</option><option value="cyc">주기형(5년마다 다시 고정)</option><option value="fix">고정(만기까지)</option></select></label>
+          <label for="m1"><span id="m1-l">다음 금리 바뀌는 달</span><input id="m1" type="month" data-off="3"></label>
+          <label for="p1">갚는 방식<select id="p1"><option value="amort" selected>원리금균등</option><option value="equal">원금균등</option><option value="bullet">이자만 (만기 일시)</option></select></label>
+        </div>
+        <details class="lr-more"><summary>더 자세히 (남은 기간 · 바뀐 뒤 금리)</summary>
+          <div class="row2">
+            <label for="y1">남은 기간 (년)<input id="y1" type="number" inputmode="decimal" min="0" step="1" value="28"><span class="hint">이자만 내는 대출은 만기 때 연장한다고 봐요</span></label>
+            <label for="a1">바뀐 뒤 금리 (연 %)<input id="a1" type="number" inputmode="decimal" min="0" step="0.01" placeholder="비우면 자동"><span class="hint" id="a1-h"></span></label>
+          </div>
+        </details>
+      </fieldset>
+      <fieldset class="lr-loan" id="lf2"><legend>대출 2</legend>
+        <div class="row3">
+          <label for="k2">종류<select id="k2"><option value="mort">주담대</option><option value="credit" selected>신용대출</option><option value="minus">마이너스통장</option><option value="jeonse">전세대출</option><option value="etc">기타 대출</option></select></label>
+          <label for="b2">남은 잔액 (만원)<input id="b2" type="number" inputmode="numeric" min="0" step="100" value="5000" placeholder="없으면 비워 두기"></label>
+          <label for="r2">지금 금리 (연 %)<input id="r2" type="number" inputmode="decimal" min="0" step="0.01" value="5.80"></label>
+        </div>
+        <div class="row3">
+          <label for="t2">금리 방식<select id="t2"><option value="var" selected>변동</option><option value="mix">혼합형(고정 후 변동)</option><option value="cyc">주기형(5년마다 다시 고정)</option><option value="fix">고정(만기까지)</option></select></label>
+          <label for="m2"><span id="m2-l">다음 금리 바뀌는 달</span><input id="m2" type="month" data-off="5"></label>
+          <label for="p2">갚는 방식<select id="p2"><option value="amort">원리금균등</option><option value="equal">원금균등</option><option value="bullet" selected>이자만 (만기 일시)</option></select></label>
+        </div>
+        <details class="lr-more"><summary>더 자세히 (남은 기간 · 바뀐 뒤 금리)</summary>
+          <div class="row2">
+            <label for="y2">남은 기간 (년)<input id="y2" type="number" inputmode="decimal" min="0" step="1" value="1"><span class="hint">이자만 내는 대출은 만기 때 연장한다고 봐요</span></label>
+            <label for="a2">바뀐 뒤 금리 (연 %)<input id="a2" type="number" inputmode="decimal" min="0" step="0.01" placeholder="비우면 자동"><span class="hint" id="a2-h"></span></label>
+          </div>
+        </details>
+      </fieldset>
+      <fieldset class="lr-loan" id="lf3"><legend>대출 3</legend>
+        <div class="row3">
+          <label for="k3">종류<select id="k3"><option value="mort">주담대</option><option value="credit">신용대출</option><option value="minus" selected>마이너스통장</option><option value="jeonse">전세대출</option><option value="etc">기타 대출</option></select></label>
+          <label for="b3">남은 잔액 (만원)<input id="b3" type="number" inputmode="numeric" min="0" step="100" value="3000" placeholder="없으면 비워 두기"></label>
+          <label for="r3">지금 금리 (연 %)<input id="r3" type="number" inputmode="decimal" min="0" step="0.01" value="6.50"></label>
+        </div>
+        <div class="row3">
+          <label for="t3">금리 방식<select id="t3"><option value="var" selected>변동</option><option value="mix">혼합형(고정 후 변동)</option><option value="cyc">주기형(5년마다 다시 고정)</option><option value="fix">고정(만기까지)</option></select></label>
+          <label for="m3"><span id="m3-l">다음 금리 바뀌는 달</span><input id="m3" type="month" data-off="8"></label>
+          <label for="p3">갚는 방식<select id="p3"><option value="amort">원리금균등</option><option value="equal">원금균등</option><option value="bullet" selected>이자만 (만기 일시)</option></select></label>
+        </div>
+        <details class="lr-more"><summary>더 자세히 (남은 기간 · 바뀐 뒤 금리)</summary>
+          <div class="row2">
+            <label for="y3">남은 기간 (년)<input id="y3" type="number" inputmode="decimal" min="0" step="1" value="1"><span class="hint">이자만 내는 대출은 만기 때 연장한다고 봐요</span></label>
+            <label for="a3">바뀐 뒤 금리 (연 %)<input id="a3" type="number" inputmode="decimal" min="0" step="0.01" placeholder="비우면 자동"><span class="hint" id="a3-h"></span></label>
+          </div>
+        </details>
+      </fieldset>
+      <fieldset class="lr-loan" id="lf4"><legend>대출 4</legend>
+        <div class="row3">
+          <label for="k4">종류<select id="k4"><option value="mort" selected>주담대</option><option value="credit">신용대출</option><option value="minus">마이너스통장</option><option value="jeonse">전세대출</option><option value="etc">기타 대출</option></select></label>
+          <label for="b4">남은 잔액 (만원)<input id="b4" type="number" inputmode="numeric" min="0" step="100" value="" placeholder="없으면 비워 두기"></label>
+          <label for="r4">지금 금리 (연 %)<input id="r4" type="number" inputmode="decimal" min="0" step="0.01" value="4.90"></label>
+        </div>
+        <div class="row3">
+          <label for="t4">금리 방식<select id="t4"><option value="var" selected>변동</option><option value="mix">혼합형(고정 후 변동)</option><option value="cyc">주기형(5년마다 다시 고정)</option><option value="fix">고정(만기까지)</option></select></label>
+          <label for="m4"><span id="m4-l">다음 금리 바뀌는 달</span><input id="m4" type="month" data-off="6"></label>
+          <label for="p4">갚는 방식<select id="p4"><option value="amort" selected>원리금균등</option><option value="equal">원금균등</option><option value="bullet">이자만 (만기 일시)</option></select></label>
+        </div>
+        <details class="lr-more"><summary>더 자세히 (남은 기간 · 바뀐 뒤 금리)</summary>
+          <div class="row2">
+            <label for="y4">남은 기간 (년)<input id="y4" type="number" inputmode="decimal" min="0" step="1" value="30"><span class="hint">이자만 내는 대출은 만기 때 연장한다고 봐요</span></label>
+            <label for="a4">바뀐 뒤 금리 (연 %)<input id="a4" type="number" inputmode="decimal" min="0" step="0.01" placeholder="비우면 자동"><span class="hint" id="a4-h"></span></label>
+          </div>
+        </details>
+      </fieldset>
+      <div class="lr-grp">한꺼번에 보기</div>
+      <div class="row2">
+        <label for="d">앞으로 금리가 바뀔 때 (시나리오)<select id="d"><option value="-0.25">−0.25%p 내려요</option><option value="0">그대로</option><option value="0.25" selected>+0.25%p (11/26 인상분)</option><option value="0.5">+0.5%p</option><option value="0.75">+0.75%p</option><option value="1">+1%p</option></select><span class="hint">변동 대출이 바뀌는 달에 이만큼 붙는다고 봐요</span></label>
+        <label for="inc">연소득 (만원)<input id="inc" type="number" inputmode="numeric" min="0" step="100" value="9000"><span class="hint">세전, 맞벌이면 합쳐서 · 비워도 돼요</span></label>
+      </div>
+      <label for="extra">먼저 갚을 여윳돈 (만원)<input id="extra" type="number" inputmode="numeric" min="0" step="100" value="1000"><span class="hint">성과급·예금 등 · 어느 빚부터 갚을지 알려 드려요</span></label>
+      <span class="hint">예시: 주담대 4억(변동, 3개월 뒤 변경) + 신용대출 5천만원 + 마이너스통장 3천만원을 쓰는 맞벌이 부부예요. 잔액을 비운 대출은 계산에서 빠져요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>내 대출 금리 달력 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-best">지금 한 달 갚는 돈</span><b id="o-min"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="lr-chart" id="o-bars" aria-hidden="true"></div>
+      <div class="lr-ax" id="o-ax"></div>
+      <div id="o-ev"></div>
+      <div class="lines" id="o-lines"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>이렇게 계산해요</h2>
+    <p>같은 날 기준금리가 올라도 <b>내 이자가 오르는 달은 대출마다 달라요.</b> 변동금리 대출은 정해진 변경일(주담대는 보통 6개월마다, 신용대출·마이너스통장은 6개월이나 1년마다)이 와야 그때의 지표금리로 다시 계산되기 때문이에요. 대출을 여러 개 갖고 있으면 몇 달에 한 번씩 계단처럼 상환액이 올라가요.</p>
+    <p>이 계산기는 대출마다 <b>다음 금리 바뀌는 달</b>에 '지금 금리 + 시나리오'(혼합형·주기형은 '지금 새로 받는 평균 금리 + 시나리오')로 금리를 바꾸고, 앞으로 3년 동안 매달 갚는 돈을 다시 계산해요. 원리금균등은 바뀌는 달에 남은 원금·남은 기간으로 월 상환액을 새로 정해요(은행 방식).</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>예시: 대출 3개, 언제 얼마 오를까</h2></summary><div class="sec-b">
+    <p>주담대 4억 원(변동 4.60%, 28년 남음, 3개월 뒤 변경), 신용대출 5,000만원(5.80%, 5개월 뒤 연장), 마이너스통장 3,000만원 사용(6.50%, 8개월 뒤 연장)을 가진 부부가 금리가 0.25%p씩 오른다고 볼 때예요. 지금 한 달 <b>2,523,500원</b>에서 8개월 뒤 <b>2,598,878원</b>이 돼요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>언제</th><th>대출</th><th>금리</th><th>그 대출 월 상환액</th><th>한 달 합계</th></tr></thead>
+      <tbody><tr><td>3개월 뒤</td><td>주담대</td><td>4.60% → 4.85%</td><td>+58,712원</td><td><b>2,582,212원</b></td></tr><tr><td>5개월 뒤</td><td>신용대출</td><td>5.80% → 6.05%</td><td>+10,417원</td><td><b>2,592,628원</b></td></tr><tr><td>8개월 뒤</td><td>마이너스통장</td><td>6.50% → 6.75%</td><td>+6,250원</td><td><b>2,598,878원</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">부부 연소득 9,000만원이면 세전 월소득 7,500,000원의 33.6% → 34.7%를 대출에 쓰는 셈이에요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>금리가 더 오르면? 시나리오별</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>바뀌는 달에 붙는 폭</th><th>지금 한 달</th><th>8개월 뒤 한 달</th><th>늘어나는 돈</th><th>앞으로 1년 더 내는 이자</th></tr></thead>
+      <tbody><tr><td>+0.25%p</td><td>2,523,500원</td><td>2,598,878원</td><td><b>+75,379원</b></td><td>843,642원</td></tr><tr><td>+0.50%p</td><td>2,523,500원</td><td>2,675,056원</td><td><b>+151,556원</b></td><td>1,687,527원</td></tr><tr><td>+0.75%p</td><td>2,523,500원</td><td>2,752,017원</td><td><b>+228,517원</b></td><td>2,531,640원</td></tr><tr><td>+1.00%p</td><td>2,523,500원</td><td>2,829,746원</td><td><b>+306,247원</b></td><td>3,375,966원</td></tr></tbody>
+    </table></div>
+    </div></details>
+    <details class="sec"><summary><h2>대출 종류별 금리가 바뀌는 주기</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>대출</th><th>보통 바뀌는 때</th><th>따라가는 지표</th></tr></thead>
+      <tbody>
+        <tr><td>변동형 주담대</td><td>6개월마다 (3·12개월도 있음)</td><td>코픽스(신규취급액·신잔액)</td></tr>
+        <tr><td>혼합형 주담대</td><td>고정 기간(보통 5년) 끝나는 달부터 변동</td><td>고정 끝난 뒤 코픽스 등</td></tr>
+        <tr><td>주기형 주담대</td><td>5년마다 새 금리로 다시 고정</td><td>금융채 5년물</td></tr>
+        <tr><td>신용대출</td><td>6개월·1년마다, 또는 만기 연장 때</td><td>금융채 6개월·1년물 등</td></tr>
+        <tr><td>마이너스통장</td><td>보통 1년 만기 연장 때</td><td>금융채 6개월·1년물 등</td></tr>
+        <tr><td>전세대출</td><td>3·6개월마다(변동) 또는 2년 연장 때</td><td>코픽스·금융채</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">상품·은행마다 달라요. 내 대출의 정확한 변경일은 은행 앱 대출 상세 화면이나 대출 약정서에서 확인해 주세요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>지금 금리는 어느 정도? (2026년 10월 새로 받은 대출 평균)</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>대출</th><th>평균 금리</th></tr></thead>
+      <tbody>
+        <tr><td>주담대 전체</td><td>연 4.98% (14년 7개월 만에 최고)</td></tr>
+        <tr><td>· 변동형 / 고정형</td><td>연 4.90% / 5.13%</td></tr>
+        <tr><td>전세자금대출</td><td>연 4.63%</td></tr>
+        <tr><td>일반신용대출</td><td>연 6.43%</td></tr>
+        <tr><td>가계대출 전체</td><td>연 5.02%</td></tr>
+      </tbody>
+    </table></div>
+    <p>평균은 평균일 뿐이에요. 11월 17일 기준 5대 은행 6개월 변동형 주담대 금리 상단은 연 6.51%, 5년 고정형 상단은 6.40%까지 올라서, 같은 주담대라도 사람마다 2%p 넘게 차이 나요. 그래서 이 계산기는 평균 대신 <b>내 금리</b>를 넣게 했어요. 변동금리의 기준인 코픽스(신규취급액)는 2026년 10월 3.62%였고, 다음 발표는 12월 15일 전후예요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>혼합형 고정 기간이 곧 끝나요:</b> 금리 방식을 '혼합형'으로 두고 고정 끝나는 달을 넣어 보세요. 예전에 3%대로 받았다면 한 번에 1%p 넘게 오를 수 있어요. <a href="/prepayment-fee/">중도상환수수료 계산기</a>로 갈아타기 비용도 같이 보세요.</li>
+      <li><b>여윳돈이 생겼어요:</b> 바뀐 뒤 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 결과의 '먼저 갚으면 좋은 순서'를 확인하세요.</li>
+      <li><b>마이너스통장으로 주식을 샀어요:</b> 연장할 때 금리가 오르고, 한도가 줄어들 수도 있어요. 연장 달을 넣어 이자가 얼마나 늘지 미리 보세요. 손실 중이라면 <a href="/loss-recovery/">주식 손실 회복 계산기</a>로 본전까지 필요한 상승률도 같이 보세요.</li>
+      <li><b>새로 대출을 받아야 해요:</b> 월 상환액이 늘면 DSR 한도가 줄어요. <a href="/mortgage-limit/">주담대 한도 계산기</a>의 '기존 대출 원리금'에 늘어난 금액을 넣어 보세요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <ul>
+      <li>바뀐 뒤 금리는 '지금 금리 + 시나리오'로 단순하게 가정했어요. 실제로는 바뀌는 날의 지표금리와 내 가산금리·우대금리로 정해져요. 은행 앱에 예상 금리가 나오면 '바뀐 뒤 금리' 칸에 넣어 주세요.</li>
+      <li>한 번 바뀐 금리는 3년 동안 그대로라고 봤어요. 금리가 계속 오르면 다음 변경 때 또 오를 수 있어요.</li>
+      <li>이자만 내는 대출(신용대출·마이너스통장·전세대출)은 만기에 같은 금액으로 연장한다고 가정했어요. 연장이 안 되거나 한도가 줄면 원금을 갚아야 할 수 있어요.</li>
+      <li>중도상환수수료, 연체 이자, 보증료는 넣지 않았어요. 계산 결과는 참고용이고 대출 상품 추천이 아니에요.</li>
+    </ul>
+    <p class="hint">기준: 한국은행 '2026년 10월 금융기관 가중평균금리'(2026. 11. 25., 예금은행 신규취급액), 은행연합회 코픽스 공시(2026. 11. 16.), 한국은행 기준금리 3.25%(2026. 11. 26.), 5대 은행 주담대 금리(2026. 11. 17. 보도).</p>
+    </div></details>
+    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
+    <dl class="terms"><div><dt>금리 방식</dt><dd>변동형은 금리가 수시로 바뀌고, 혼합형은 처음 5년 이상 고정 뒤 변동, 주기형은 5년 이상마다 금리가 바뀌어요. 금리가 오래 고정될수록 스트레스 금리가 작게 붙어요.</dd></div></dl>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>내 대출 금리가 언제 바뀌는지 어디서 봐요?</summary><p>은행 앱의 대출 상세 화면에서 &#x27;금리 변경 주기&#x27;나 &#x27;다음 금리 변경일&#x27;을 볼 수 있어요. 대출 약정서(여신거래 약정서)에도 기준금리 종류(코픽스·금융채 6개월 등)와 변경 주기가 적혀 있어요. 신용대출·마이너스통장은 보통 1년 만기 연장 때 금리를 다시 정해요.</p></details><details><summary>기준금리가 오르면 내 대출은 바로 오르나요?</summary><p>아니요. 변동금리 대출은 정해진 변경일이 와야 그때의 지표금리(코픽스·금융채 금리 등)로 다시 계산돼요. 그래서 같은 날 금리가 올라도 사람마다 이자가 오르는 달이 달라요. 이 계산기는 대출마다 바뀌는 달을 따로 넣어서 &#x27;언제부터 얼마&#x27; 오르는지 보여 드려요.</p></details><details><summary>혼합형은 고정 기간이 끝나면 금리가 얼마가 돼요?</summary><p>보통 고정 기간(주로 5년)이 끝나면 그때의 변동금리로 바뀌어요. 이 계산기는 별도로 넣지 않으면 &#x27;지금 새로 받는 변동형 주담대 평균 금리(2026년 10월 연 4.90%) + 시나리오&#x27;로 계산해요. 예전에 3%대로 받은 혼합형이라면 고정이 끝나는 달에 월 상환액이 크게 뛸 수 있어요.</p></details><details><summary>금리가 바뀌면 월 상환액은 어떻게 다시 계산돼요?</summary><p>원리금균등은 금리가 바뀌는 달에 남은 원금과 남은 기간으로 월 상환액을 새로 계산해요. 원금균등은 매달 갚는 원금은 그대로이고 이자만 바뀌어요. 이자만 내는 대출(신용대출·마이너스통장·전세대출 등)은 잔액 × 금리 ÷ 12가 매달 이자예요.</p></details><details><summary>어떤 빚부터 갚는 게 이득이에요?</summary><p>보통 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 다만 대출받은 지 3년이 안 된 대출은 중도상환수수료가 붙을 수 있어서, 수수료를 뺀 뒤에도 이득인지 확인해야 해요. 마이너스통장은 쓴 금액에만 이자가 붙어서 갚으면 바로 이자가 줄어요.</p></details><details><summary>DSR이랑 이 계산기의 &#x27;소득 대비&#x27;는 같은 건가요?</summary><p>비슷하지만 달라요. 은행 DSR은 마이너스통장을 한도 전체로, 신용대출을 정해진 기간으로 나눠 원금까지 계산해요. 이 계산기는 실제로 매달 나가는 돈을 세전 월소득과 비교한 단순 비율이라, 은행 DSR보다 낮게 나올 수 있어요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "내 대출 금리가 언제 바뀌는지 어디서 봐요?", "acceptedAnswer": {"@type": "Answer", "text": "은행 앱의 대출 상세 화면에서 '금리 변경 주기'나 '다음 금리 변경일'을 볼 수 있어요. 대출 약정서(여신거래 약정서)에도 기준금리 종류(코픽스·금융채 6개월 등)와 변경 주기가 적혀 있어요. 신용대출·마이너스통장은 보통 1년 만기 연장 때 금리를 다시 정해요."}}, {"@type": "Question", "name": "기준금리가 오르면 내 대출은 바로 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 변동금리 대출은 정해진 변경일이 와야 그때의 지표금리(코픽스·금융채 금리 등)로 다시 계산돼요. 그래서 같은 날 금리가 올라도 사람마다 이자가 오르는 달이 달라요. 이 계산기는 대출마다 바뀌는 달을 따로 넣어서 '언제부터 얼마' 오르는지 보여 드려요."}}, {"@type": "Question", "name": "혼합형은 고정 기간이 끝나면 금리가 얼마가 돼요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 고정 기간(주로 5년)이 끝나면 그때의 변동금리로 바뀌어요. 이 계산기는 별도로 넣지 않으면 '지금 새로 받는 변동형 주담대 평균 금리(2026년 10월 연 4.90%) + 시나리오'로 계산해요. 예전에 3%대로 받은 혼합형이라면 고정이 끝나는 달에 월 상환액이 크게 뛸 수 있어요."}}, {"@type": "Question", "name": "금리가 바뀌면 월 상환액은 어떻게 다시 계산돼요?", "acceptedAnswer": {"@type": "Answer", "text": "원리금균등은 금리가 바뀌는 달에 남은 원금과 남은 기간으로 월 상환액을 새로 계산해요. 원금균등은 매달 갚는 원금은 그대로이고 이자만 바뀌어요. 이자만 내는 대출(신용대출·마이너스통장·전세대출 등)은 잔액 × 금리 ÷ 12가 매달 이자예요."}}, {"@type": "Question", "name": "어떤 빚부터 갚는 게 이득이에요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 다만 대출받은 지 3년이 안 된 대출은 중도상환수수료가 붙을 수 있어서, 수수료를 뺀 뒤에도 이득인지 확인해야 해요. 마이너스통장은 쓴 금액에만 이자가 붙어서 갚으면 바로 이자가 줄어요."}}, {"@type": "Question", "name": "DSR이랑 이 계산기의 '소득 대비'는 같은 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "비슷하지만 달라요. 은행 DSR은 마이너스통장을 한도 전체로, 신용대출을 정해진 기간으로 나눠 원금까지 계산해요. 이 계산기는 실제로 매달 나가는 돈을 세전 월소득과 비교한 단순 비율이라, 은행 DSR보다 낮게 나올 수 있어요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-11-29</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/loan-interest/" data-k="대출 이자 계산기 원리금균등·원금균등·만기일시 상환 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시 상환 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/prepayment-fee/" data-k="중도상환수수료 계산기 대출을 미리 갚을 때 내는 수수료 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>중도상환수수료 계산기</strong><span>대출을 미리 갚을 때 내는 수수료 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/mortgage-limit/" data-k="주담대 한도 계산기 (DSR·LTV) 스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주담대 한도 계산기 (DSR·LTV)</strong><span>스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const AVG={"mort": {"var": 4.9, "mix": 4.9, "cyc": 5.13, "fix": 5.13}, "credit": {"var": 6.43, "mix": 6.43, "cyc": 6.43, "fix": 6.43}, "minus": {"var": 6.43, "mix": 6.43, "cyc": 6.43, "fix": 6.43}, "jeonse": {"var": 4.63, "mix": 4.63, "cyc": 4.63, "fix": 4.63}, "etc": {"var": 5.02, "mix": 5.02, "cyc": 5.02, "fix": 5.02}},TY={"mort": "주담대", "credit": "신용대출", "minus": "마이너스통장", "jeonse": "전세대출", "etc": "기타 대출"},H=36;
+const v=id=>Math.max(0,+$(id).value||0);
+const ga=s=>{const c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이':'가'};
+const now0=new Date(),B0=now0.getFullYear()*12+now0.getMonth();
+const ym=k=>{const y=Math.floor(k/12),m=k%12+1;return y+'-'+(m<10?'0':'')+m};
+const ymk=s=>{const a=/^(\d{4})-(\d{1,2})/.exec(s||'');return a?(+a[1])*12+(+a[2])-1:null};
+const lab=t=>{const k=B0+t,y=Math.floor(k/12),m=k%12+1;return (y!==now0.getFullYear()?String(y).slice(2)+'년 ':'')+m+'월'};
+const labL=t=>{const k=B0+t;return Math.floor(k/12)+'년 '+(k%12+1)+'월'};
+function fillMonths(force){for(let i=1;i<=4;i++){const e=$('m'+i);if(force||!e.value)e.value=ym(B0+(+e.dataset.off||0))}}
+function loans(){const d=+$('d').value,o=[];
+  for(let i=1;i<=4;i++){const b=v('b'+i);$('lf'+i).classList.toggle('off',!(b>0));
+    const L={i,k:$('k'+i).value,b,r:v('r'+i),t:$('t'+i).value,p:$('p'+i).value,y:v('y'+i)};
+    let t1=ymk($('m'+i).value);t1=t1===null?0:t1-B0;
+    if(t1<0){const c=L.t==='var'?6:6;while(t1<0)t1+=c}
+    L.t1=L.t==='fix'?null:t1;
+    const auto=(L.t==='mix'||L.t==='cyc')?Math.round((AVG[L.k][L.t]+d)*100)/100:Math.round((L.r+d)*100)/100;
+    const a=$('a'+i).value;L.r1=a!==''?Math.max(0,+a):Math.max(0,auto);
+    $('a'+i+'-h').textContent=L.t==='fix'?'고정이라 안 바뀌어요':(a!==''?'직접 넣은 금리로 계산 중':'자동: '+auto.toFixed(2)+'%'+((L.t==='mix'||L.t==='cyc')?' (지금 평균 '+AVG[L.k][L.t].toFixed(2)+'% + 시나리오)':''));
+    $('m'+i+'-l').textContent=L.t==='mix'?'고정 끝나는 달':L.t==='cyc'?'다음 다시 고정하는 달':L.t==='fix'?'금리 안 바뀜':'다음 금리 바뀌는 달';
+    if(b>0)o.push(L)}
+  return o}
+function sim(L,change){const B=L.b*1e4,n=Math.round(L.y*12);let r=L.r,bal=B,nr=n,pm=null;const P=[],I=[];const pe=n>0?B/n:0;
+  for(let t=0;t<H;t++){if(change&&L.t1!==null&&t===L.t1){r=L.r1;pm=null}
+    if(L.p!=='bullet'&&nr<=0){P.push(0);I.push(0);continue}
+    const i=bal*r/1200;let pay;
+    if(L.p==='amort'){if(pm===null){const j=r/1200;pm=j>0?bal*j/(1-Math.pow(1+j,-nr)):bal/nr}pay=pm;bal-=pm-i;nr--}
+    else if(L.p==='equal'){pay=pe+i;bal-=pe;nr--}else pay=i;
+    P.push(pay);I.push(i)}
+  return{P,I}}
+function calc(){
+  const st=$('o-status'),Ls=loans();
+  if(!Ls.length){st.className='status warn';st.textContent='대출 잔액을 하나 이상 넣어 주세요.';$('o-min').textContent='–';['o-bars','o-ax','o-ev','o-lines'].forEach(x=>$(x).innerHTML='');return}
+  const S=Ls.map(L=>sim(L,true)),Bs=Ls.map(L=>sim(L,false));
+  const tot=[],btot=[];for(let t=0;t<H;t++){tot.push(S.reduce((s,x)=>s+x.P[t],0));btot.push(Bs.reduce((s,x)=>s+x.P[t],0))}
+  const ev=[];Ls.forEach((L,j)=>{if(L.t1===null||L.t1>=H||L.r1===L.r)return;ev.push({t:L.t1,L,dp:S[j].P[L.t1]-Bs[j].P[L.t1]})});ev.sort((a,b)=>a.t-b.t);
+  let x12=0;for(let t=0;t<12;t++)x12+=S.reduce((s,x)=>s+x.I[t],0)-Bs.reduce((s,x)=>s+x.I[t],0);
+  const now=tot[0],last=ev.length?ev[ev.length-1].t:0,aft=tot[last],bal=Ls.reduce((s,L)=>s+L.b*1e4,0),inc=v('inc')*1e4/12;
+  $('o-sub').textContent='대출 '+Ls.length+'개 · 잔액 '+man(bal);
+  $('o-min').textContent=won(Math.round(now));
+  let msg;
+  if(!ev.length)msg='앞으로 3년 안에 금리가 바뀌는 대출이 없어요. 한 달 '+won(Math.round(now))+'이 그대로 나가요.';
+  else{const dd=aft-now;msg=labL(ev[0].t)+' '+TY[ev[0].L.k]+'부터 금리가 바뀌어 '+labL(last)+'에는 한 달 '+won(Math.round(aft))+'을 갚아요 ('+(dd>=0?'+':'−')+won(Math.round(Math.abs(dd)))+'). 앞으로 1년 동안 지금 금리 그대로일 때보다 이자를 '+(x12>=0?won(Math.round(x12))+' 더':won(Math.round(-x12))+' 덜')+' 내요.'}
+  if(inc>0)msg+=' 세전 월소득의 '+(now/inc*100).toFixed(1)+'%'+(ev.length?' → '+(aft/inc*100).toFixed(1)+'%':'')+'를 대출에 써요.';
+  st.className='status '+(inc>0&&aft/inc>=.4?'warn':'ok');st.textContent=msg+(inc>0&&aft/inc>=.4?' (40%를 넘으면 은행 DSR 한도에도 걸리기 쉬워요)':'');
+  const show=24,mx=Math.max(...tot.slice(0,show))||1,mn=Math.min(...tot.slice(0,show));
+  $('o-bars').innerHTML=tot.slice(0,show).map((x,t)=>'<i class="'+(x>tot[0]+1?'up':'')+'" style="height:'+Math.max(3,(x-mn*.85)/(mx-mn*.85)*100)+'%" title="'+lab(t)+' '+won(Math.round(x))+'"></i>').join('');
+  $('o-ax').innerHTML='<span>'+lab(0)+'</span><span>'+lab(8)+'</span><span>'+lab(16)+'</span><span>'+lab(23)+'</span>';
+  $('o-ev').innerHTML=ev.map(e=>'<div class="lr-ev"><span class="d">'+lab(e.t)+'</span><span class="x">'+TY[e.L.k]+' '+e.L.r.toFixed(2)+'% → '+e.L.r1.toFixed(2)+'%<small>대출 '+e.L.i+' · 그 대출 월 '+(e.dp>=0?'+':'−')+won(Math.round(Math.abs(e.dp)))+'</small></span><b>한 달 '+won(Math.round(tot[e.t]))+'</b></div>').join('');
+  const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+  let rows=Ls.map((L,j)=>line('대출 '+L.i+' · '+TY[L.k]+' '+man(L.b*1e4),won(Math.round(S[j].P[0])),'지금 '+L.r.toFixed(2)+'%'+(L.t1!==null&&L.t1<H?' → '+labL(L.t1)+' '+L.r1.toFixed(2)+'%, 월 '+won(Math.round(S[j].P[Math.min(H-1,L.t1)]))+'':' · 3년 안에 안 바뀜')+' · '+({amort:'원리금균등',equal:'원금균등',bullet:'이자만'})[L.p]));
+  rows.push(line('지금 한 달 이자만',won(Math.round(S.reduce((s,x)=>s+x.I[0],0))),'월 상환액 중 원금을 뺀 이자'));
+  rows.push(line('앞으로 1년 이자 합계',won(Math.round(S.reduce((s,x)=>s+x.I.slice(0,12).reduce((a,b)=>a+b,0),0))),'금리 그대로면 '+won(Math.round(Bs.reduce((s,x)=>s+x.I.slice(0,12).reduce((a,b)=>a+b,0),0)))));
+  const ord=Ls.slice().sort((a,b)=>b.r1-a.r1||b.r-a.r),top=ord[0],X=Math.min(v('extra')*1e4,top.b*1e4);
+  rows.push(line('먼저 갚으면 좋은 순서',ord.map(L=>TY[L.k]+'('+Math.max(L.r,L.r1).toFixed(2)+'%)').join(' → '),'바뀐 뒤 금리가 높은 순서 · 3년 안 된 대출은 중도상환수수료 확인'));
+  if(X>0)rows.push(line('여윳돈 '+man(X)+'을 '+TY[top.k]+'에 먼저 갚으면',('1년 이자 약 '+won(Math.round(X*Math.max(top.r,top.r1)/100))+' 줄어요'),'금리 '+Math.max(top.r,top.r1).toFixed(2)+'% 기준 · 중도상환수수료 빼기 전'));
+  $('o-lines').innerHTML=rows.join('');
+}
+document.querySelectorAll('form.panel select[id^="k"]').forEach(e=>e.addEventListener('change',ev=>{if(!ev.isTrusted)return;const i=e.id.slice(1),k=e.value;
+  if(k==='credit'||k==='minus'||k==='jeonse'){$('p'+i).value='bullet';$('t'+i).value='var'}else if(k==='mort'){$('p'+i).value='amort'}
+  if(!(v('r'+i)>0))$('r'+i).value=AVG[k].var.toFixed(2);calc()}));
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{const E=[{"k": "mort", "b": 40000, "r": 4.6, "t": "var", "off": 3, "c": 6, "p": "amort", "y": 28}, {"k": "credit", "b": 5000, "r": 5.8, "t": "var", "off": 5, "c": 12, "p": "bullet", "y": 1}, {"k": "minus", "b": 3000, "r": 6.5, "t": "var", "off": 8, "c": 12, "p": "bullet", "y": 1}, {"k": "mort", "b": 0, "r": 4.9, "t": "var", "off": 6, "c": 6, "p": "amort", "y": 30}];
+  E.forEach((L,j)=>{const i=j+1;$('k'+i).value=L.k;$('b'+i).value=L.b||'';$('r'+i).value=L.r.toFixed(2);$('t'+i).value=L.t;$('p'+i).value=L.p;$('y'+i).value=L.y;$('a'+i).value=''});
+  $('d').value='0.25';$('inc').value=9000;$('extra').value=1000;fillMonths(true);calc()});
+fillMonths(false);calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+</body>
+</html>

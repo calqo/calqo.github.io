@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>집 지금 살까 기다릴까 계산기 · 본전 하락률 | 캘코</title>
+<meta name="description" content="기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 넘게 떨어져야 기다린 게 이득인지 계산해요.">
+<link rel="canonical" href="https://calqo.kr/buy-or-wait/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="집 지금 살까 기다릴까 계산기 · 본전 하락률 | 캘코">
+<meta property="og:description" content="기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 넘게 떨어져야 기다린 게 이득인지 계산해요.">
+<meta property="og:url" content="https://calqo.kr/buy-or-wait/">
+<meta property="og:image" content="https://calqo.kr/assets/og/buy-or-wait.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="집 지금 살까 기다릴까 계산기 · 본전 하락률 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="집 지금 살까 기다릴까 계산기 · 본전 하락률 | 캘코">
+<meta name="twitter:description" content="기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 넘게 떨어져야 기다린 게 이득인지 계산해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/buy-or-wait.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home" class=on aria-current=page>부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#home">부동산</a></div>
+    <h1>집 지금 살까 기다릴까 계산기</h1>
+    <p class="lead">사려는 집값과 대출, 지금 사는 전세·월세, 가진 현금을 넣으면 기다리는 동안 드는 이자·세금과 집값이 떨어져 아끼는 돈을 비교해, 집값이 몇 % 넘게 떨어져야 기다린 게 이득인지 본전 선을 계산해요.</p>
+    <span class="tag">주담대·전세대출 금리 2026년 10월 · 취득세·보유세 2026년 기준</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <style>
+      .bw-grp{font-weight:700;font-size:14px;margin:6px 0 0;color:var(--ink-2)}
+      .bw-tbl{width:100%;min-width:0;border-collapse:collapse;font-size:13px;margin:6px 0 4px;table-layout:fixed}
+      .bw-tbl td:nth-child(2),.bw-tbl th:nth-child(2){width:31%}.bw-tbl td:first-child,.bw-tbl th:first-child{width:27%}
+      .bw-tbl td,.bw-tbl th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+      .bw-tbl td:first-child,.bw-tbl th:first-child{text-align:left}
+      .bw-tbl tr.me td{background:var(--accent-soft);font-weight:700}
+      .bw-tbl .w{color:var(--accent);font-weight:700}
+      </style>
+      <div class="bw-grp">사려는 집</div>
+      <div class="row2">
+        <label for="price">집값 (만원)<input id="price" type="number" inputmode="numeric" min="0" step="1000" value="90000"><span class="hint">지금 매매 호가·실거래가</span></label>
+        <label for="loan">주담대 (만원)<input id="loan" type="number" inputmode="numeric" min="0" step="100" value="36000"><span class="hint">서울 등 규제지역 LTV 40%·6억 한도</span></label>
+      </div>
+      <div class="row2">
+        <label for="rate">주담대 금리 (연 %)<input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="4.98"><span class="hint">10월 신규 평균 4.98%</span></label>
+        <label for="term">갚는 기간 (년)<input id="term" type="number" inputmode="numeric" min="1" max="50" step="1" value="30"><span class="hint">원리금균등</span></label>
+      </div>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="first" type="checkbox" style="width:auto"> 생애최초 주택 구입 (취득세 200만원 감면)</label>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="big" type="checkbox" style="width:auto"> 전용 85㎡ 초과 (농특세 0.2%)</label>
+      <div class="bw-grp">지금 사는 집</div>
+      <label for="live">지금 사는 곳<select id="live"><option value="jeonse" selected>전세</option><option value="monthly">월세</option><option value="none">부모님 집 등 (주거비 없음)</option></select></label>
+      <div class="row2">
+        <label for="dep" id="dep-w">보증금 (만원)<input id="dep" type="number" inputmode="numeric" min="0" step="100" value="50000"><span class="hint">집 사면 돌려받아 잔금에 써요</span></label>
+        <label for="jl" id="jl-w">전세대출 (만원)<input id="jl" type="number" inputmode="numeric" min="0" step="100" value="10000"><span class="hint">보증금 돌려받으면 갚아요</span></label>
+      </div>
+      <div class="row2">
+        <label for="jr" id="jr-w">전세대출 금리 (연 %)<input id="jr" type="number" inputmode="decimal" min="0" step="0.01" value="4.63"><span class="hint">10월 신규 평균 4.63%</span></label>
+        <label for="mr" id="mr-w">월세 (만원)<input id="mr" type="number" inputmode="numeric" min="0" step="5" value="0"><span class="hint">관리비 빼고</span></label>
+      </div>
+      <div class="bw-grp">내 현금 · 기다릴 기간</div>
+      <div class="row2">
+        <label for="cash">보증금 말고 가진 현금 (만원)<input id="cash" type="number" inputmode="numeric" min="0" step="100" value="18000"><span class="hint">예금·적금·부모님 지원 등</span></label>
+        <label for="drate">예금 금리 (연 %)<input id="drate" type="number" inputmode="decimal" min="0" step="0.1" value="3.6"><span class="hint">기다리면 받는 이자, 세금 15.4% 빼고 계산</span></label>
+      </div>
+      <div class="row2">
+        <label for="wait">얼마나 기다릴까<select id="wait"><option value="6">6개월</option><option value="12" selected>1년</option><option value="18">1년 6개월</option><option value="24">2년</option></select></label>
+        <label for="chg">그동안 예상 집값 변화 (%)<input id="chg" type="number" inputmode="decimal" min="-90" max="200" step="0.5" value="-5"><span class="hint">떨어질 거라 보면 마이너스</span></label>
+      </div>
+      <label for="hold">1년 보유세 (만원)<input id="hold" type="number" inputmode="numeric" min="0" step="1" placeholder="비우면 자동 계산"><span class="hint" id="hold-h"></span></label>
+      <span class="hint">예시: 서울 9억 아파트를 주담대 3억 6천으로 사려는 전세(5억, 전세대출 1억) 세입자예요. 현금 1억 8천이 있어요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>지금 살까, 기다릴까 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-best">본전 집값 변화</span><b id="o-min"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <table class="bw-tbl" id="o-tbl"></table>
+      <div class="lines" id="o-lines"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>이렇게 계산해요</h2>
+    <p>"집값이 떨어질 것 같은데 기다릴까?"의 답은 <b>얼마나 떨어지느냐</b>와 <b>기다리는 동안 무엇을 덜 내고 더 내느냐</b>에 달려 있어요. 그래서 두 경우를 기다리는 기간이 끝난 날 똑같이 그 집을 가진 상태로 맞춰 비교했어요.</p>
+    <ul>
+      <li><b>지금 사면:</b> 그동안 주담대 이자와 보유세를 내고, 내 돈은 집에 묶여 예금 이자를 못 받아요. 산 집값은 그동안 오르내려요.</li>
+      <li><b>기다리면:</b> 그동안 전세대출 이자(또는 월세)를 내고, 현금은 예금에 넣어 이자를 받아요. 기간이 끝나면 그때 집값으로 사고, 취득세·복비도 그 값으로 내요.</li>
+    </ul>
+    <p>주담대 원금을 갚는 돈은 빚이 줄어드는 것이라 비용에 넣지 않았어요. 그리고 두 쪽 손익이 똑같아지는 집값 변화 폭을 <b>본전 집값 변화율</b>로 보여 드려요.</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>예시: 서울 9억 아파트, 1년 기다리면?</h2></summary><div class="sec-b">
+    <p>집값 9억 원, 주담대 3억 6천만원(연 4.98%, 30년), 전세 보증금 5억(전세대출 1억, 연 4.63%), 현금 1억 8천만원(예금 연 3.6%)인 경우예요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>1년 동안</th><th>지금 사면</th><th>기다리면</th></tr></thead>
+      <tbody>
+        <tr><td>주담대 이자</td><td>1,781만원</td><td>–</td></tr>
+        <tr><td>보유세 (재산세 1년치)</td><td>85만원</td><td>–</td></tr>
+        <tr><td>전세대출 이자</td><td>–</td><td>463만원</td></tr>
+        <tr><td>예금 이자 (세후)</td><td>17만원 (남는 현금)</td><td>548만원</td></tr>
+        <tr><td>취득세·복비·인지세</td><td>3,435만원 (9억 기준)</td><td>그때 집값 기준</td></tr>
+      </tbody>
+    </table></div>
+    <p>집값이 그대로라면 1년 동안 기다린 쪽이 <b>1,933만원</b> 덜 들어요. 대출이 커서 주담대 이자가 전세대출 이자보다 훨씬 크기 때문이에요. 그래서 이 예시의 본전 선은 <b>집값이 그대로여도 기다리는 게 이득, 1년 동안 2.1% 넘게 올라야 지금 사는 게 이득</b>이에요. 같은 1년 동안 원금도 533만원 갚지만, 이건 빚이 줄어드는 것이라 비용이 아니에요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>집값이 이만큼 움직이면</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>1년 뒤 집값 변화</th><th>그때 집값</th><th>누가 이득?</th></tr></thead>
+      <tbody><tr><td>+5%</td><td>9억 4,500만원</td><td><b>지금 산 쪽 2,738만원 이득</b></td></tr><tr><td>+2%</td><td>9억 1,800만원</td><td><b>기다린 쪽 65만원 이득</b></td></tr><tr><td>0%</td><td>9억원</td><td><b>기다린 쪽 1,933만원 이득</b></td></tr><tr><td>−2%</td><td>8억 8,200만원</td><td><b>기다린 쪽 4,006만원 이득</b></td></tr><tr><td>−5%</td><td>8억 5,500만원</td><td><b>기다린 쪽 6,972만원 이득</b></td></tr><tr><td>−10%</td><td>8억 1,000만원</td><td><b>기다린 쪽 1억 1,891만원 이득</b></td></tr><tr><td>−15%</td><td>7억 6,500만원</td><td><b>기다린 쪽 1억 6,780만원 이득</b></td></tr></tbody>
+    </table></div>
+    </div></details>
+    <details class="sec"><summary><h2>오래 기다릴수록 본전 선은?</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>기다리는 기간</th><th>지금 사면 낼 이자·보유세</th><th>기다리면 낼 전세 이자</th><th>현금 이자 차이</th><th>본전 집값 변화</th></tr></thead>
+      <tbody><tr><td>6개월</td><td>936만원</td><td>232만원</td><td>266만원</td><td><b>+1.0%</b></td></tr><tr><td>1년</td><td>1,865만원</td><td>463만원</td><td>531만원</td><td><b>+2.1%</b></td></tr><tr><td>1년 6개월</td><td>2,788만원</td><td>694만원</td><td>797만원</td><td><b>+3.1%</b></td></tr><tr><td>2년</td><td>3,704만원</td><td>926만원</td><td>1,062만원</td><td><b>+4.1%</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">오래 기다릴수록 '그동안 아끼는 비용'이 쌓여 본전 선은 올라가요. 대신 그 기간 동안 집값이 오를 위험도 커져요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>지금 사면, 집값이 떨어질 때 내 몫은?</h2></summary><div class="sec-b">
+    <p>대출을 끼고 사면 집값이 떨어질 때 <b>내 돈(자기자본)은 더 크게 줄어요.</b> 예시처럼 집값의 40%를 대출받으면 내 몫은 5억 4,000만원이고, 집값이 떨어진 만큼 고스란히 내 몫에서 빠져요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>집값 하락</th><th>집값</th><th>내 몫 (집값 − 대출)</th><th>내 몫 변화</th></tr></thead>
+      <tbody><tr><td>−5%</td><td>8억 5,500만원</td><td>4억 9,500만원</td><td><b>−8.3%</b></td></tr><tr><td>−10%</td><td>8억 1,000만원</td><td>4억 5,000만원</td><td><b>−16.7%</b></td></tr><tr><td>−20%</td><td>7억 2,000만원</td><td>3억 6,000만원</td><td><b>−33.3%</b></td></tr><tr><td>−30%</td><td>6억 3,000만원</td><td>2억 7,000만원</td><td><b>−50.0%</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">대출이 집값과 같아지는(깡통) 선은 집값이 60% 떨어질 때예요. LTV가 높을수록 이 선이 가까워져요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>본전 선이 '그대로여도 기다리는 게 이득'으로 나와요:</b> 대출이 크고 금리가 높다는 뜻이에요. 대출을 줄이거나(현금 더 넣기) 금리가 낮은 정책대출이 되는지 <a href="/marriage-loan/">혼인신고 전후 대출 비교</a>·<a href="/mortgage-limit/">주담대 한도 계산기</a>로 확인해 보세요.</li>
+      <li><b>전세 만기가 다가와요:</b> 전세를 다시 구하면 보증금이 오를 수 있어요. 오른 보증금만큼 전세대출이 늘면 '전세대출'에 늘어난 금액을 넣어 다시 계산해 보세요.</li>
+      <li><b>이미 영끌로 산 집이 있어요:</b> 이 계산보다 지금 갚는 대출들의 금리가 언제 오르는지가 더 급할 수 있어요. <a href="/loan-rate-reset/">대출 금리 바뀌는 달력</a>으로 확인해 보세요.</li>
+      <li><b>필요한 현금이 모자라요:</b> 결과에 '현금이 부족해요'가 뜨면 지금은 살 수 없는 조건이에요. <a href="/home-budget/">집 살 때 필요한 돈 계산기</a>로 얼마가 더 필요한지 먼저 보세요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <ul>
+      <li>집값 예측이 아니에요. 몇 % 떨어지면 누가 이득인지 계산하는 도구이고, 매수나 매도를 권하는 게 아니에요.</li>
+      <li>기다리는 동안 대출 금리·규제가 그대로라고 봤어요. 금리가 오르거나 한도가 줄면 기다린 쪽이 불리해질 수 있어요.</li>
+      <li>보유세는 1년치를 기간만큼 나눴어요. 실제 재산세는 6월 1일 집 주인이 1년치를 내서 잔금일에 따라 달라요. 이사비·법무사비·전세 재계약 비용은 두 경우 모두 비슷하다고 보고 뺐어요.</li>
+      <li>서울 등 토지거래허가구역은 실거주 의무가 있고, 대출 한도·LTV는 지역과 주택 수에 따라 달라요. 계약 전에 은행·중개사무소에서 꼭 확인하세요.</li>
+    </ul>
+    <p class="hint">기준: 한국은행 '2026년 10월 금융기관 가중평균금리'(2026. 11. 25., 주담대 4.98%·전세자금대출 4.63%·저축성 수신 3.62%), 지방세법 취득세·재산세, 종합부동산세법, 서울시 중개보수 요율, 인지세법, 국토교통부 2026년 공동주택 공시가격(현실화율 69%).</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>집값이 그대로인데 왜 기다리는 게 이득으로 나와요?</summary><p>지금 사면 그날부터 주담대 이자와 보유세를 내고, 내 돈은 집에 묶여 예금 이자를 못 받아요. 기다리면 그동안 전세대출 이자(또는 월세)만 내요. 요즘처럼 주담대 금리가 전세대출 금리보다 높고 대출이 크면, 집값이 그대로여도 기다리는 쪽 비용이 더 적게 나올 수 있어요. 대신 그만큼 집값이 오르면 바로 역전돼요.</p></details><details><summary>갚은 원금도 비용으로 계산했나요?</summary><p>아니요. 주담대 월 상환액 중 원금은 빚이 줄어드는 것이라 비용이 아니에요. 이자만 비용으로 넣었어요. 그래서 월 상환액이 전세 비용보다 훨씬 커 보여도 실제 비용 차이는 더 작아요.</p></details><details><summary>집값이 얼마나 떨어질지는 어떻게 알아요?</summary><p>아무도 정확히 몰라요. 그래서 이 계산기는 예측 대신 &#x27;몇 % 넘게 떨어져야 기다린 보람이 있는지&#x27; 본전 선을 알려 드려요. 그 숫자가 내가 생각하는 하락 폭보다 크면 지금 사는 쪽, 작으면 기다리는 쪽이 유리한 셈이에요.</p></details><details><summary>기다리는 동안 대출 규제나 금리가 바뀌면요?</summary><p>이 계산은 지금 대출 조건이 기다린 뒤에도 같다고 봤어요. 금리가 더 오르면 기다린 뒤 대출 이자가 늘고, 규제가 바뀌면 대출 한도 자체가 달라질 수 있어요. 대출 한도는 주담대 한도 계산기로, 금리 부담은 대출 금리 바뀌는 달력으로 따로 확인해 보세요.</p></details><details><summary>보유세는 어떻게 계산했어요?</summary><p>공시가격을 시세의 69%(2026년 공동주택 현실화율)로 보고 1세대 1주택 재산세(도시지역분·지방교육세 포함)와 종부세를 계산해 기다리는 기간만큼 나눴어요. 재산세는 실제로는 매년 6월 1일 집 주인이 1년치를 내서, 잔금일에 따라 0원이 될 수도 있어요. 고지서 금액을 알면 &#x27;1년 보유세&#x27; 칸에 넣어 주세요.</p></details><details><summary>전세 만기가 남았는데 지금 살 수 있나요?</summary><p>집을 사도 전세 보증금을 돌려받아야 잔금을 치를 수 있는 경우가 많아요. 서울 등 토지거래허가구역은 실거주 의무가 있어서 전세 만기와 입주 날짜를 맞춰야 해요. 계약 전에 잔금일과 전세 만기를 꼭 맞춰 보세요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "집값이 그대로인데 왜 기다리는 게 이득으로 나와요?", "acceptedAnswer": {"@type": "Answer", "text": "지금 사면 그날부터 주담대 이자와 보유세를 내고, 내 돈은 집에 묶여 예금 이자를 못 받아요. 기다리면 그동안 전세대출 이자(또는 월세)만 내요. 요즘처럼 주담대 금리가 전세대출 금리보다 높고 대출이 크면, 집값이 그대로여도 기다리는 쪽 비용이 더 적게 나올 수 있어요. 대신 그만큼 집값이 오르면 바로 역전돼요."}}, {"@type": "Question", "name": "갚은 원금도 비용으로 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 주담대 월 상환액 중 원금은 빚이 줄어드는 것이라 비용이 아니에요. 이자만 비용으로 넣었어요. 그래서 월 상환액이 전세 비용보다 훨씬 커 보여도 실제 비용 차이는 더 작아요."}}, {"@type": "Question", "name": "집값이 얼마나 떨어질지는 어떻게 알아요?", "acceptedAnswer": {"@type": "Answer", "text": "아무도 정확히 몰라요. 그래서 이 계산기는 예측 대신 '몇 % 넘게 떨어져야 기다린 보람이 있는지' 본전 선을 알려 드려요. 그 숫자가 내가 생각하는 하락 폭보다 크면 지금 사는 쪽, 작으면 기다리는 쪽이 유리한 셈이에요."}}, {"@type": "Question", "name": "기다리는 동안 대출 규제나 금리가 바뀌면요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산은 지금 대출 조건이 기다린 뒤에도 같다고 봤어요. 금리가 더 오르면 기다린 뒤 대출 이자가 늘고, 규제가 바뀌면 대출 한도 자체가 달라질 수 있어요. 대출 한도는 주담대 한도 계산기로, 금리 부담은 대출 금리 바뀌는 달력으로 따로 확인해 보세요."}}, {"@type": "Question", "name": "보유세는 어떻게 계산했어요?", "acceptedAnswer": {"@type": "Answer", "text": "공시가격을 시세의 69%(2026년 공동주택 현실화율)로 보고 1세대 1주택 재산세(도시지역분·지방교육세 포함)와 종부세를 계산해 기다리는 기간만큼 나눴어요. 재산세는 실제로는 매년 6월 1일 집 주인이 1년치를 내서, 잔금일에 따라 0원이 될 수도 있어요. 고지서 금액을 알면 '1년 보유세' 칸에 넣어 주세요."}}, {"@type": "Question", "name": "전세 만기가 남았는데 지금 살 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "집을 사도 전세 보증금을 돌려받아야 잔금을 치를 수 있는 경우가 많아요. 서울 등 토지거래허가구역은 실거주 의무가 있어서 전세 만기와 입주 날짜를 맞춰야 해요. 계약 전에 잔금일과 전세 만기를 꼭 맞춰 보세요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-11-29</p>
+  </article>
+  <a class="hub-link" href="/home-money/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:20px 0 4px;text-decoration:none;color:var(--ink)"><span><b style="color:var(--accent)">집 사기 돈 총정리</b> · 연봉별 주담대 한도, 계약금, 잔금일 세금, 월 상환액까지 순서대로</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/home-budget/" data-k="집 살 때 필요한 돈 계산기 주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 살 때 필요한 돈 계산기</strong><span>주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/mortgage-limit/" data-k="주담대 한도 계산기 (DSR·LTV) 스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주담대 한도 계산기 (DSR·LTV)</strong><span>스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/loan-rate-reset/" data-k="대출 금리 바뀌는 달력 (영끌 이자 계산기) 주담대·신용대출·마통 금리가 언제 바뀌고 그달부터 한 달에 얼마 더 내는지 한 번에 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 금리 바뀌는 달력 (영끌 이자 계산기)</strong><span>주담대·신용대출·마통 금리가 언제 바뀌고 그달부터 한 달에 얼마 더 내는지 한 번에 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const f10=n=>Math.floor(Math.round(n*1000)/10000)*10;
+const PT={ratio:(P,one)=>!one?.6:P<=3e8?.43:P<=6e8?.44:.45,
+  rate(B,sp){if(sp){if(B<=6e7)return B*.0005;if(B<=1.5e8)return 3e4+(B-6e7)*.001;if(B<=3e8)return 12e4+(B-1.5e8)*.002;return 42e4+(B-3e8)*.0035}
+    if(B<=6e7)return B*.001;if(B<=1.5e8)return 6e4+(B-6e7)*.0015;if(B<=3e8)return 19.5e4+(B-1.5e8)*.0025;return 57e4+(B-3e8)*.004},
+  calc(P,one,city){const r=PT.ratio(P,one),B=Math.floor(P*r/1000)*1000,sp=one&&P<=9e8;
+    const prop=f10(PT.rate(B,sp)),urb=city?f10(B*.0014):0,edu=f10(prop*.2),main=prop+urb,split=main>2e5;
+    const jul=split?f10(prop/2)+f10(urb/2)+f10(edu/2):main+edu;
+    return{r,B,sp,prop,urb,edu,total:main+edu,jul,sep:main+edu-jul,split}}};
+const JT={N:[[3e8,.005],[6e8,.007],[12e8,.01],[25e8,.013],[50e8,.015],[94e8,.02],[Infinity,.027]],
+  H:[[3e8,.005],[6e8,.007],[12e8,.01],[25e8,.02],[50e8,.03],[94e8,.04],[Infinity,.05]],
+  prog(B,t){let s=0,lo=0,top=0;for(const[hi,r]of t){if(B>lo){s+=(Math.min(B,hi)-lo)*r;top=r}lo=hi}return[s,top]},
+  calc(P,type,age,hold){const one=type==='one',D=one?12e8:9e8,B=Math.max(0,Math.floor((P-D)*.6/1000)*1000);
+    const heavy=type==='three'&&B>12e8,[s,top]=JT.prog(B,heavy?JT.H:JT.N),raw=f10(s);
+    const pr=PT.ratio(P,one),ded=B?f10(Math.min(PT.rate(Math.floor(P*pr),false),Math.max(0,P-D)*.6*pr*.004)):0;
+    const after=Math.max(0,raw-ded);
+    let cr=0;if(one)cr=Math.min(.8,(age>=70?.4:age>=65?.3:age>=60?.2:0)+(hold>=15?.5:hold>=10?.4:hold>=5?.2:0));
+    const crAmt=f10(after*cr),tax=after-crAmt,agri=f10(tax*.2);
+    return{D,B,heavy,top,raw,ded,cr,crAmt,tax,agri,total:tax+agri}}};
+const CT={per:(k,cc)=>k==='biz'?(cc<=1600?18:cc<=2500?19:24):(cc<=1000?80:cc<=1600?140:200),
+  red:(k,a)=>k==='biz'||a<3?0:Math.min(50,(a-2)*5)/100,
+  calc(k,cc,Y,reg,late){const raw=k==='ev'?1e5:cc*CT.per(k,cc),half=raw/2;
+    const a1=Math.max(1,late?Y-reg:Y-reg+1),a2=Math.max(1,Y-reg+1),r1=CT.red(k,a1),r2=CT.red(k,a2);
+    const h1=f10(half*(1-r1)),h2=f10(half*(1-r2));return{raw,a1,a2,r1,r2,h1,h2,year:h1+h2,lump:h1+h2<=1e5}},
+  pre(c,Y,w,rate){const D=(m,d)=>new Date(Y,m-1,d),dd=(a,b)=>Math.round((b-a)/864e5);
+    const H1=dd(D(1,1),D(7,1)),H2=dd(D(7,1),D(13,1)),st=D(w+1,1);
+    const r1=w<6?dd(st,D(7,1)):0,r2=w<6?H2:dd(st,D(13,1));
+    return f10((c.h1*r1/H1+c.h2*r2/H2)*rate)}};
+const ed=x=>x+f10(x*.3);
+const v=id=>Math.max(0,+$(id).value||0),M=id=>v(id)*1e4;
+const SALE=[[5e7,.006,25e4],[2e8,.005,80e4],[9e8,.004,0],[12e8,.005,0],[15e8,.006,0],[Infinity,.007,0]];
+function stdRate(P){if(P<=6e8)return .01;if(P<=9e8)return Math.round((P/1e8*2/3-3)*10000)/1e6;return .03}
+function fees(P,first,big){const acq=Math.floor(P*stdRate(P)),cut=first&&P<=12e8?Math.min(acq,2e6):0;
+  const tax=acq-cut+Math.floor(acq*.1)+(big?Math.floor(P*.002):0);let fee=0;for(const[l,r,c]of SALE)if(P<l){fee=Math.floor(P*r);if(c)fee=Math.min(fee,c);break}
+  const stamp=P<=1e8?0:P<=1e9?15e4:35e4;return tax+fee+stamp}
+const sgn=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)+'%';
+function model(){
+  const P=M('price'),L=M('loan'),rate=v('rate'),n=Math.max(1,Math.round(v('term')))*12,j=rate/1200,T=+$('wait').value,live=$('live').value;
+  const S=live!=='none'?M('dep'):0,J=live==='jeonse'?M('jl'):0,C=M('cash'),first=$('first').checked,big=$('big').checked,chg=+$('chg').value||0;
+  const G=P*0.69,pt=PT.calc(G,true,true),jt=G>12e8?JT.calc(G,'one',0,0).total:0,auto=pt.total+jt;
+  const hold1=$('hold').value!==''?M('hold'):auto;
+  $('hold-h').textContent=$('hold').value!==''?'직접 넣은 금액으로 계산 중':'자동: '+won(auto)+' (재산세'+(jt?'·종부세':'')+', 공시가격 = 시세 × 69% 가정)';
+  const fA=fees(P,first,big),X=C+S-J+L-P-fA;
+  const pm=j>0?L*j/(1-Math.pow(1+j,-n)):L/n;let bal=L,intA=0;for(let t=0;t<T;t++){const i=bal*j;intA+=i;bal-=pm-i}
+  const taxA=hold1*T/12,dr=v('drate')/100*(1-.154)*T/12,XintA=Math.max(0,X)*dr,CintB=C*dr;
+  const jeon=live==='jeonse'?J*v('jr')/100*T/12:live==='monthly'?M('mr')*T:0,K=intA+taxA-jeon+CintB-XintA;
+  const gain=c=>{const P2=P*(1+c/100);return (P-P2)+(fA-fees(P2,first,big))+K};
+  let lo=-60,hi=60;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(gain(m)>0)lo=m;else hi=m}
+  return{P,L,T,pm,intA,prinA:L-bal,taxA,hold1,fA,X,XintA,CintB,jeon,K,be:(lo+hi)/2,chg,gain,live,J,S,C}}
+function calc(){
+  const live=$('live').value;['dep-w','jl-w','jr-w'].forEach(x=>$(x).style.display=live==='none'||(live==='monthly'&&x!=='dep-w')?'none':'');$('mr-w').style.display=live==='monthly'?'':'none';
+  const st=$('o-status');
+  if(!(v('price')>0)){st.className='status warn';st.textContent='집값을 넣어 주세요.';$('o-min').textContent='–';$('o-tbl').innerHTML='';$('o-lines').innerHTML='';return}
+  const R=model(),T=R.T,be=R.be,g=R.gain(R.chg);
+  $('o-sub').textContent=man(R.P)+' · '+(T%12?T+'개월':T/12+'년')+' 기다리면';
+  $('o-best').textContent='본전 집값 변화 ('+(T%12?T+'개월':T/12+'년')+' 뒤)';
+  $('o-min').textContent=sgn(be);
+  let msg=be<0?'집값이 '+(T%12?T+'개월':T/12+'년')+' 동안 '+Math.abs(be).toFixed(1)+'% 넘게 떨어져야 기다린 게 이득이에요.':'집값이 그대로여도 기다리는 쪽이 '+man(R.gain(0))+' 덜 들어요. '+be.toFixed(1)+'% 넘게 올라야 지금 사는 게 이득이에요.';
+  msg+=' 예상한 대로 '+sgn(R.chg)+' 움직이면 '+(g>=0?'기다린 쪽이 '+man(g):'지금 산 쪽이 '+man(-g))+' 이득이에요.';
+  if(R.X<0){st.className='status warn';msg='지금 사려면 현금이 '+man(-R.X)+' 부족해요(보증금·대출 포함). '+msg}else st.className='status ok';
+  st.textContent=msg;
+  const rows=[5,2,0,-2,-5,-10,-15];if(!rows.includes(R.chg))rows.push(R.chg);rows.sort((a,b)=>b-a);
+  $('o-tbl').innerHTML='<tr><th>'+(T%12?T+'개월':T/12+'년')+' 뒤 집값</th><th></th><th>누가 이득?</th></tr>'+rows.map(c=>{const x=R.gain(c);return '<tr'+(c===R.chg?' class="me"':'')+'><td>'+(c>0?'+':c<0?'−':'')+Math.abs(c)+'%'+(c===R.chg?' 예상':'')+'</td><td>'+man(R.P*(1+c/100))+'</td><td class="'+(x>=0?'w':'')+'">'+(x>=0?'기다리기 +'+man(Math.round(x/1e4)*1e4):'지금 사기 +'+man(Math.round(-x/1e4)*1e4))+'</td></tr>'}).join('');
+  const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+  const lt=T%12?T+'개월':T/12+'년';const out=[];
+  out.push(line('지금 사면 · '+lt+' 주담대 이자',man(R.intA),'월 상환액 '+won(Math.round(R.pm))+' 중 이자만 · 같은 기간 원금 '+man(R.prinA)+' 갚음(비용 아님)'));
+  out.push(line('지금 사면 · 보유세',man(R.taxA),'1년 '+man(R.hold1)+' × '+T+'/12'));
+  out.push(line('지금 사면 · 취득세·복비·인지세',man(R.fA),'기다리면 그때 집값 기준으로 내요'));
+  if(R.X>0)out.push(line('지금 사고 남는 현금',man(R.X),'예금 이자 '+man(R.XintA)+' (세후)'));
+  out.push(line('기다리면 · '+(R.live==='monthly'?'월세':R.live==='jeonse'?'전세대출 이자':'주거비'),man(R.jeon),R.live==='jeonse'?'전세대출 '+man(R.J)+' × '+v('jr')+'%':R.live==='monthly'?'월 '+man(M('mr'))+' × '+T+'개월':'부모님 집 등'));
+  out.push(line('기다리면 · 현금 예금 이자',man(R.CintB),'현금 '+man(R.C)+' × 연 '+v('drate')+'% (세후)'));
+  out.push(line('집값 그대로면 기다린 쪽 차이',(R.K>=0?'+':'−')+man(Math.abs(R.K)),'이자·세금·주거비만 비교'));
+  const eq=R.P+R.fA-R.L;
+  out.push(line('지금 사면 · 대출 비율(LTV)',(R.L/R.P*100).toFixed(1)+'%','집값이 '+(100-R.L/R.P*100).toFixed(0)+'% 떨어지면 대출 = 집값(깡통)'));
+  out.push(line('집값 10% 떨어지면 내 몫',man(R.P*.9-R.L),'지금 '+man(R.P-R.L)+'에서 '+(R.P>R.L?(10/(1-R.L/R.P)).toFixed(1):'–')+'% 줄어요'));
+  $('o-lines').innerHTML=out.join('');
+}
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{const D={price:90000,loan:36000,rate:4.98,term:30,dep:50000,jl:10000,jr:4.63,mr:0,cash:18000,drate:3.6,chg:-5};
+  Object.keys(D).forEach(k=>$(k).value=D[k]);$('live').value='jeonse';$('wait').value='12';$('hold').value='';$('first').checked=false;$('big').checked=false;calc()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+</body>
+</html>
