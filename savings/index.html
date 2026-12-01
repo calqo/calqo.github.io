@@ -67,6 +67,7 @@
         </select></label>
       </div>
       <span class="hint" id="ex-hint">예시: 매달 50만원을 연 3.5% 단리 적금에 1년 넣은 경우예요.</span>
+      <span class="hint">참고: 2026년 10월 은행 예·적금 평균 금리는 연 3.62%예요(한국은행, 신규취급액). 11월 26일 기준금리가 3.25%로 오르면서 예금 금리도 따라 오르는 중이에요.</span>
     </form>
     <section class="panel slip" aria-live="polite">
       <h2><span id="o-h">만기 결과</span> <small id="o-kind"></small></h2>
@@ -82,6 +83,13 @@
         <div class="line g-only" hidden><span>이자 없이 모으면<em>목표 ÷ 개월 수</em></span><b id="o-plain"></b></div>
         <div class="line n-goal"><span>실제 체감 수익률<em id="o-effnote"></em></span><b id="o-eff"></b></div>
       </div>
+      <div class="n-goal">
+        <h3 style="margin:18px 0 6px;font-size:15px">금리가 오르면 이자는? <small style="font-weight:400;color:var(--ink-3)">같은 금액·기간 · 세후</small></h3>
+        <div class="tbl"><table style="min-width:0">
+          <thead><tr><th>금리</th><th>세후 이자</th><th>지금보다</th></tr></thead>
+          <tbody id="o-up"></tbody>
+        </table></div>
+      </div>
       <div class="g-only" hidden>
         <h3 style="margin:18px 0 6px;font-size:15px">목표 금액별 매달 넣을 돈 <small id="g-note" style="font-weight:400;color:var(--ink-3)"></small></h3>
         <div class="tbl"><table style="min-width:0">
@@ -96,6 +104,10 @@
     <h2>목표 금액, 매달 얼마씩 넣어야 할까?</h2>
     <p>위에서 <b>목표 금액 모으기</b>를 누르고 모으고 싶은 금액과 기간을 넣으면, 적금 이자(세후)까지 계산해서 매달 넣어야 할 돈을 거꾸로 알려 드려요. 예를 들어 연 3.5% 단리 적금(일반과세)으로 1년 뒤 1천만원을 만들려면 매달 <b>약 82만원</b>이면 돼요. 이자 없이 모을 때(83만3,334원)보다 매달 1만3천원 정도 덜 넣어도 되는 셈이에요.</p>
     <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>기준금리가 오르면 예금 이자는 얼마나 늘까?</h2></summary><div class="sec-b">
+    <p>한국은행이 2026년 11월 26일 기준금리를 <b>연 3.25%</b>로 올리면서 예·적금 금리도 오르고 있어요. 2026년 10월 은행 예·적금 평균 금리는 연 3.62%였어요. 1천만원을 1년 단리 예금(일반과세)에 맡기면 연 3.62%일 때 세후 이자 306,260원, 0.25%p 오른 3.87%면 327,410원으로 <b>21,150원</b> 더 받아요. 위 결과의 <b>"금리가 오르면 이자는?"</b> 표에서 내 금액으로 바로 비교해 보세요.</p>
+    <p>금리가 오르는 중이라면 기간이 긴 예금에 바로 묶기보다, 짧은 예금으로 나눠 두었다가 만기 때 더 높은 금리로 갈아타는 방법도 있어요. 반대로 금리가 곧 내려갈 것 같다면 지금 금리로 길게 묶어 두는 게 유리해요.</p>
+    </div></details>
     <details class="sec"><summary><h2>적금 이자가 생각보다 적은 이유</h2></summary><div class="sec-b">
     <p>연 4% 적금에 매달 100만원씩 1년을 넣어도, 이자는 1,200만원의 4%인 48만원이 아니라 약 26만원이에요. 첫 달에 넣은 돈은 12개월 동안 이자가 붙지만, 마지막 달에 넣은 돈은 1개월만 붙기 때문이에요. 그래서 적금의 실제 수익률은 <b>표시 금리의 절반 정도</b>예요. 위 결과의 "실제 체감 수익률"이 바로 이 값이에요.</p>
     </div></details>
@@ -127,8 +139,8 @@
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>적금 이자가 생각보다 적은 이유는 뭔가요?</summary><p>매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요.</p></details><details><summary>단리와 월복리는 얼마나 차이 나나요?</summary><p>기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요.</p></details><details><summary>세금을 덜 내는 예적금도 있나요?</summary><p>농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요.</p></details><details><summary>1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?</summary><p>연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 &#x27;목표 금액&#x27; 버튼을 눌러 내 조건으로 계산해 보세요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "적금 이자가 생각보다 적은 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요."}}, {"@type": "Question", "name": "단리와 월복리는 얼마나 차이 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요."}}, {"@type": "Question", "name": "세금을 덜 내는 예적금도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요."}}, {"@type": "Question", "name": "1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 '목표 금액' 버튼을 눌러 내 조건으로 계산해 보세요."}}]}</script>
+    <div class="faq"><details><summary>적금 이자가 생각보다 적은 이유는 뭔가요?</summary><p>매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요.</p></details><details><summary>단리와 월복리는 얼마나 차이 나나요?</summary><p>기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요.</p></details><details><summary>기준금리가 오르면 이미 든 예금 금리도 오르나요?</summary><p>아니요. 이미 가입한 정기예금·적금은 가입할 때 금리가 만기까지 그대로예요. 금리 인상은 새로 가입하는 상품부터 적용돼요. 만기가 얼마 안 남았다면 그대로 두고, 많이 남았다면 중도해지 이율과 새 금리를 비교해 보세요.</p></details><details><summary>세금을 덜 내는 예적금도 있나요?</summary><p>농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요.</p></details><details><summary>1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?</summary><p>연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 &#x27;목표 금액&#x27; 버튼을 눌러 내 조건으로 계산해 보세요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "적금 이자가 생각보다 적은 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요."}}, {"@type": "Question", "name": "단리와 월복리는 얼마나 차이 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요."}}, {"@type": "Question", "name": "기준금리가 오르면 이미 든 예금 금리도 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이미 가입한 정기예금·적금은 가입할 때 금리가 만기까지 그대로예요. 금리 인상은 새로 가입하는 상품부터 적용돼요. 만기가 얼마 안 남았다면 그대로 두고, 많이 남았다면 중도해지 이율과 새 금리를 비교해 보세요."}}, {"@type": "Question", "name": "세금을 덜 내는 예적금도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요."}}, {"@type": "Question", "name": "1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 '목표 금액' 버튼을 눌러 내 조건으로 계산해 보세요."}}]}</script>
     <p class="hint">최종 업데이트: 2026-11-29</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/loan-interest/" data-k="대출 이자 계산기 원리금균등·원금균등·만기일시 상환 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시 상환 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/mortgage-limit/" data-k="주담대 한도 계산기 (DSR·LTV) 스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주담대 한도 계산기 (DSR·LTV)</strong><span>스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/marriage-loan/" data-k="혼인신고 전후 대출 비교 계산기 혼인신고 전·후 디딤돌·신생아 특례·보금자리론·주담대 한도와 주택 수 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>혼인신고 전후 대출 비교 계산기</strong><span>혼인신고 전·후 디딤돌·신생아 특례·보금자리론·주담대 한도와 주택 수 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -165,6 +177,9 @@ function calc(){
   $('o-total').textContent=won(x.total);$('o-prin').textContent=won(x.prin);$('o-int').textContent='+ '+won(x.int);
   $('o-tax').textContent='− '+won(x.tax);$('o-net').textContent='+ '+won(x.net);
   $('o-eff').textContent='연 '+eff.toFixed(2)+'%';$('o-effnote').textContent=dep?'세후 이자 ÷ 원금, 1년 기준':'넣은 돈 전체를 처음부터 맡겼다고 볼 때';
+  let up='';[0,0.25,0.5,1].forEach(d=>{const y=run(P,n,(r*100+d)/1200,comp,tr,dep),rt=+(r*100+d).toFixed(2);
+    up+=d?`<tr><td>연 ${rt}%<br><small>+${d}%p</small></td><td>+ ${won(y.net)}</td><td>+ ${won(y.net-x.net)}</td></tr>`:`<tr style="font-weight:700"><td>지금 연 ${rt}%</td><td>+ ${won(y.net)}</td><td>–</td></tr>`});
+  $('o-up').innerHTML=up;
   $('o-status').textContent=!dep?`매달 ${man(P)}씩 ${n}개월 넣으면 세후 이자 ${won(x.net)}을 받아요. 적금은 표시 금리 ${(r*100).toFixed(2)}%의 절반 정도가 실제 수익률이에요.`:`${man(P)}을 ${n}개월 맡기면 세후 이자 ${won(x.net)}을 받아요.`;
 }
 const hints={dep:'예시: 1천만원을 연 3.5% 단리 예금에 1년 맡긴 경우예요.',ins:'예시: 매달 50만원을 연 3.5% 단리 적금에 1년 넣은 경우예요.',goal:'예시: 1년 뒤 1천만원을 연 3.5% 단리 적금으로 모으는 경우예요.'};
