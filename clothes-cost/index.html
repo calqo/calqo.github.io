@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>옷값 본전 계산기 · 한 번 입을 때 얼마? | 캘코</title>
+<meta name="description" content="옷값과 입는 횟수로 한 번 입을 때 값을 계산하고, 싼 옷과 비싼 옷 중 어느 쪽이 본전인지 비교해요.">
+<link rel="canonical" href="https://calqo.kr/clothes-cost/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="옷값 본전 계산기 · 한 번 입을 때 얼마? | 캘코">
+<meta property="og:description" content="옷값과 입는 횟수로 한 번 입을 때 값을 계산하고, 싼 옷과 비싼 옷 중 어느 쪽이 본전인지 비교해요.">
+<meta property="og:url" content="https://calqo.kr/clothes-cost/">
+<meta property="og:image" content="https://calqo.kr/assets/og/clothes-cost.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="옷값 본전 계산기 · 한 번 입을 때 얼마? | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="옷값 본전 계산기 · 한 번 입을 때 얼마? | 캘코">
+<meta name="twitter:description" content="옷값과 입는 횟수로 한 번 입을 때 값을 계산하고, 싼 옷과 비싼 옷 중 어느 쪽이 본전인지 비교해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/clothes-cost.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life" class=on aria-current=page>생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#life">생활·날짜</a></div>
+    <h1>옷값 본전 계산기 (한 번 입을 때 얼마?)</h1>
+    <p class="lead">옷값과 입는 횟수를 넣으면 한 번 입을 때 얼마인지 계산해요. 싼 옷과 비싼 옷 중 어느 쪽이 1회당 더 싼지, 몇 년 입어야 본전인지도 바로 비교해요.</p>
+    <span class="tag">옷값 ÷ 입는 횟수 · 1회당 가격 비교</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <div class="row2">
+        <label for="pw">일주일에 몇 번 입어요<input id="pw" type="number" inputmode="decimal" min="0.1" max="7" step="0.5" value="3"></label>
+        <label for="mo">1년에 몇 달 입어요<input id="mo" type="number" inputmode="numeric" min="1" max="12" step="1" value="4"><span class="hint">겨울옷 4 · 여름옷 3 · 사계절 12</span></label>
+      </div>
+      <h3 style="margin:6px 0 0;font-size:15px">옷 A (싼 옷)</h3>
+      <div class="row2">
+        <label for="pa">가격 (원)<input id="pa" type="number" inputmode="numeric" min="0" step="1000" value="99000"></label>
+        <label for="ya">몇 년 입을까<input id="ya" type="number" inputmode="decimal" min="0.1" max="30" step="0.5" value="2"></label>
+      </div>
+      <h3 style="margin:6px 0 0;font-size:15px">옷 B (비싼 옷)</h3>
+      <div class="row2">
+        <label for="pb">가격 (원)<input id="pb" type="number" inputmode="numeric" min="0" step="1000" value="290000"></label>
+        <label for="yb">몇 년 입을까<input id="yb" type="number" inputmode="decimal" min="0.1" max="30" step="0.5" value="6"></label>
+      </div>
+      <label for="goal">한 번에 이 값이면 본전 (원)<input id="goal" type="number" inputmode="numeric" min="100" step="100" value="1000"><span class="hint">'한 번 입을 때 1천원이면 잘 샀다'처럼 내 기준을 넣어요</span></label>
+      <span class="hint">예시: 9만 9천원 패딩을 2년, 29만원 패딩을 6년, 겨울 4개월 동안 주 3번 입는 경우예요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>한 번 입을 때 값 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-lab">옷 A</span><b id="o-main"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="lines" id="o-lines"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>이렇게 계산해요</h2>
+    <p><b>한 번 입을 때 값 = 옷값 ÷ 입는 횟수</b>예요. 입는 횟수는 '일주일에 입는 횟수 × 1년에 입는 달 × 한 달 약 4.3주 × 몇 년'으로 어림해요. 싸게 산 옷도 몇 번 안 입으면 비싸고, 비싼 옷도 오래 입으면 싸져요.</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>이 옷들은 한 번에 얼마일까</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>옷</th><th>입는 횟수</th><th>한 번에</th></tr></thead>
+      <tbody><tr><td>1만9천원 반팔티<br><small>여름 3개월 · 주 2번 · 한 철</small></td><td>26번</td><td><b>731원</b></td></tr><tr><td>3만원 원피스<br><small>결혼식 하객룩으로 딱 한 번</small></td><td>1번</td><td><b>30,000원</b></td></tr><tr><td>5만원 청바지<br><small>1년 내내 · 주 2번 · 3년</small></td><td>312번</td><td><b>160원</b></td></tr><tr><td>9만원 운동화<br><small>1년 내내 · 주 4번 · 2년</small></td><td>416번</td><td><b>216원</b></td></tr><tr><td>39만원 코트<br><small>겨울 4개월 · 주 3번 · 5년</small></td><td>260번</td><td><b>1,500원</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">입는 횟수는 예시로 넣은 값이에요. 내 옷으로 바꿔 넣어 보세요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>숫자로 보는 옷</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>한 사람이 1년에 버리는 옷 6~7kg:</b> 우리나라에서 한 해 버려지는 옷은 30만~35만t 정도예요. 통계상 재활용률은 70% 안팎이지만, 다시 섬유 원료가 되는 비율은 5%에도 못 미친다는 분석이 많아요.</li>
+      <li><b>헌옷 수출 세계 5위:</b> 2022년 우리나라 중고의류 수출액은 3억 5,100만달러로 미국·중국·영국·독일 다음이에요. 대부분 개발도상국으로 가요.</li>
+      <li><b>동네 옷가게는 줄고 큰 플랫폼은 커져요:</b> 2025년 12월 옷가게 사업자 수는 1년 전보다 4.6% 줄었어요. 같은 해 무신사 매출은 1조 4,679억원으로 역대 최대였어요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>알아 둘 점</h2></summary><div class="sec-b">
+    <ul>
+      <li>세탁비·드라이클리닝·수선비는 넣지 않았어요. 코트처럼 관리비가 많이 드는 옷은 그만큼 더해서 보세요.</li>
+      <li>한 번 입을 때 값이 싸다고 꼭 좋은 건 아니에요. 오래 입을 옷인지, 지금 꼭 필요한지 함께 따져 보세요.</li>
+      <li>안 입는 옷은 버리기 전에 중고 거래나 기부로 다시 입을 사람을 찾아 주는 것도 방법이에요.</li>
+    </ul>
+    <p class="hint">출처: 기후에너지환경부·한국환경산업기술원 폐의류 자료(파이낸셜뉴스 2026.1.23 보도), OEC 중고의류 수출 통계(2022), 국세청 100대 생활업종 통계(2025년 12월), 무신사 2025년 사업보고서(2026.3.31)</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>옷 한 번 입을 때 값은 어떻게 계산해요?</summary><p>옷값을 앞으로 입을 횟수로 나눠요. 9만 9천원짜리 패딩을 겨울 4개월 동안 주 3번, 2년 입으면 약 104번이라 한 번에 952원이에요. 같은 조건에서 29만원짜리 패딩을 6년 입으면 한 번에 929원으로 오히려 더 싸요.</p></details><details><summary>비싼 옷이 싼 옷보다 이득인 기준이 있나요?</summary><p>한 번 입을 때 값이 같아지는 기간을 보면 돼요. 이 계산기는 싼 옷의 1회당 값을 기준으로, 비싼 옷을 몇 년 넘게 입어야 더 싸지는지 바로 알려 드려요.</p></details><details><summary>헌옷수거함에 넣은 옷은 어디로 가요?</summary><p>대부분 선별 업체를 거쳐 해외로 수출돼요. 우리나라는 2022년 중고의류 수출액 3억 5,100만달러로 세계 5위예요(OEC 무역 통계). 통계상 재활용률은 70% 안팎이지만, 다시 섬유 원료가 되는 비율은 5%에도 못 미친다는 분석이 많아요.</p></details><details><summary>한 사람이 1년에 옷을 얼마나 버려요?</summary><p>기후에너지환경부와 한국환경산업기술원 자료로는 한 해 30만~35만t, 한 사람당 연간 6~7kg 정도예요(2026년 1월 보도).</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "옷 한 번 입을 때 값은 어떻게 계산해요?", "acceptedAnswer": {"@type": "Answer", "text": "옷값을 앞으로 입을 횟수로 나눠요. 9만 9천원짜리 패딩을 겨울 4개월 동안 주 3번, 2년 입으면 약 104번이라 한 번에 952원이에요. 같은 조건에서 29만원짜리 패딩을 6년 입으면 한 번에 929원으로 오히려 더 싸요."}}, {"@type": "Question", "name": "비싼 옷이 싼 옷보다 이득인 기준이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번 입을 때 값이 같아지는 기간을 보면 돼요. 이 계산기는 싼 옷의 1회당 값을 기준으로, 비싼 옷을 몇 년 넘게 입어야 더 싸지는지 바로 알려 드려요."}}, {"@type": "Question", "name": "헌옷수거함에 넣은 옷은 어디로 가요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 선별 업체를 거쳐 해외로 수출돼요. 우리나라는 2022년 중고의류 수출액 3억 5,100만달러로 세계 5위예요(OEC 무역 통계). 통계상 재활용률은 70% 안팎이지만, 다시 섬유 원료가 되는 비율은 5%에도 못 미친다는 분석이 많아요."}}, {"@type": "Question", "name": "한 사람이 1년에 옷을 얼마나 버려요?", "acceptedAnswer": {"@type": "Answer", "text": "기후에너지환경부와 한국환경산업기술원 자료로는 한 해 30만~35만t, 한 사람당 연간 6~7kg 정도예요(2026년 1월 보도)."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-05</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/savings/" data-k="예·적금 이자 계산기 세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>예·적금 이자 계산기</strong><span>세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/dutch-pay/" data-k="술값 N빵 계산기 (회식·송년회 차수별 정산) 1·2·3차 금액과 인원, 술 안 마신 사람, 보태 준 돈까지 넣어 사람마다 낼 돈 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>술값 N빵 계산기 (회식·송년회 차수별 정산)</strong><span>1·2·3차 금액과 인원, 술 안 마신 사람, 보태 준 돈까지 넣어 사람마다 낼 돈 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/calorie/" data-k="디저트·술 칼로리 계산기 (밥·운동 환산) 두쫀쿠·붕어빵·카페 음료·소주·치킨 칼로리를 밥 공기·각설탕·걷기 시간으로 환산 생활 건강"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-2.5 2 5 1.5-2.5h2"/></svg></span><span class="ct"><span class="kicker">생활 건강</span><strong>디저트·술 칼로리 계산기 (밥·운동 환산)</strong><span>두쫀쿠·붕어빵·카페 음료·소주·치킨 칼로리를 밥 공기·각설탕·걷기 시간으로 환산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const W=(pw,mo,y)=>Math.max(1,Math.round(pw*mo*52/12*y));
+const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+const n=id=>Math.max(0,+$(id).value||0);
+function calc(){
+  const pw=n('pw')||1,mo=Math.min(12,n('mo')||1),pa=n('pa'),ya=n('ya')||1,pb=n('pb'),yb=n('yb')||1,goal=n('goal')||1000;
+  const wa=W(pw,mo,ya),wb=W(pw,mo,yb),ca=Math.round(pa/wa),cb=Math.round(pb/wb),perYear=pw*mo*52/12;
+  $('o-sub').textContent='주 '+pw+'번 · 1년에 '+mo+'달';
+  $('o-lab').textContent='옷 A · '+wa.toLocaleString('ko-KR')+'번 입으면';$('o-main').textContent=won(ca);
+  const st=$('o-status'),d=Math.abs(ca-cb);
+  if(cb<ca){st.className='status ok';st.textContent='비싼 옷 B가 한 번 입을 때 '+won(d)+' 더 싸요. 옷 B '+won(cb)+' vs 옷 A '+won(ca);}
+  else if(cb>ca){st.className='status warn';st.textContent='싼 옷 A가 한 번 입을 때 '+won(d)+' 더 싸요. 옷 A '+won(ca)+' vs 옷 B '+won(cb);}
+  else{st.className='status ok';st.textContent='두 옷의 한 번 입을 때 값이 '+won(ca)+'으로 같아요.';}
+  const be=ca>0?pb/(ca*perYear):0;
+  const R=[];
+  R.push(line('옷 A 한 번에',won(ca),won(pa)+' ÷ '+wa.toLocaleString('ko-KR')+'번 ('+ya+'년)'));
+  R.push(line('옷 B 한 번에',won(cb),won(pb)+' ÷ '+wb.toLocaleString('ko-KR')+'번 ('+yb+'년)'));
+  if(ca>0)R.push(line('옷 B가 본전 되는 기간',(Math.ceil(be*10)/10)+'년','이보다 오래 입으면 B가 1회당 더 싸요'));
+  R.push(line('한 번 '+won(goal)+' 되려면 · 옷 A',Math.ceil(pa/goal).toLocaleString('ko-KR')+'번','지금 속도로 약 '+(Math.ceil(pa/goal/perYear*10)/10)+'년'));
+  R.push(line('한 번 '+won(goal)+' 되려면 · 옷 B',Math.ceil(pb/goal).toLocaleString('ko-KR')+'번','지금 속도로 약 '+(Math.ceil(pb/goal/perYear*10)/10)+'년'));
+  R.push(line('딱 한 번 입고 버리면',won(pa),'옷 A 기준 · 한 번에 옷값 전부'));
+  $('o-lines').innerHTML=R.join('');
+}
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{$('pw').value='3';$('mo').value='4';$('pa').value='99000';$('ya').value='2';$('pb').value='290000';$('yb').value='6';$('goal').value='1000';calc()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+</body>
+</html>
