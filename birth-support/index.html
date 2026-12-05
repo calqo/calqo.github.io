@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 출산지원금 계산기 · 12월생 vs 1월생 | 캘코</title>
+<meta name="description" content="생일·몇째·지역으로 아이맞이지원금·아동기본수당·부모급여를 13세까지 합치고 12월 31일생과 1월 1일생을 비교해요.">
+<link rel="canonical" href="https://calqo.kr/birth-support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="2027 출산지원금 계산기 · 12월생 vs 1월생 | 캘코">
+<meta property="og:description" content="생일·몇째·지역으로 아이맞이지원금·아동기본수당·부모급여를 13세까지 합치고 12월 31일생과 1월 1일생을 비교해요.">
+<meta property="og:url" content="https://calqo.kr/birth-support/">
+<meta property="og:image" content="https://calqo.kr/assets/og/birth-support.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 출산지원금 계산기 · 12월생 vs 1월생 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 출산지원금 계산기 · 12월생 vs 1월생 | 캘코">
+<meta name="twitter:description" content="생일·몇째·지역으로 아이맞이지원금·아동기본수당·부모급여를 13세까지 합치고 12월 31일생과 1월 1일생을 비교해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/birth-support.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life" class=on aria-current=page>생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#life">생활·날짜</a></div>
+    <h1>출산·육아 지원금 계산기 (2027 아이맞이지원금)</h1>
+    <p class="lead">출생일(예정일)·몇째·사는 곳을 넣으면 아이맞이지원금·아동기본수당·부모급여·아동수당까지 13세까지 받는 돈을 합쳐 드려요. 2026년 12월 31일생과 2027년 1월 1일생의 차이도 바로 비교해요.</p>
+    <span class="tag">2026년 12월 2일 국회 통과 2027년 예산 기준</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <label for="bd">아이 생일 (예정일)<input id="bd" type="date" value="2027-01-01" min="2020-01-01" max="2035-12-31"><span class="hint">2027년 1월 1일생부터 새 제도 · 예정일을 넣어도 돼요</span></label>
+      <div class="row2">
+        <label for="ord">몇째 아이<select id="ord"><option value="1" selected>첫째</option><option value="2">둘째</option><option value="3">셋째 이상</option></select></label>
+        <label for="pri">사는 곳<select id="pri"><option value="0" selected>일반 지역</option><option value="1">지방 우대지역</option></select><span class="hint">우대지역(인구감소지역 등) 목록은 확정 후 발표</span></label>
+      </div>
+      <label for="care">0~1세 돌봄<select id="care"><option value="home" selected>집에서 키워요 (가정 보육)</option><option value="dc">어린이집에 보내요</option></select></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="ext" type="checkbox" style="width:auto" checked> 가정 보육 추가 월 30만원 넣기 (정부안 · 세부 지침 대기)</label>
+      <span class="hint">예시: 2027년 1월 1일에 태어난 첫째, 수도권, 집에서 키우는 경우예요. 보건복지부가 비교할 때 쓴 조건과 같아요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>13세까지 받는 돈 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-lab">합계</span><b id="o-main"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="lines" id="o-lines"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>이렇게 계산해요</h2>
+    <p>2026년 12월 2일 국회를 통과한 2027년 예산에서 새 출산·양육 지원이 <b>2027년 1월 1일 출생아부터</b> 적용되도록 바뀌었어요. 그래서 생일이 하루만 달라도 받는 제도가 달라요.</p>
+    <ul>
+      <li><b>2026년 12월 31일생까지 (지금 제도):</b> 첫만남이용권(첫째 200만원·둘째 이상 300만원, 바우처) + 부모급여(0세 월 100만원·1세 월 50만원) + 아동수당(월 10만원, 0~12세)</li>
+      <li><b>2027년 1월 1일생부터 (새 제도):</b> 아이맞이지원금(첫째 1,000만원·둘째 1,200만원·셋째 이상 1,500만원, 지방 우대지역 +500만원, 첫해 네 번 현금) + 아동기본수당(월 20만원, 우대지역 30만원, 0~12세) + 0~1세 가정 보육 추가 월 30만원(정부안)</li>
+    </ul>
+    <p>0세부터 12세까지 156개월을 더했어요. 어린이집에 보내도 부모급여는 일부가 보육료 바우처로 나갈 뿐 받는 돈의 합은 같다고 봤어요.</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>몇째·지역별로 보면 (집에서 키울 때, 13세까지)</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>아이·지역</th><th>12월 31일생</th><th>1월 1일생</th><th>차이</th></tr></thead>
+      <tbody><tr><td>첫째 · 일반 지역</td><td>3,560만원</td><td><b>4,840만원</b></td><td style="color:var(--accent)">+1,280만원</td></tr><tr><td>첫째 · 지방 우대지역</td><td>3,872만원</td><td><b>6,900만원</b></td><td style="color:var(--accent)">+3,028만원</td></tr><tr><td>둘째 · 일반 지역</td><td>3,660만원</td><td><b>5,040만원</b></td><td style="color:var(--accent)">+1,380만원</td></tr><tr><td>둘째 · 지방 우대지역</td><td>3,972만원</td><td><b>7,100만원</b></td><td style="color:var(--accent)">+3,128만원</td></tr><tr><td>셋째 이상 · 일반 지역</td><td>3,660만원</td><td><b>5,340만원</b></td><td style="color:var(--accent)">+1,680만원</td></tr><tr><td>셋째 이상 · 지방 우대지역</td><td>3,972만원</td><td><b>7,400만원</b></td><td style="color:var(--accent)">+3,428만원</td></tr></tbody>
+    </table></div>
+    <p class="hint">보건복지부 비교 계산과 같은 가정이에요 (우대지역 지금 제도 아동수당은 월 12만원으로 봤어요). 어린이집에 보내면 가정 보육 추가 720만원이 빠져요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>알아 둘 점</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>첫해엔 매달 받는 돈이 줄어요:</b> 0세 기준 지금 제도는 한 달에 110만원(부모급여+아동수당), 새 제도는 50만원(아동기본수당+가정 보육 추가)이에요. 대신 아이맞이지원금 1,000만원이 첫해에 네 번 들어와요.</li>
+      <li><b>아동기본수당은 절반이 상품권:</b> 월 20만원 중 10만원은 현금, 10만원은 지역사랑상품권이에요.</li>
+      <li><b>아직 정해지지 않은 것:</b> 이미 태어난 아이의 전환 시기, 가정 보육 추가 지원은 보건복지부 세부 지침이 나와야 확정돼요. 바뀌면 이 계산기를 바로 고칠게요.</li>
+      <li><b>출산일은 건강이 먼저:</b> 예정일이 연말이라도 출산 날짜는 아이와 엄마 건강을 기준으로 의료진과 정하세요.</li>
+      <li>육아휴직 급여는 이 지원금과 따로 받아요. <a href="/parental-leave/">육아휴직 급여 계산기</a>에서 함께 확인하세요.</li>
+    </ul>
+    <p class="hint">출처: 2026년 12월 2일 국회 통과 2027년 예산, 보건복지부 2027년 예산 확정 발표(2026.12.3 보도), 보건복지부 양육지원급여 개편 발표(2026.8.28)</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>12월 31일생과 1월 1일생은 얼마나 차이 나요?</summary><p>보건복지부 계산 방식(첫째·수도권·집에서 키울 때)으로 13세까지 합치면 12월 31일생 3,560만원, 1월 1일생 4,840만원으로 1,280만원 차이예요. 지방 우대지역 첫째는 3,028만원, 셋째는 3,428만원 차이가 나요.</p></details><details><summary>아이맞이지원금은 한 번에 받나요?</summary><p>아니요. 첫째 1,000만원(둘째 1,200만원·셋째 이상 1,500만원)을 출생 후 1년 동안 네 번 나눠 현금으로 받아요. 지금의 첫만남이용권은 국민행복카드 포인트(바우처)예요.</p></details><details><summary>1월 1일생은 무조건 더 받나요?</summary><p>13년을 합치면 더 받지만, 0~1세 때는 매달 받는 돈이 줄어요. 지금 제도는 0세에 부모급여 월 100만원과 아동수당 10만원을 받는데, 새 제도는 아동기본수당 20만원과 가정 보육 추가 30만원(정부안)이에요. 대신 첫해에 아이맞이지원금이 들어와요.</p></details><details><summary>어린이집에 보내면 어떻게 달라져요?</summary><p>새 제도의 0~1세 가정 보육 추가 월 30만원이 빠져요. 그러면 첫째·일반 지역 기준 차이는 560만원로 줄어요. 대신 0~2세 어린이집 보육료 단가가 6% 오르고, 3~5세 어린이집 급·간식비가 새로 생겨요.</p></details><details><summary>이미 태어난 아이도 아동기본수당을 받나요?</summary><p>이미 태어난 아이가 언제 새 수당으로 바뀌는지는 보건복지부 세부 지침이 아직 나오지 않았어요. 바뀌게 되면 12월 31일생과 1월 1일생의 차이도 줄어들어요. 지침이 나오면 이 계산기에 바로 반영할게요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "12월 31일생과 1월 1일생은 얼마나 차이 나요?", "acceptedAnswer": {"@type": "Answer", "text": "보건복지부 계산 방식(첫째·수도권·집에서 키울 때)으로 13세까지 합치면 12월 31일생 3,560만원, 1월 1일생 4,840만원으로 1,280만원 차이예요. 지방 우대지역 첫째는 3,028만원, 셋째는 3,428만원 차이가 나요."}}, {"@type": "Question", "name": "아이맞이지원금은 한 번에 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 첫째 1,000만원(둘째 1,200만원·셋째 이상 1,500만원)을 출생 후 1년 동안 네 번 나눠 현금으로 받아요. 지금의 첫만남이용권은 국민행복카드 포인트(바우처)예요."}}, {"@type": "Question", "name": "1월 1일생은 무조건 더 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "13년을 합치면 더 받지만, 0~1세 때는 매달 받는 돈이 줄어요. 지금 제도는 0세에 부모급여 월 100만원과 아동수당 10만원을 받는데, 새 제도는 아동기본수당 20만원과 가정 보육 추가 30만원(정부안)이에요. 대신 첫해에 아이맞이지원금이 들어와요."}}, {"@type": "Question", "name": "어린이집에 보내면 어떻게 달라져요?", "acceptedAnswer": {"@type": "Answer", "text": "새 제도의 0~1세 가정 보육 추가 월 30만원이 빠져요. 그러면 첫째·일반 지역 기준 차이는 560만원로 줄어요. 대신 0~2세 어린이집 보육료 단가가 6% 오르고, 3~5세 어린이집 급·간식비가 새로 생겨요."}}, {"@type": "Question", "name": "이미 태어난 아이도 아동기본수당을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "이미 태어난 아이가 언제 새 수당으로 바뀌는지는 보건복지부 세부 지침이 아직 나오지 않았어요. 바뀌게 되면 12월 31일생과 1월 1일생의 차이도 줄어들어요. 지침이 나오면 이 계산기에 바로 반영할게요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-05</p>
+  </article>
+  <a class="hub-link" href="/2027/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:20px 0 4px;text-decoration:none;color:var(--ink)"><span><b style="color:var(--accent)">2027 달라지는 돈 총정리</b> · 최저임금, 4대보험, 공휴일, 나이 한눈에</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/parental-leave/" data-k="육아휴직 급여 계산기 2026년 기준 달마다 받는 육아휴직 급여, 6+6 특례 반영 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>육아휴직 급여 계산기</strong><span>2026년 기준 달마다 받는 육아휴직 급여, 6+6 특례 반영</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/wedding/" data-k="축의금 · 결혼 비용 계산기 관계·참석 인원·식대로 적정 축의금, 하객 수로 결혼식 비용과 축의금 수입 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>축의금 · 결혼 비용 계산기</strong><span>관계·참석 인원·식대로 적정 축의금, 하객 수로 결혼식 비용과 축의금 수입 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/age/" data-k="만 나이 계산기 생년월일로 만 나이·띠, 2027년 출생연도별 나이표 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>만 나이 계산기</strong><span>생년월일로 만 나이·띠, 2027년 출생연도별 나이표</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const BO={first:[200,300,300],pg:1800,ac:10,acp:12},BN={first:[1000,1200,1500],fp:500,ab:20,abp:30,home:30},MON=156;
+const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+const M=x=>man(x*10000);
+function sys(isNew,o,p,home,ext){const i=Math.min(Math.max(o,1),3)-1;
+  if(!isNew){const f=BO.first[i],pg=BO.pg,ac=(p?BO.acp:BO.ac)*MON;return{t:f+pg+ac,f,a:pg,m:ac,m0:100+(p?BO.acp:BO.ac),m1:50+(p?BO.acp:BO.ac),m2:(p?BO.acp:BO.ac)}}
+  const f=BN.first[i]+(p?BN.fp:0),hm=home&&ext?BN.home*24:0,ab=(p?BN.abp:BN.ab)*MON,mm=p?BN.abp:BN.ab;
+  return{t:f+hm+ab,f,a:hm,m:ab,m0:mm+(home&&ext?BN.home:0),m1:mm+(home&&ext?BN.home:0),m2:mm}}
+function calc(){
+  const d=$('bd').value||'2027-01-01',isNew=d>='2027-01-01',o=+$('ord').value,p=$('pri').value==='1',home=$('care').value==='home',ext=$('ext').checked;
+  const A=sys(false,o,p,home,ext),B=sys(true,o,p,home,ext),S=isNew?B:A,on=['첫째','둘째','셋째 이상'][o-1];
+  $('o-sub').textContent=(isNew?'새 제도':'지금 제도')+' · '+on+(p?' · 우대지역':'');
+  $('o-lab').textContent=d.replace(/-/g,'.')+'생 · 13세까지 합계';$('o-main').textContent=M(S.t);
+  const st=$('o-status');st.className='status '+(isNew?'ok':'warn');
+  st.textContent=(isNew?'2027년 1월 1일생부터 받는 새 제도예요. ':'2026년 12월 31일생까지 받는 지금 제도예요. ')+'하루 차이 비교: 12월 31일생 '+M(A.t)+' vs 1월 1일생 '+M(B.t)+' → '+(B.t>=A.t?'+':'')+M(B.t-A.t);
+  const R=[];
+  R.push(line(isNew?'아이맞이지원금':'첫만남이용권',M(S.f),isNew?'첫해 네 번 나눠 현금':'국민행복카드 바우처'));
+  R.push(line(isNew?'0~1세 가정 보육 추가':'부모급여',M(S.a),isNew?(home?(ext?'월 30만원 × 24개월 (정부안)':'넣지 않음'):'어린이집 이용 — 해당 없음'):'0세 월 100만원 · 1세 월 50만원'));
+  R.push(line(isNew?'아동기본수당':'아동수당',M(S.m),'월 '+(isNew?(p?BN.abp:BN.ab):(p?BO.acp:BO.ac))+'만원 × 156개월 (0~12세)'+(isNew?' · 절반 상품권':'')));
+  R.push(line('0세 한 달에 받는 돈',M(S.m0),isNew?'아이맞이지원금은 따로':'부모급여 + 아동수당'));
+  R.push(line('1세 한 달',M(S.m1),''));
+  R.push(line('2~12세 한 달',M(S.m2),''));
+  R.push(line(isNew?'12월 31일생이었다면':'1월 1일생이었다면',M(isNew?A.t:B.t),'같은 조건 · 차이 '+(B.t>=A.t?'+':'')+M(B.t-A.t)));
+  $('o-lines').innerHTML=R.join('');
+}
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('care').addEventListener('change',()=>{$('ext').disabled=$('care').value!=='home'});
+$('reset').addEventListener('click',()=>{$('bd').value='2027-01-01';$('ord').value='1';$('pri').value='0';$('care').value='home';$('ext').checked=true;$('ext').disabled=false;calc()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+</body>
+</html>
