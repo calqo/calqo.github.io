@@ -345,6 +345,28 @@ ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fo
 })();
 </script>
 <script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||document.getElementById('ks')||document.getElementById('copy'))return;
+const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
+const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
+row.insertBefore(b,row.firstChild);
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
+b.addEventListener('click',async()=>{const NL=String.fromCharCode(10),u=url();try{history.replaceState(null,'',u)}catch(_){}
+  const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const L=['[캘코 '+h+']'+(s?' '+txt(s):'')];
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))L.push(txt(t.querySelector('span'))+': '+txt(t.querySelector('b')))});
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));if(st)L.push(txt(st));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4);if(ln.length){L.push('');ln.forEach(x=>{const a=x.children[0],v=x.querySelector('b');if(a&&v)L.push('- '+txt(a)+': '+txt(v))})}
+  const m=L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u;
+  const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;setTimeout(()=>msg.textContent='',5000)};
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}});
+})();
+</script>
+<script>
 (function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
 const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
 document.body.appendChild(bar);document.body.classList.add('has-mbar');
