@@ -303,21 +303,43 @@ ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fo
 const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
 const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
 row.insertBefore(b,row.firstChild);
+// v59: 카카오 공유 SDK — 결과 숫자 제목·미리보기 이미지·'결과 보기' 버튼이 있는 카드로 보내요. SDK가 안 되면 예전 방식(공유 창·문구 복사)
+const KEY='f7f7f69141f9b1b7929ec2a96611e8b6';
+const kready=()=>{try{return!!(window.Kakao&&Kakao.isInitialized()&&Kakao.Share)}catch(_){return false}};
+(function(){if(window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}return}
+  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  sc.integrity='sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka';sc.crossOrigin='anonymous';sc.async=true;
+  sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}};document.head.appendChild(sc)})();
 const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
 const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
 function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
   if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
   return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
-b.addEventListener('click',async()=>{const NL=String.fromCharCode(10),u=url();try{history.replaceState(null,'',u)}catch(_){}
-  const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
-  const L=['[캘코 '+h+']'+(s?' '+txt(s):'')];
-  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))L.push(txt(t.querySelector('span'))+': '+txt(t.querySelector('b')))});
-  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));if(st)L.push(txt(st));
-  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4);if(ln.length){L.push('');ln.forEach(x=>{const a=x.children[0],v=x.querySelector('b');if(a&&v)L.push('- '+txt(a)+': '+txt(v))})}
-  const m=L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u;
-  const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;setTimeout(()=>msg.textContent='',5000)};
+function data(){const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const tot=[...slip.querySelectorAll('.total')].filter(vis).map(t=>[txt(t.querySelector('span')),txt(t.querySelector('b'))]);
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4).map(x=>{const a=x.children[0],v=x.querySelector('b');return a&&v?[txt(a),txt(v)]:null}).filter(Boolean);
+  return{h,mode:s?txt(s):'',tot,st:st?txt(st):'',ln}}
+function plain(d,u){const NL=String.fromCharCode(10),L=['[캘코 '+d.h+']'+(d.mode?' '+d.mode:'')];
+  d.tot.forEach(([a,v])=>L.push(a+': '+v));if(d.st)L.push(d.st);if(d.ln.length){L.push('');d.ln.forEach(([a,v])=>L.push('- '+a+': '+v))}
+  return L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u}
+const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',6000)};
+async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
+function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
+  const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
+  const desc=cut([d.h+(d.mode?' · '+d.mode:''),d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:'')].filter(Boolean).join(' — '),90);
+  const link={mobileWebUrl:u,webUrl:u};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
+    buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
+b.addEventListener('click',async()=>{const u=url();try{history.replaceState(null,'',u)}catch(_){}
+  const d=data(),m=plain(d,u);
+  if(kready()){try{card(d,u);
+      if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';
+        const c=msg.querySelector('button');c.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';c.addEventListener('click',()=>copy(m))}
+      return}catch(e){console.error(e)}}
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}});
+  copy(m)});
 })();
 </script>
 <script>
