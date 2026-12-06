@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>N빵 계산기 · 술 안 마신 사람, 쏘는 선배까지 정산 | 캘코</title>
+<meta name="description" content="술 안 마신 사람은 덜, 선배는 정한 금액만, 생일자는 0원. 이름별로 낼 돈을 나누고 카톡으로 결과를 바로 보내요.">
+<link rel="canonical" href="https://calqo.kr/n-split/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="N빵 계산기 · 술 안 마신 사람, 쏘는 선배까지 정산 | 캘코">
+<meta property="og:description" content="술 안 마신 사람은 덜, 선배는 정한 금액만, 생일자는 0원. 이름별로 낼 돈을 나누고 카톡으로 결과를 바로 보내요.">
+<meta property="og:url" content="https://calqo.kr/n-split/">
+<meta property="og:image" content="https://calqo.kr/assets/og/n-split.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="N빵 계산기 · 술 안 마신 사람, 쏘는 선배까지 정산 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="N빵 계산기 · 술 안 마신 사람, 쏘는 선배까지 정산 | 캘코">
+<meta name="twitter:description" content="술 안 마신 사람은 덜, 선배는 정한 금액만, 생일자는 0원. 이름별로 낼 돈을 나누고 카톡으로 결과를 바로 보내요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/n-split.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life" class=on aria-current=page>생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#life">생활·날짜</a></div>
+    <h1>N빵 계산기 (사람별 정산·카톡 공유)</h1>
+    <p class="lead">이름을 넣고 술 마신 사람·안 마신 사람, 정한 금액을 내는 선배, 안 내는 생일자까지 고르면 사람마다 낼 돈을 나눠 드려요. 결과는 카톡으로 바로 보내고, 받은 사람도 같은 결과를 열어 봐요.</p>
+    <span class="tag">송년회·생일·회식 정산용 · 카톡 공유</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <style>.ns-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);gap:6px 8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.ns-row[hidden]{display:none}.ns-row .ns-amt{grid-column:1/-1}.ns-drk{display:flex;flex-direction:row;align-items:center;gap:5px;font-weight:600;font-size:14px;white-space:nowrap;margin:0}.ns-row input[type=text],.ns-row select,.ns-row .ns-amt{padding:10px 11px}.ns-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);gap:8px;font-size:13px;font-weight:700;color:var(--ink-3,#6b7280);margin-top:6px}</style>
+      <div class="row2">
+        <label for="tot">총 결제 금액 (원)<input id="tot" data-warn="10000" type="number" inputmode="numeric" min="0" step="1000" value="360000"><span class="hint">영수증 합계</span></label>
+        <label for="wine">그중 술값 (원)<input id="wine" data-warn="5000" type="number" inputmode="numeric" min="0" step="1000" value="120000"><span class="hint">모르면 0 → 술 상관없이 나눠요</span></label>
+      </div>
+      <div class="row2">
+        <label for="cnt">인원 (명)<input id="cnt" type="number" inputmode="numeric" min="2" max="15" step="1" value="6"><span class="hint">2~15명</span></label>
+        <label for="unit">받을 돈 올림 단위<select id="unit"><option value="10">10원 (딱 맞게)</option><option value="100" selected>100원</option><option value="1000">1,000원</option><option value="5000">5,000원</option></select></label>
+      </div>
+      <div class="ns-head"><span>이름</span><span>술 마심</span><span>내는 방식</span></div>
+      <div id="ns-list">
+        <div class="ns-row" id="r1"><input id="p1n" aria-label="1번 이름" type="text" maxlength="8" placeholder="1번" value="김선배"><label class="ns-drk"><input id="p1d" type="checkbox" checked>술</label><select id="p1m" aria-label="1번 내는 방식"><option value="s">N빵</option><option value="f" selected>정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p1a" data-warn="1000" class="ns-amt" aria-label="1번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="100000" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r2"><input id="p2n" aria-label="2번 이름" type="text" maxlength="8" placeholder="2번" value="지민"><label class="ns-drk"><input id="p2d" type="checkbox" checked>술</label><select id="p2m" aria-label="2번 내는 방식"><option value="s">N빵</option><option value="f">정한 금액 냄</option><option value="z" selected>주인공 0원</option></select><input id="p2a" data-warn="1000" class="ns-amt" aria-label="2번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r3"><input id="p3n" aria-label="3번 이름" type="text" maxlength="8" placeholder="3번" value="민수"><label class="ns-drk"><input id="p3d" type="checkbox">술</label><select id="p3m" aria-label="3번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p3a" data-warn="1000" class="ns-amt" aria-label="3번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r4"><input id="p4n" aria-label="4번 이름" type="text" maxlength="8" placeholder="4번" value="나"><label class="ns-drk"><input id="p4d" type="checkbox" checked>술</label><select id="p4m" aria-label="4번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p4a" data-warn="1000" class="ns-amt" aria-label="4번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r5"><input id="p5n" aria-label="5번 이름" type="text" maxlength="8" placeholder="5번" value="수아"><label class="ns-drk"><input id="p5d" type="checkbox" checked>술</label><select id="p5m" aria-label="5번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p5a" data-warn="1000" class="ns-amt" aria-label="5번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r6"><input id="p6n" aria-label="6번 이름" type="text" maxlength="8" placeholder="6번" value="도윤"><label class="ns-drk"><input id="p6d" type="checkbox" checked>술</label><select id="p6m" aria-label="6번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p6a" data-warn="1000" class="ns-amt" aria-label="6번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r7" hidden><input id="p7n" aria-label="7번 이름" type="text" maxlength="8" placeholder="7번" value=""><label class="ns-drk"><input id="p7d" type="checkbox" checked>술</label><select id="p7m" aria-label="7번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p7a" data-warn="1000" class="ns-amt" aria-label="7번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r8" hidden><input id="p8n" aria-label="8번 이름" type="text" maxlength="8" placeholder="8번" value=""><label class="ns-drk"><input id="p8d" type="checkbox" checked>술</label><select id="p8m" aria-label="8번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p8a" data-warn="1000" class="ns-amt" aria-label="8번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r9" hidden><input id="p9n" aria-label="9번 이름" type="text" maxlength="8" placeholder="9번" value=""><label class="ns-drk"><input id="p9d" type="checkbox" checked>술</label><select id="p9m" aria-label="9번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p9a" data-warn="1000" class="ns-amt" aria-label="9번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r10" hidden><input id="p10n" aria-label="10번 이름" type="text" maxlength="8" placeholder="10번" value=""><label class="ns-drk"><input id="p10d" type="checkbox" checked>술</label><select id="p10m" aria-label="10번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p10a" data-warn="1000" class="ns-amt" aria-label="10번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r11" hidden><input id="p11n" aria-label="11번 이름" type="text" maxlength="8" placeholder="11번" value=""><label class="ns-drk"><input id="p11d" type="checkbox" checked>술</label><select id="p11m" aria-label="11번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p11a" data-warn="1000" class="ns-amt" aria-label="11번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r12" hidden><input id="p12n" aria-label="12번 이름" type="text" maxlength="8" placeholder="12번" value=""><label class="ns-drk"><input id="p12d" type="checkbox" checked>술</label><select id="p12m" aria-label="12번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p12a" data-warn="1000" class="ns-amt" aria-label="12번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r13" hidden><input id="p13n" aria-label="13번 이름" type="text" maxlength="8" placeholder="13번" value=""><label class="ns-drk"><input id="p13d" type="checkbox" checked>술</label><select id="p13m" aria-label="13번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p13a" data-warn="1000" class="ns-amt" aria-label="13번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r14" hidden><input id="p14n" aria-label="14번 이름" type="text" maxlength="8" placeholder="14번" value=""><label class="ns-drk"><input id="p14d" type="checkbox" checked>술</label><select id="p14m" aria-label="14번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p14a" data-warn="1000" class="ns-amt" aria-label="14번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+        <div class="ns-row" id="r15" hidden><input id="p15n" aria-label="15번 이름" type="text" maxlength="8" placeholder="15번" value=""><label class="ns-drk"><input id="p15d" type="checkbox" checked>술</label><select id="p15m" aria-label="15번 내는 방식"><option value="s" selected>N빵</option><option value="f">정한 금액 냄</option><option value="z">주인공 0원</option></select><input id="p15a" data-warn="1000" class="ns-amt" aria-label="15번 정한 금액" type="number" inputmode="numeric" min="0" step="10000" value="0" placeholder="낼 금액 (원)"></div>
+      </div>
+      <span class="hint">'정한 금액 냄'을 고르면 금액 칸이 나와요. 선배·팀장님이 쏘는 금액, 회비·법인카드 금액도 여기에 넣으면 돼요.</span>
+      <label for="ttl">모임 이름 (선택)<input id="ttl" type="text" maxlength="20" placeholder="예: 송년회" value="송년회"></label>
+      <span class="hint">예시: 송년회 6명, 36만원 중 술값 12만원. 김선배가 10만원 내고, 생일인 지민은 안 내고, 민수는 술을 안 마신 경우예요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>정산 결과 <small id="o-sub"></small></h2>
+      <div class="status ok" id="o-recv" hidden>받은 정산이에요. 내 이름 옆 금액을 보내면 돼요.</div>
+      <div class="total"><span id="o-lab">1인당</span><b id="o-main"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="lines" id="o-lines"></div>
+      <label style="margin-top:12px;font-weight:600;font-size:14px">받을 계좌 (선택)<input class="ns-acct" type="text" maxlength="40" placeholder="예: 카카오뱅크 3333-00-0000000 홍길동"><span class="hint">보내는 문구에만 들어가고 링크에는 안 들어가요</span></label>
+      <button type="button" class="share" id="ks" style="margin-top:10px;background:#fee500;border-color:#fee500;color:#191919">카톡으로 정산 보내기</button>
+      <button type="button" class="share" id="kc" style="margin-top:6px">정산 문구만 복사</button><span class="share-msg" id="k-msg" role="status"></span>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>이렇게 나눠요</h2>
+    <p>먼저 사람마다 <b>원래 몫</b>을 구해요. 술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 술을 마신 사람끼리만 나눠요. 그래서 술을 안 마신 사람은 처음부터 덜 내요.</p>
+    <p>그다음 '정한 금액 냄'인 사람(쏘는 선배, 회비, 법인카드)은 그 금액만, '주인공 0원'인 사람은 0원으로 두고, 남은 돈을 N빵하는 사람들이 <b>원래 몫 비율대로</b> 나눠요. 받을 돈은 고른 단위로 올리고, 그래서 남는 돈은 결과에 따로 보여 드려요.</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>요즘 정산에서 예민한 것들</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>술 안 마신 사람:</b> 똑같이 나누면 '술값까지 내는 건 억울하다'는 말이 나오기 쉬워요. 이 계산기는 술값을 마신 사람끼리만 나눠서, 안 마신 사람이 얼마 덜 내는지 숫자로 보여 줘요.</li>
+      <li><b>쏘는 선배·팀장님:</b> '10만원은 내가 낼게'처럼 금액을 정해 주면, 그 금액을 빼고 나머지끼리 나누는 게 깔끔해요. 정한 금액이 원래 몫보다 많으면 다른 사람 몫이 그만큼 줄어요.</li>
+      <li><b>생일·승진·축하받는 사람:</b> 주인공은 0원으로 두고 나머지가 나눠 내는 경우가 많아요. 주인공 몫이 얼마였는지도 결과에 보여 드려요.</li>
+      <li><b>늦게 온 사람·1차만 간 사람:</b> 차수마다 인원이 다르면 <a href="/dutch-pay/">차수별 술값 N빵 계산기</a>로 나누는 게 정확해요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>카톡으로 보내는 법</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>휴대폰:</b> '카톡으로 정산 보내기'를 누르면 공유 창이 떠요. 카카오톡과 단톡방을 고르면 사람별 금액과 링크가 같이 가요.</li>
+      <li><b>컴퓨터:</b> 같은 버튼을 누르면 문구가 복사돼요. 카톡 창에 붙여 넣기(Ctrl+V) 하면 돼요.</li>
+      <li><b>받은 사람:</b> 링크를 열면 같은 결과가 열려요. 자기 이름 옆 금액을 확인하고, 계좌로 보내거나 송금 앱의 정산 요청에 응하면 끝이에요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <ul>
+      <li>정한 금액의 합이 총 결제 금액보다 많으면 N빵하는 사람은 0원이 되고, 더 낸 금액은 결과에 따로 보여 드려요.</li>
+      <li>술을 아무도 안 마셨으면 술값도 모두 똑같이 나눠요.</li>
+      <li>나누는 방식은 모임마다 달라요. 결과는 참고용이니 함께 간 사람들과 기준을 맞춰 정하세요.</li>
+    </ul>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>술 안 마신 사람은 얼마 덜 내요?</summary><p>술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 마신 사람끼리만 나눠요. 예시(36만원 중 술값 12만원, 6명 중 5명 마심)에서 술 안 마신 사람의 원래 몫은 4만원, 마신 사람은 6만 4천원이에요.</p></details><details><summary>선배가 10만원 내고 나머지는 N빵하고 싶어요.</summary><p>선배 줄의 내는 방식을 &#x27;정한 금액 냄&#x27;으로 바꾸고 10만원을 넣으면, 전체에서 10만원을 빼고 남은 돈을 나머지 사람끼리 나눠요. 술 안 마신 사람은 이때도 덜 내요.</p></details><details><summary>생일인 친구는 안 내게 하고 싶어요.</summary><p>그 사람 줄을 &#x27;주인공 0원&#x27;으로 바꾸면 0원이 되고, 그 사람 몫은 N빵하는 사람들이 원래 몫 비율대로 나눠 내요.</p></details><details><summary>카톡으로 보내면 친구들도 같은 결과를 볼 수 있나요?</summary><p>네. &#x27;카톡으로 정산 보내기&#x27;를 누르면 사람별 금액 문구와 링크가 같이 가요. 링크를 열면 같은 입력값으로 계산된 결과가 바로 보여서, 각자 자기 이름 옆 금액만 보내면 돼요. 계좌번호는 링크에 들어가지 않아요.</p></details><details><summary>1차·2차를 나눠서 계산하고 싶어요.</summary><p>차수마다 인원이 다르면 &lt;a href=&quot;/dutch-pay/&quot;&gt;술값 N빵 계산기(차수별)&lt;/a&gt;가 편해요. 1차만 간 사람과 끝까지 간 사람을 나눠 계산해요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "술 안 마신 사람은 얼마 덜 내요?", "acceptedAnswer": {"@type": "Answer", "text": "술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 마신 사람끼리만 나눠요. 예시(36만원 중 술값 12만원, 6명 중 5명 마심)에서 술 안 마신 사람의 원래 몫은 4만원, 마신 사람은 6만 4천원이에요."}}, {"@type": "Question", "name": "선배가 10만원 내고 나머지는 N빵하고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "선배 줄의 내는 방식을 '정한 금액 냄'으로 바꾸고 10만원을 넣으면, 전체에서 10만원을 빼고 남은 돈을 나머지 사람끼리 나눠요. 술 안 마신 사람은 이때도 덜 내요."}}, {"@type": "Question", "name": "생일인 친구는 안 내게 하고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "그 사람 줄을 '주인공 0원'으로 바꾸면 0원이 되고, 그 사람 몫은 N빵하는 사람들이 원래 몫 비율대로 나눠 내요."}}, {"@type": "Question", "name": "카톡으로 보내면 친구들도 같은 결과를 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '카톡으로 정산 보내기'를 누르면 사람별 금액 문구와 링크가 같이 가요. 링크를 열면 같은 입력값으로 계산된 결과가 바로 보여서, 각자 자기 이름 옆 금액만 보내면 돼요. 계좌번호는 링크에 들어가지 않아요."}}, {"@type": "Question", "name": "1차·2차를 나눠서 계산하고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "차수마다 인원이 다르면 <a href=\"/dutch-pay/\">술값 N빵 계산기(차수별)</a>가 편해요. 1차만 간 사람과 끝까지 간 사람을 나눠 계산해요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-07</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/dutch-pay/" data-k="술값 N빵 계산기 (회식·송년회 차수별 정산) 1·2·3차 금액과 인원, 술 안 마신 사람, 보태 준 돈까지 넣어 사람마다 낼 돈 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>술값 N빵 계산기 (회식·송년회 차수별 정산)</strong><span>1·2·3차 금액과 인원, 술 안 마신 사람, 보태 준 돈까지 넣어 사람마다 낼 돈 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/go-home/" data-k="술 마신 날 귀가 계산기 (택시비·대리비 미리 보기) 집까지 거리로 지금 시각 할증 넣은 택시비, 대리운전, 차 두고 택시 비교와 택시 바가지 체크 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>술 마신 날 귀가 계산기 (택시비·대리비 미리 보기)</strong><span>집까지 거리로 지금 시각 할증 넣은 택시비, 대리운전, 차 두고 택시 비교와 택시 바가지 체크</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/wedding/" data-k="축의금 · 결혼 비용 계산기 관계·참석 인원·식대로 적정 축의금, 하객 수로 결혼식 비용과 축의금 수입 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>축의금 · 결혼 비용 계산기</strong><span>관계·참석 인원·식대로 적정 축의금, 하객 수로 결혼식 비용과 축의금 수입 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const v=id=>Math.max(0,+$(id).value||0),MAX=15;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+let P=[],T=0,W=0,cnt=0,col=0;
+const nm=i=>($('p'+i+'n').value.trim()||i+'번');
+function calc(){
+  cnt=Math.min(MAX,Math.max(2,Math.round(v('cnt'))||2));
+  for(let i=1;i<=MAX;i++){const r=$('r'+i);r.hidden=i>cnt;const f=$('p'+i+'m').value==='f';$('p'+i+'a').style.display=f?'':'none'}
+  T=v('tot');W=Math.min(v('wine'),T);const U=+$('unit').value||100,st=$('o-status');
+  P=[];for(let i=1;i<=cnt;i++)P.push({i,n:nm(i),d:$('p'+i+'d').checked,m:$('p'+i+'m').value,a:$('p'+i+'m').value==='f'?v('p'+i+'a'):0});
+  if(T<=0){st.className='status warn';st.textContent='총 결제 금액을 넣어 주세요.';$('o-main').textContent='–';$('o-lines').innerHTML='';return}
+  const N=P.length,D=P.filter(p=>p.d).length,food=D>0?T-W:T,wpp=D>0?W/D:0;
+  P.forEach(p=>p.raw=food/N+(p.d?wpp:0));
+  const F=P.reduce((s,p)=>s+p.a,0),R=Math.max(0,T-F),S=P.filter(p=>p.m==='s'),rawS=S.reduce((s,p)=>s+p.raw,0),k=rawS>0?R/rawS:0;
+  P.forEach(p=>{p.pay=p.m==='f'?p.a:p.m==='z'?0:Math.ceil(p.raw*k/U-1e-9)*U});
+  col=P.reduce((s,p)=>s+p.pay,0);
+  const sv=[...new Set(S.map(p=>p.pay))].sort((a,b)=>b-a),top=S.find(p=>p.pay===sv[0]);
+  if(S.length){$('o-lab').textContent=sv.length>1?'N빵 · 술 마신 사람 1인당':'N빵 1인당';$('o-main').textContent=won(sv[0])}
+  else{$('o-lab').textContent='N빵하는 사람';$('o-main').textContent='없음'}
+  $('o-sub').textContent=N+'명'+(D<N&&D>0?' · 술 '+D+'명':'');
+  let msg='',warn=false;
+  if(!S.length&&R>0){warn=true;msg='N빵할 사람이 없어요. 남은 '+won(R)+'을 누가 낼지 한 명 이상 N빵으로 바꿔 주세요.'}
+  else if(F>T){warn=true;msg='정한 금액 합계('+won(F)+')가 결제 금액보다 '+won(F-T)+' 많아요. N빵하는 사람은 0원이에요.'}
+  else{const lo=S.filter(p=>!p.d);msg=S.length+'명이 N빵해요.'+(sv.length>1&&lo.length?' 술 안 마신 사람('+lo.map(p=>esc(p.n)).join('·')+')은 '+won(lo[0].pay)+'만 내요 ('+won(sv[0]-lo[0].pay)+' 덜).':'')}
+  st.className='status '+(warn?'warn':'ok');st.innerHTML=msg;
+  const rows=P.map(p=>{let t;
+    if(p.m==='f')t='정한 금액'+(p.a>p.raw+1?' · 원래 몫보다 '+won(p.a-p.raw)+' 더':p.a<p.raw-1?' · 원래 몫 '+won(p.raw):'');
+    else if(p.m==='z')t='주인공 · 몫 '+won(p.raw)+'은 나머지가 나눠 냄';
+    else t='N빵 · 술 '+(p.d?'O':'X');
+    return line(esc(p.n),won(p.pay),t)});
+  rows.push(line('음식·안주 1인당',won(food/N),'술값 빼고 '+N+'명 모두'));
+  if(D>0&&W>0)rows.push(line('술값 마신 사람 1인당',won(wpp),D+'명'));
+  rows.push(line('걷히는 돈',won(col),'결제 '+won(T)+(col-T>0?' · 남는 돈 '+won(col-T)+(F>T?'':' (총무 몫)'):'')));
+  $('o-lines').innerHTML=rows.join('');
+}
+function link(){
+  const q=new URLSearchParams();['tot','wine','cnt','unit','ttl'].forEach(id=>{const x=$(id).value;if(x!=='')q.set(id,x)});
+  for(let i=1;i<=cnt;i++){q.set('p'+i+'n',$('p'+i+'n').value.trim());q.set('p'+i+'d',$('p'+i+'d').checked?'1':'0');q.set('p'+i+'m',$('p'+i+'m').value);if($('p'+i+'m').value==='f')q.set('p'+i+'a',$('p'+i+'a').value)}
+  return location.origin+location.pathname+'?'+q.toString();
+}
+function text(url){
+  const NL=String.fromCharCode(10),t=$('ttl').value.trim(),ac=document.querySelector('.ns-acct').value.trim();
+  return '[N빵 정산'+(t?' · '+t:'')+']'+NL+'총 '+won(T)+(W>0?' (술값 '+won(W)+')':'')+' · '+P.length+'명'+NL+NL+
+    P.map(p=>p.n+': '+won(p.pay)+(p.m==='z'?' (주인공)':p.m==='f'?' (감사합니다!)':p.d?'':' (술 X)')).join(NL)+NL+NL+
+    (ac?'계좌: '+ac+NL+NL:'')+'내 몫 계산 보기 👉 '+url;
+}
+const say=t=>{$('k-msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('k-msg').textContent='',5000)};
+async function copy(s,ok){try{await navigator.clipboard.writeText(s);say(ok)}catch(_){const m=$('k-msg');m.innerHTML='';const x=document.createElement('textarea');x.value=s;x.rows=9;x.style.width='100%';m.appendChild(x);x.select()}}
+$('ks').addEventListener('click',async()=>{if(T<=0)return;const url=link();try{history.replaceState(null,'',url)}catch(_){}const s=text(url);
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:s});return}catch(e){if(e.name==='AbortError')return}}
+  copy(s,'복사했어요. 카톡 단톡방에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')});
+$('kc').addEventListener('click',()=>{if(T<=0)return;copy(text(link()),'정산 문구를 복사했어요.')});
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{const D=[['김선배',1,'f',100000],['지민',1,'z',0],['민수',0,'s',0],['나',1,'s',0],['수아',1,'s',0],['도윤',1,'s',0]];
+  $('tot').value=360000;$('wine').value=120000;$('cnt').value=6;$('unit').value='100';$('ttl').value='송년회';
+  for(let i=1;i<=MAX;i++){const x=D[i-1]||['',1,'s',0];$('p'+i+'n').value=x[0];$('p'+i+'d').checked=!!x[1];$('p'+i+'m').value=x[2];$('p'+i+'a').value=x[3]}calc()});
+if(/[?&]tot=/.test(location.search))$('o-recv').hidden=false;
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+</body>
+</html>
