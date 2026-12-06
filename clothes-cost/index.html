@@ -258,7 +258,7 @@ const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTi
 async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
 function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
   const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
-  const desc=cut([d.h+(d.mode?' · '+d.mode:''),d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:'')].filter(Boolean).join(' — '),90);
+  const desc=cut(d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:d.h),48);
   const link={mobileWebUrl:u,webUrl:u};
   Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
     buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
