@@ -31,7 +31,23 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
-</head>
+<style>
+.dgh{margin:22px 0 6px}
+.dgh-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.dgh-t h2{font-size:20px;margin:0;font-weight:800;letter-spacing:-.02em}
+.dgh-t span{color:var(--ink-3);font-size:13.5px}
+.dgh-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dgh-c{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 16px 14px 18px;border-radius:18px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--k) 28%,var(--line));text-decoration:none;color:var(--ink);overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.dgh-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--k)}
+.dgh-c::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--k);opacity:.08}
+.dgh-c:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,var(--k) 20%,transparent)}
+.dgh-c small{font-size:12px;font-weight:800;color:color-mix(in srgb,var(--k) 80%,#000)}
+.dgh-c b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.dgh-c>span{color:var(--ink-2);font-size:13.5px;line-height:1.45}
+.dgh-c em{font-style:normal;margin-top:6px;align-self:flex-start;font-size:13px;font-weight:800;color:#fff;background:color-mix(in srgb,var(--k) 80%,#000);border-radius:999px;padding:5px 12px}
+@media (max-width:720px){.dgh-g{grid-template-columns:1fr;gap:10px}.dgh-c{padding:14px 14px 13px 18px}.dgh-c b{font-size:16px}.dgh-c em{position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0}.dgh-c b,.dgh-c>span,.dgh-c small{padding-right:66px}}
+@media (prefers-color-scheme: dark){.dgh-c em{color:#0f1117;background:var(--k)}.dgh-c small{color:var(--k)}}
+</style></head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
@@ -91,6 +107,10 @@ body.searching .gtabs{display:none}
     <label class="search" for="q"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="어떤 계산이 필요하세요? 예: 퇴직금, 취득세" autocomplete="off" aria-label="계산기 검색"></label>
     <nav class="chips" aria-label="바로가기"><a href="/2027/">2027 달라지는 돈</a><a href="/salary/">2027 월급 실수령액</a><a href="/year-end-tax/">연말정산 미리 계산</a><a href="/bonus-tax/">성과급 세금</a><a href="/n-split/">송년회 N빵 정산</a><a href="/birth-support/">출산지원금 12/31 vs 1/1</a><a href="/traffic-fine/">연말 음주운전 처벌</a><a href="/car-cost/">하이브리드 혜택 12/31 끝</a></nav>
   </header>
+  <section class="dgh" aria-labelledby="dgh-h">
+    <div class="dgh-t"><h2 id="dgh-h">1분 진단</h2><span>버튼만 누르면 내 경우 할 일까지</span></div>
+    <div class="dgh-g"><a class="dgh-c" href="/year-end-check/" style="--k:var(--c-tax)"><small>연말정산 · 질문 8개</small><b>올해 얼마 돌려받을까?</b><span>예상 환급액과 12월 31일 전에 할 일</span><em>시작</em></a><a class="dgh-c" href="/home-check/" style="--k:var(--c-home)"><small>내 집 마련 · 질문 8개</small><b>얼마짜리 집까지 살 수 있을까?</b><span>대출 후보·청약 가점·먼저 할 일</span><em>시작</em></a><a class="dgh-c" href="/quit-check/" style="--k:var(--c-pay)"><small>퇴사·이직 · 질문 7개</small><b>나갈 때 얼마 받을까?</b><span>퇴직금·연차수당·실업급여, 며칠 더 다니면 더 받는 돈</span><em>시작</em></a></div>
+  </section>
   <section class="situ" id="situ" aria-labelledby="situ-h">
     <h2 id="situ-h">내 상황으로 시작하기</h2>
     <p>무엇부터 계산할지 모르겠다면, 지금 상황을 골라 보세요.</p>
