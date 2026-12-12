@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>은행별 예금 이자 비교 · 1억 1년 이자 | 캘코</title>
+<meta name="description" content="넣을 돈과 기간을 고르면 은행마다 세후 이자가 얼마인지, 중간에 깨면 얼마 손해인지 한 번에 비교해요.">
+<link rel="canonical" href="https://calqo.kr/deposit-compare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="은행별 예금 이자 비교 · 1억 1년 이자 | 캘코">
+<meta property="og:description" content="넣을 돈과 기간을 고르면 은행마다 세후 이자가 얼마인지, 중간에 깨면 얼마 손해인지 한 번에 비교해요.">
+<meta property="og:url" content="https://calqo.kr/deposit-compare/">
+<meta property="og:image" content="https://calqo.kr/assets/og/deposit-compare.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="은행별 예금 이자 비교 · 1억 1년 이자 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="은행별 예금 이자 비교 · 1억 1년 이자 | 캘코">
+<meta name="twitter:description" content="넣을 돈과 기간을 고르면 은행마다 세후 이자가 얼마인지, 중간에 깨면 얼마 손해인지 한 번에 비교해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/deposit-compare.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#loan">대출·금융</a></div>
+    <h1>은행별 예금 이자 비교</h1>
+    <p class="lead">넣을 돈과 기간만 고르면 은행마다 세금 떼고 이자가 얼마 붙는지 한 번에 보여 줘요. 중간에 깨면 얼마 손해인지, 물가를 빼면 얼마 남는지도 같이 알려 드려요.</p>
+    <span class="tag">은행 17곳 · 금리 확인 2026. 12. 12. · 세후 기준</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <style>
+      .dp-t{width:100%;min-width:0;border-collapse:collapse;font-size:14px;table-layout:fixed}
+      .dp-t th,.dp-t td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+      .dp-t th:first-child,.dp-t td:first-child{text-align:left;width:47%}.dp-t th:nth-child(2),.dp-t td:nth-child(2){width:20%}
+      .dp-t small{display:block;color:var(--ink-3);font-size:12px;line-height:1.45;font-weight:400}
+      .dp-t tr.me td{background:var(--accent-soft);font-weight:700}.dp-t tr.sb td{color:var(--ink-2)}
+      .dp-h{margin:20px 0 6px;font-size:15px}.slip .lines b{white-space:nowrap}
+      </style>
+      <label for="amt">넣을 돈 (만원)<input id="amt" data-warn="1000000" type="number" inputmode="numeric" min="0" step="100" value="10000"></label>
+      <div><div class="hint" style="margin-bottom:6px">얼마 동안 넣을까요?</div>
+      <div class="seg" id="sg-n" role="group" aria-label="기간">
+        <button type="button" data-n="6" aria-pressed="false">6개월</button><button type="button" data-n="12" aria-pressed="true">1년</button><button type="button" data-n="24" aria-pressed="false">2년</button><button type="button" data-n="36" aria-pressed="false">3년</button>
+      </div></div>
+      <div><div class="hint" style="margin-bottom:6px">어떤 금리로 볼까요?</div>
+      <div class="seg" id="sg-k" role="group" aria-label="금리 기준">
+        <button type="button" data-k="0" aria-pressed="true">조건 없이</button><button type="button" data-k="1" aria-pressed="false">조건 다 채우면</button>
+      </div></div>
+      <label for="brk">중간에 깬다면 몇 개월 만에?<input id="brk" type="number" inputmode="numeric" min="1" max="35" step="1" value="6"><span class="hint">손해가 얼마인지 보여 드려요</span></label>
+      <div class="row2">
+        <label for="mine">내가 본 금리 (연 %, 선택)<input id="mine" type="number" inputmode="decimal" min="0" max="20" step="0.01" placeholder="예: 3.5"><span class="hint">표에 같이 넣어 비교해요</span></label>
+        <label for="tax">세금<select id="tax"><option value="0.154" selected>일반 15.4%</option><option value="0">비과세 0%</option></select></label>
+      </div>
+      <span class="hint">예시: 1억원을 1년 넣는 경우예요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>세금 떼고 받는 이자 <small id="o-kind"></small></h2>
+      <div class="total"><span id="o-tl">가장 높은 금리로 넣으면</span><b id="o-total"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="hint" id="o-old" hidden style="margin-top:8px;color:var(--accent);font-weight:600"></div>
+      <h3 class="dp-h" style="margin-top:16px">은행별 이자 <small style="font-weight:400;color:var(--ink-3)">금리 높은 순</small></h3>
+      <table class="dp-t"><thead><tr><th>은행</th><th>연 금리</th><th>세후 이자</th></tr></thead><tbody id="o-a"></tbody></table>
+      <details id="o-more" style="border:0;padding-top:10px"><summary id="o-ms"></summary><table class="dp-t"><tbody id="o-b"></tbody></table></details>
+      <h3 class="dp-h">대신 이런 손해가 있어요 <small id="o-ln" style="font-weight:400;color:var(--ink-3)"></small></h3>
+      <div class="lines">
+        <div class="line"><span><span id="o-bl"></span><em id="o-bn"></em></span><b id="o-bv"></b></div>
+        <div class="line"><span>물가 오른 만큼 빼면<em id="o-rn"></em></span><b id="o-rv"></b></div>
+        <div class="line"><span>은행이 망하면 보호 안 되는 돈<em id="o-pn"></em></span><b id="o-pv"></b></div>
+        <div class="line" id="o-gw" hidden><span>금융소득 종합과세<em>이자가 한 해 2천만원을 넘으면 다른 소득과 합쳐 세금을 더 낼 수 있어요</em></span><b>확인 필요</b></div>
+      </div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>1억원, 1년 넣으면 은행마다 얼마 줄까?</h2>
+    <p>조건 없이 누구나 받는 금리로 계산하면 가장 높은 곳은 <b>전북은행 3,409,380원</b>, 가장 낮은 곳은 부산은행 2,368,800원이에요. 같은 1억원인데 <b>1,040,580원</b> 차이가 나요. 이자소득세 15.4%를 뗀 금액이에요.</p>
+    <div class="tbl"><table style="min-width:0">
+      <thead><tr><th>은행 · 상품</th><th>연 금리</th><th>세후 이자</th></tr></thead>
+      <tbody><tr><td>전북은행<br><small>JB 다이렉트예금통장</small></td><td>4.03%</td><td><b>3,409,380원</b></td></tr><tr><td>Sh수협은행<br><small>헤이(Hey)정기예금</small></td><td>3.96%</td><td><b>3,350,160원</b></td></tr><tr><td>SC제일은행<br><small>e-그린세이브예금</small></td><td>3.95%</td><td><b>3,341,700원</b></td></tr><tr><td>케이뱅크<br><small>내맘대로 이자받는 정기예금</small></td><td>3.91%</td><td><b>3,307,860원</b></td></tr><tr><td>KDB산업은행<br><small>KDB 정기예금</small></td><td>3.80%</td><td><b>3,214,800원</b></td></tr><tr><td>카카오뱅크<br><small>카카오뱅크 정기예금</small></td><td>3.80%</td><td><b>3,214,800원</b></td></tr><tr><td>토스뱅크<br><small>원하는 날 만기되는 정기예금</small></td><td>3.80%</td><td><b>3,214,800원</b></td></tr><tr><td>NH농협은행<br><small>NH올원e예금</small></td><td>3.75%</td><td><b>3,172,500원</b></td></tr><tr><td>신한은행<br><small>쏠편한 정기예금</small></td><td>3.70%</td><td><b>3,130,200원</b></td></tr><tr><td>하나은행<br><small>하나의정기예금</small></td><td>3.70%</td><td><b>3,130,200원</b></td></tr><tr><td>경남은행<br><small>The든든예금(시즌2)</small></td><td>3.65%</td><td><b>3,087,900원</b></td></tr><tr><td>IBK기업은행<br><small>IBK평생한가족통장</small></td><td>3.60%</td><td><b>3,045,600원</b></td></tr><tr><td>KB국민은행<br><small>KB Star 정기예금</small></td><td>3.60%</td><td><b>3,045,600원</b></td></tr><tr><td>우리은행<br><small>WON플러스예금</small></td><td>3.60%</td><td><b>3,045,600원</b></td></tr><tr><td>광주은행<br><small>스마트모아Dream정기예금</small></td><td>3.38%</td><td><b>2,859,480원</b></td></tr><tr><td>iM뱅크<br><small>iM스마트예금</small></td><td>3.35%</td><td><b>2,834,100원</b></td></tr><tr><td>부산은행<br><small>LIVE정기예금</small></td><td>2.80%</td><td><b>2,368,800원</b></td></tr></tbody>
+    </table></div>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>광고에 나오는 '최고 금리', 누가 받을까?</h2></summary><div class="sec-b">
+    <p>광고에는 조건을 다 채웠을 때 금리가 크게 나와요. 2026년 12월 12일 공시된 1년 예금 중 최고 금리가 4.1% 이상인 상품의 조건을 풀어 보면 이래요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>상품</th><th>최고 금리</th><th>기본 금리</th><th>최고 금리를 받으려면</th></tr></thead>
+      <tbody>
+        <tr><td>부산은행 더(The) 특판 정기예금</td><td>4.20%</td><td>2.10%</td><td>새 고객이거나 정기예금을 중도해지한 고객 1.40%p, 특판 0.60%p, 알림 동의 0.10%p</td></tr>
+        <tr><td>전북은행 JB 123 정기예금</td><td>4.20%</td><td>3.60%</td><td>최근 6개월 전북은행 정기예금이 없던 사람 0.50%p(12월 31일까지), 정보 동의 0.10%p</td></tr>
+        <tr><td>부산은행 더(The) 레벨업 정기예금</td><td>4.15%</td><td>2.65%</td><td>부산은행 앱 예금을 다시 넣을 때(재예치) 1.40%p, 알림 동의 0.10%p</td></tr>
+        <tr><td>SC제일은행 e-그린세이브예금</td><td>4.15%</td><td>3.95%</td><td>첫 거래 0.20%p</td></tr>
+        <tr><td>수협은행 Sh첫만남우대예금</td><td>4.11%</td><td>3.06%</td><td>최근 1년 수협은행 예·적금이 없던 사람 1.00%p 등. 3천만원까지만</td></tr>
+        <tr><td>경남은행 The든든예금(시즌2)</td><td>4.10%</td><td>2.55%</td><td>앱으로 가입 1.10%p(누구나), 최근 1년 거래 없던 고객 0.40%p, 알림 동의 0.05%p</td></tr>
+      </tbody>
+    </table></div>
+    <p>반대로 KB국민·신한·하나은행의 대표 예금은 공시에 기본 금리가 2%대로 낮게 적혀 있지만 우대조건이 '해당 없음'이에요. 그래서 이 페이지는 이 세 곳을 공시된 최고 금리로 계산했어요. 경남은행과 iM뱅크는 앱이나 인터넷으로 가입하면 누구나 더 받는 금리를 기본 금리에 더했어요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>3년 묶는 게 1년보다 유리할까?</h2></summary><div class="sec-b">
+    <p>지금은 오래 넣는다고 금리가 더 높지 않아요. 카카오뱅크 정기예금은 1년이 연 3.80%, 3년이 연 3.20%예요. 1억원을 3년 묶으면 세후 이자는 8,121,600원이에요. 1년짜리를 세 번 이어 넣고 금리가 그대로라면 약 996만원이에요.</p>
+    <p>다만 1년 뒤 금리는 아무도 몰라요. 금리가 크게 내리면 3년 묶은 쪽이 더 받을 수도 있어요. 3년 예금은 '지금 금리를 3년 동안 정해 두는 값'이라고 보면 돼요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>중간에 깨면 얼마나 손해일까?</h2></summary><div class="sec-b">
+    <p>만기 전에 깨면 약속한 금리를 다 주지 않아요. 우리은행이 공시한 계산법으로 1억원을 연 3.8% 1년 예금에 넣었다가 깨는 경우를 계산했어요. 만기까지 두면 3,214,800원이에요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>깨는 때</th><th>실제 받는 금리(연)</th><th>받는 이자(세후)</th><th>약속한 금리대로라면</th></tr></thead>
+      <tbody><tr><td>1개월 만에</td><td>0.10%</td><td><b>7,053원</b></td><td>267,906원</td></tr><tr><td>3개월 만에</td><td>0.47%</td><td><b>100,470원</b></td><td>803,700원</td></tr><tr><td>6개월 만에</td><td>1.33%</td><td><b>562,590원</b></td><td>1,607,400원</td></tr><tr><td>9개월 만에</td><td>2.28%</td><td><b>1,446,660원</b></td><td>2,411,100원</td></tr><tr><td>11개월 만에</td><td>3.13%</td><td><b>2,431,200원</b></td><td>2,946,903원</td></tr></tbody>
+    </table></div>
+    <p>6개월을 채우고 깨도 이자는 약속한 금리의 절반이 안 돼요. 쓸 일이 생길 수 있는 돈은 예금을 두세 개로 나눠 두면 필요한 것만 깰 수 있어요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>원금은 그대로인데 왜 손해일 수 있을까?</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>물가:</b> 2026년 11월 물가는 1년 전보다 2.7% 올랐어요. 1억원을 연 3.8% 예금에 넣어 3,214,800원을 받아도, 물가가 같은 속도로 오르면 실제로 늘어난 값어치는 약 50만원이에요.</li>
+      <li><b>보호 한도:</b> 예금자보호는 한 금융회사마다 원금과 이자를 합쳐 1억원까지예요(2025년 9월 1일부터). 1억원을 한 곳에 다 넣으면 이자는 한도 밖이에요. 연 3.8% 1년이면 9,633만원까지가 이자까지 안전한 금액이에요.</li>
+      <li><b>세금:</b> 이자에서 15.4%를 떼요. 이자와 배당이 한 해 2천만원을 넘으면 다른 소득과 합쳐 세금을 더 낼 수 있어요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>연 7% 적금이 예금보다 나을까?</h2></summary><div class="sec-b">
+    <p>적금은 매달 나눠 넣어서 돈마다 이자가 붙는 기간이 달라요. 매달 30만원씩 1년, 연 7%를 다 받아도 세후 이자는 115,480원이에요. 360만원의 7%인 25만 2천원이 아니에요. 7% 적금은 자녀 계좌나 카드 실적 같은 조건이 붙거나 매달 넣을 수 있는 돈이 적은 경우가 많으니, 금리보다 <b>실제로 받을 이자 금액</b>을 먼저 보세요. <a href="/savings/">예·적금 이자 계산기</a>에서 바로 계산할 수 있어요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>어떻게 계산했나요?</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>금리:</b> 금융감독원 금융상품통합비교공시 '금융상품한눈에'에서 2026. 12. 12. 확인했어요. 표에 적힌 날짜는 은행이 그 금리를 금융감독원에 낸 날이에요. 11월 26일 기준금리 인상 전에 제출한 은행은 지금 금리가 다를 수 있어요.</li>
+      <li><b>상품 고르기:</b> 은행마다 1년 예금 중 조건 없이 받는 금리가 높은 상품을 하나씩 골랐어요. 여성 전용처럼 가입 대상이 정해진 상품은 뺐어요. 제주은행은 조건 없이 받는 금리를 공시만으로 알기 어려워 뺐어요.</li>
+      <li><b>이자:</b> 원금 × 연 금리 × 개월 수 ÷ 12(단리)에서 세금을 뺐어요. 실제 이자는 날짜 수로 계산해서 조금 다를 수 있어요.</li>
+      <li><b>중도해지:</b> 우리은행 공시 기준이에요. 3개월 미만 연 0.1%, 그 뒤로는 약속한 금리 × 50~90% × 지난 기간 ÷ 전체 기간이에요. 은행과 상품마다 달라요.</li>
+      <li><b>저축은행 가운데 값:</b> 회사마다 기본금리가 가장 높은 예금을 하나씩 뽑아 줄 세운 가운데 값이에요.</li>
+    </ul>
+    <p class="hint">은행에서 돈을 받고 순서를 정하지 않아요. 금리 높은 순서일 뿐 특정 상품을 권하는 것이 아니에요. 가입하기 전에 은행 앱에서 지금 금리와 조건을 꼭 확인하세요. 출처: 금융감독원 금융상품통합비교공시, 우리은행 중도해지이율 공시, 국가데이터처 소비자물가 동향(2026. 12. 2.).</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>1억원을 1년 예금하면 이자가 얼마인가요?</summary><p>연 3.8% 예금이면 세금 15.4%를 떼고 3,214,800원이에요. 2026. 12. 12. 확인한 은행 17곳의 &#x27;조건 없이 받는 금리&#x27;로는 2,368,800원에서 3,409,380원까지예요.</p></details><details><summary>1억원을 한 은행에 다 넣어도 안전한가요?</summary><p>은행이 문을 닫아도 한 금융회사마다 원금과 이자를 합쳐 1억원까지 보호돼요. 원금이 딱 1억원이면 이자는 보호 한도 밖이에요. 연 3.8% 1년 예금이면 약 9,633만원까지 넣어야 이자까지 한도 안에 들어와요. 나머지는 다른 은행에 나눠 넣으면 돼요.</p></details><details><summary>최고 금리와 조건 없이 받는 금리는 뭐가 다른가요?</summary><p>최고 금리는 첫 거래, 급여 이체, 카드 실적 같은 조건을 다 채웠을 때 금리예요. 조건을 못 채우면 그보다 낮아요. 이 페이지는 조건 없이 누구나 받는 금리로 먼저 줄을 세웠어요.</p></details><details><summary>저축은행 예금도 보호되나요?</summary><p>네. 저축은행도 한 회사마다 원금과 이자를 합쳐 1억원까지 보호돼요. 2026. 12. 12. 저축은행 79곳의 1년 예금 기본금리(회사마다 가장 높은 상품)를 줄 세우면 가운데가 4.10%, 가장 높은 곳이 4.30%예요.</p></details><details><summary>중간에 돈이 필요하면 꼭 깨야 하나요?</summary><p>아니에요. 일부만 찾을 수 있는 예금도 있고, 예금을 맡긴 채 그 돈을 담보로 빌리는 예금담보대출도 있어요. 만기가 얼마 안 남았다면 깨는 것보다 대출 이자가 더 쌀 수 있으니 은행에 두 가지를 같이 물어보세요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1억원을 1년 예금하면 이자가 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "연 3.8% 예금이면 세금 15.4%를 떼고 3,214,800원이에요. 2026. 12. 12. 확인한 은행 17곳의 '조건 없이 받는 금리'로는 2,368,800원에서 3,409,380원까지예요."}}, {"@type": "Question", "name": "1억원을 한 은행에 다 넣어도 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "은행이 문을 닫아도 한 금융회사마다 원금과 이자를 합쳐 1억원까지 보호돼요. 원금이 딱 1억원이면 이자는 보호 한도 밖이에요. 연 3.8% 1년 예금이면 약 9,633만원까지 넣어야 이자까지 한도 안에 들어와요. 나머지는 다른 은행에 나눠 넣으면 돼요."}}, {"@type": "Question", "name": "최고 금리와 조건 없이 받는 금리는 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "최고 금리는 첫 거래, 급여 이체, 카드 실적 같은 조건을 다 채웠을 때 금리예요. 조건을 못 채우면 그보다 낮아요. 이 페이지는 조건 없이 누구나 받는 금리로 먼저 줄을 세웠어요."}}, {"@type": "Question", "name": "저축은행 예금도 보호되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 저축은행도 한 회사마다 원금과 이자를 합쳐 1억원까지 보호돼요. 2026. 12. 12. 저축은행 79곳의 1년 예금 기본금리(회사마다 가장 높은 상품)를 줄 세우면 가운데가 4.10%, 가장 높은 곳이 4.30%예요."}}, {"@type": "Question", "name": "중간에 돈이 필요하면 꼭 깨야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 일부만 찾을 수 있는 예금도 있고, 예금을 맡긴 채 그 돈을 담보로 빌리는 예금담보대출도 있어요. 만기가 얼마 안 남았다면 깨는 것보다 대출 이자가 더 쌀 수 있으니 은행에 두 가지를 같이 물어보세요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-12</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/savings/" data-k="예·적금 이자 계산기 세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>예·적금 이자 계산기</strong><span>세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/loss-recovery/" data-k="주식 손실 회복 계산기 −30%면 몇 % 올라야 본전? 회복 기간과 물타기 후 필요한 상승률 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주식 손실 회복 계산기</strong><span>−30%면 몇 % 올라야 본전? 회복 기간과 물타기 후 필요한 상승률 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/loan-interest/" data-k="대출 이자 계산기 원리금균등·원금균등·만기일시 상환 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시 상환 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const DP=[{"bank":"케이뱅크","name":"내맘대로 이자받는 정기예금","date":"2026-12-08","rule":"lo","min":100,"max":0,"cond":"","r":{"6":[3.65,3.65],"12":[3.91,3.91]}},{"bank":"카카오뱅크","name":"카카오뱅크 정기예금","date":"2026-11-20","rule":"lo","min":100,"max":0,"cond":"","r":{"6":[3.6,3.6],"12":[3.8,3.8],"24":[3.2,3.2],"36":[3.2,3.2]}},{"bank":"토스뱅크","name":"원하는 날 만기되는 정기예금","date":"2026-11-20","rule":"lo","min":100,"max":100000,"cond":"","r":{"6":[3.4,3.4],"12":[3.8,3.8],"24":[3.0,3.0],"36":[3.0,3.0]}},{"bank":"KB국민은행","name":"KB Star 정기예금","date":"2026-11-30","rule":"hi","min":100,"max":0,"cond":"","r":{"6":[3.4,3.4],"12":[3.6,3.6],"24":[3.0,3.0],"36":[2.6,2.6]}},{"bank":"신한은행","name":"쏠편한 정기예금","date":"2026-12-10","rule":"hi","min":1,"max":0,"cond":"","r":{"6":[3.5,3.5],"12":[3.7,3.7],"24":[3.0,3.0],"36":[2.7,2.7]}},{"bank":"하나은행","name":"하나의정기예금","date":"2026-12-07","rule":"hi","min":100,"max":0,"cond":"","r":{"6":[3.5,3.5],"12":[3.7,3.7],"24":[3.0,3.0],"36":[2.7,2.7]}},{"bank":"우리은행","name":"WON플러스예금","date":"2026-11-20","rule":"lo","min":1,"max":0,"cond":"","r":{"6":[3.4,3.4],"12":[3.6,3.6],"24":[3.0,3.0],"36":[2.7,2.7]}},{"bank":"NH농협은행","name":"NH올원e예금","date":"2026-12-11","rule":"lo","min":10,"max":100000,"cond":"","r":{"6":[3.55,3.55],"12":[3.75,3.75],"24":[2.99,2.99],"36":[2.7,2.7]}},{"bank":"IBK기업은행","name":"IBK평생한가족통장","date":"2026-12-11","rule":"lo","min":100,"max":10000,"cond":"첫 거래·재예치·주거래","r":{"12":[3.6,3.8],"24":[3.45,3.65],"36":[3.45,3.65]}},{"bank":"KDB산업은행","name":"KDB 정기예금","date":"2026-11-20","rule":"lo","min":0,"max":0,"cond":"","r":{"6":[3.55,3.55],"12":[3.8,3.8],"24":[3.05,3.05],"36":[2.75,2.75]}},{"bank":"SC제일은행","name":"e-그린세이브예금","date":"2026-11-20","rule":"lo","min":0,"max":100000,"cond":"첫 거래","r":{"6":[3.5,3.7],"12":[3.95,4.15]}},{"bank":"Sh수협은행","name":"헤이(Hey)정기예금","date":"2026-12-03","rule":"lo","min":10,"max":100000,"cond":"","r":{"6":[3.8,3.8],"12":[3.96,3.96]}},{"bank":"iM뱅크","name":"iM스마트예금","date":"2026-11-20","rule":"add","min":100,"max":0,"cond":"청약통장이나 카드 실적","r":{"6":[3.0,3.2],"12":[3.35,3.55],"24":[2.95,3.15],"36":[2.95,3.15]}},{"bank":"부산은행","name":"LIVE정기예금","date":"2026-11-20","rule":"hi","min":1000,"max":0,"cond":"","r":{"6":[2.7,2.7],"12":[2.8,2.8],"24":[1.9,1.9],"36":[1.9,1.9]}},{"bank":"경남은행","name":"The든든예금(시즌2)","date":"2026-11-20","rule":"add","min":100,"max":100000,"cond":"최근 1년 거래 없던 고객","r":{"6":[3.3,3.75],"12":[3.65,4.1]}},{"bank":"광주은행","name":"스마트모아Dream정기예금","date":"2026-12-11","rule":"amt","min":100,"max":0,"cond":"1천만원 이상 넣기","r":{"6":[3.22,3.32],"12":[3.18,3.38],"24":[2.9,3.1],"36":[2.66,2.86]}},{"bank":"전북은행","name":"JB 다이렉트예금통장","date":"2026-12-08","rule":"lo","min":100,"max":0,"cond":"","r":{"6":[3.9,3.9],"12":[4.03,4.03]}}],SB={"6":[3.4,4.35,79],"12":[4.1,4.3,79],"24":[2.95,4.3,76],"36":[3.0,4.3,57]},CHK='2026-12-12',CPI=2.7;
+let N=12,K=0;
+const f10=n=>Math.floor(n/10)*10;
+function run(P,r,n,tr){const g=Math.floor(P*r/100*n/12+1e-6);return{g,net:g-Math.floor(g*tr/10+1e-9)*10}}
+function rate(b,n,P,k){const q=b.r[n];if(!q)return null;return k||(b.rule==='amt'&&P>=1e7)?q[1]:q[0]}
+function brk(r,n,m){return m<3?0.1:Math.max(0.15,r*(m<6?.5:m<9?.7:m<11?.8:.9)*m/n)}
+const NT={6:'6개월',12:'1년',24:'2년',36:'3년'},md=d=>{const a=d.split('-');return +a[1]+'월 '+ +a[2]+'일'};
+function calc(){
+  const P=Math.max(0,+$('amt').value||0)*1e4,tr=+$('tax').value,w=P/1e4,my=+$('mine').value||0;
+  if(!P){$('o-kind').textContent='';$('o-total').textContent='0원';$('o-status').textContent='넣을 돈을 적어 주세요.';$('o-a').innerHTML=$('o-b').innerHTML='';$('o-more').hidden=true;return}
+  const L=[],X=[];DP.forEach(b=>{const r=rate(b,N,P,K);if(r===null){X.push(b.bank);return}
+    if(P&&(w<b.min||(b.max&&w>b.max))){X.push(b.bank+'('+(w<b.min?man(b.min*1e4)+'부터':man(b.max*1e4)+'까지')+')');return}
+    L.push({t:b.bank,s:b.name+(K&&b.cond&&b.r[N][1]>b.r[N][0]?'<br>조건: '+b.cond:''),d:md(b.date)+' 금리',r,c:''})});
+  const top=L.slice().sort((a,b)=>b.r-a.r)[0];
+  if(!top){$('o-total').textContent='–';$('o-status').textContent='이 금액을 한 번에 넣을 수 있는 상품이 표에 없어요. 나눠 넣는 금액으로 계산해 보세요.';$('o-a').innerHTML=$('o-b').innerHTML='';$('o-more').hidden=true;return}
+  const lowR=Math.min(...L.map(x=>x.r));
+  if(my>0)L.push({t:'내가 본 금리',s:'직접 넣은 금리',d:'',r:my,c:'me'});
+  L.push({t:'저축은행 가운데 값',s:SB[N][2]+'곳 기본금리 기준 · 가장 높은 곳 '+SB[N][1].toFixed(2)+'%',d:'',r:SB[N][0],c:'sb'});
+  L.sort((a,b)=>b.r-a.r||(a.t<b.t?-1:1));
+  const row=x=>`<tr class="${x.c}"><td>${x.t}<small>${x.s}${x.d?'<br>'+x.d:''}</small></td><td>${x.r.toFixed(2)}%</td><td><b>${won(run(P,x.r,N,tr).net)}</b></td></tr>`;
+  const A=L.filter((x,i)=>i<6||x.c),B=L.filter((x,i)=>!(i<6||x.c));
+  $('o-a').innerHTML=A.map(row).join('');$('o-b').innerHTML=B.map(row).join('')+(X.length?`<tr><td colspan="3" style="text-align:left"><small>이 금액·기간으로 넣을 수 없어 뺀 곳: ${X.join(', ')}</small></td></tr>`:'');
+  $('o-more').hidden=!(B.length||X.length);$('o-ms').textContent=B.length?'나머지 '+B.length+'곳도 보기':'뺀 곳 보기';
+  const t=run(P,top.r,N,tr),lo=run(P,lowR,N,tr);
+  $('o-kind').textContent=man(P)+' · '+NT[N]+' · '+(K?'조건 다 채우면':'조건 없이');
+  $('o-total').textContent=won(t.net);
+  $('o-status').textContent=`${man(P)}을 ${NT[N]} 넣으면 표의 은행 중 가장 높은 금리(연 ${top.r.toFixed(2)}%)로 세후 ${won(t.net)}을 받아요. 가장 낮은 곳과는 ${won(t.net-lo.net)} 차이예요.`;
+  const m=Math.min(N-1,Math.max(1,Math.floor(+$('brk').value||1))),br=brk(top.r,N,m),b=run(P,br,m,tr);
+  $('o-ln').textContent='연 '+top.r.toFixed(2)+'% 기준';
+  $('o-bl').textContent=m+'개월 만에 깨면 받는 이자';$('o-bn').textContent='만기까지 두면 '+won(t.net)+' · 깰 때 금리 연 '+br.toFixed(2)+'% (우리은행 방식 예시)';$('o-bv').textContent=won(b.net);
+  const infl=Math.pow(1+CPI/100,N/12),real=(P+t.net)/infl-P;
+  $('o-rn').textContent='물가가 1년에 '+CPI+'%씩 오른다고 보면 · 지금 돈 가치로';$('o-rv').textContent=(real<0?'− ':'+ ')+man(Math.abs(real));
+  const over=Math.max(0,P+t.g-1e8);
+  $('o-pn').textContent=over?'한 곳마다 원금+이자 1억원까지 보호 · '+man(Math.floor(1e8/(1+top.r/100*N/12)/1e4)*1e4)+'까지 넣으면 이자도 보호':'원금+이자 1억원 안이라 모두 보호돼요';$('o-pv').textContent=over?man(over):'0원';
+  $('o-gw').hidden=!(t.g>2e7&&tr>0);
+  const days=Math.floor((Date.now()-new Date(CHK+'T00:00:00+09:00'))/864e5);$('o-old').hidden=days<30;$('o-old').textContent='금리를 확인한 지 '+days+'일 지났어요. 지금 금리와 다를 수 있으니 은행 앱에서 확인해 주세요.';
+}
+const press=(g,b)=>document.querySelectorAll('#'+g+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('#sg-n button').forEach(b=>b.addEventListener('click',()=>{N=+b.dataset.n;press('sg-n',b);calc()}));
+document.querySelectorAll('#sg-k button').forEach(b=>b.addEventListener('click',()=>{K=+b.dataset.k;press('sg-k',b);calc()}));
+document.querySelectorAll('form input,form select').forEach(el=>el.addEventListener('input',calc));
+$('reset').addEventListener('click',()=>{$('amt').value=10000;$('brk').value=6;$('mine').value='';$('tax').value='0.154';document.querySelector('#sg-n [data-n="12"]').click();document.querySelector('#sg-k [data-k="0"]').click()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||document.getElementById('ks')||document.getElementById('copy'))return;
+const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
+const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
+row.insertBefore(b,row.firstChild);
+// v59: 카카오 공유 SDK — 결과 숫자 제목·미리보기 이미지·'결과 보기' 버튼이 있는 카드로 보내요. SDK가 안 되면 예전 방식(공유 창·문구 복사)
+const KEY='f7f7f69141f9b1b7929ec2a96611e8b6';
+const kready=()=>{try{return!!(window.Kakao&&Kakao.isInitialized()&&Kakao.Share)}catch(_){return false}};
+(function(){if(window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}return}
+  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  sc.integrity='sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka';sc.crossOrigin='anonymous';sc.async=true;
+  sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}};document.head.appendChild(sc)})();
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
+function data(){const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const tot=[...slip.querySelectorAll('.total')].filter(vis).map(t=>[txt(t.querySelector('span')),txt(t.querySelector('b'))]);
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4).map(x=>{const a=x.children[0],v=x.querySelector('b');return a&&v?[txt(a),txt(v)]:null}).filter(Boolean);
+  return{h,mode:s?txt(s):'',tot,st:st?txt(st):'',ln}}
+function plain(d,u){const NL=String.fromCharCode(10),L=['[캘코 '+d.h+']'+(d.mode?' '+d.mode:'')];
+  d.tot.forEach(([a,v])=>L.push(a+': '+v));if(d.st)L.push(d.st);if(d.ln.length){L.push('');d.ln.forEach(([a,v])=>L.push('- '+a+': '+v))}
+  return L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u}
+const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',6000)};
+async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
+function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
+  const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
+  const desc=cut(d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:d.h),48);
+  const link={mobileWebUrl:u,webUrl:u};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
+    buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
+b.addEventListener('click',async()=>{const u=url();try{history.replaceState(null,'',u)}catch(_){}
+  const d=data(),m=plain(d,u);
+  if(kready()){try{card(d,u);
+      if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';
+        const c=msg.querySelector('button');c.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';c.addEventListener('click',()=>copy(m))}
+      return}catch(e){console.error(e)}}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+  copy(m)});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
+</body>
+</html>
