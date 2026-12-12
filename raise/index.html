@@ -31,7 +31,36 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
-</head>
+<style>
+.nx{margin:16px 0 2px;border:1.5px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;padding:14px 14px 6px;background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.nx h3{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.nx-i{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.nx-i:first-of-type{border-top:0;padding-top:2px}
+.nx-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nx-b{flex:1;min-width:0}
+.nx-b p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.nx-b p b{color:var(--accent)}
+.nx-b small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.nx-a{display:inline-block;margin-top:7px;margin-right:6px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--accent);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:999px;padding:5px 12px}
+.nx-a:hover{background:var(--accent);color:#fff}
+.k27{margin:6px 0 18px}
+.k27 h2{margin:0 0 10px;font-size:19px}
+.k27-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.k27-c{position:relative;display:flex;flex-direction:column;gap:3px;border-radius:18px;padding:16px 16px 14px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--k) 30%,var(--line));box-shadow:var(--shadow);overflow:hidden}
+.k27-c::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--k)}
+.k27-c small{font-size:12.5px;font-weight:800;color:color-mix(in srgb,var(--k) 80%,#000)}
+.k27-c strong{font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-.03em;color:color-mix(in srgb,var(--k) 85%,#000)}
+.k27-c span{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.k27-c a.go{margin-top:8px;align-self:flex-start;font-size:13.5px;font-weight:800;text-decoration:none;color:#fff;background:color-mix(in srgb,var(--k) 85%,#000);border-radius:999px;padding:6px 13px}
+.k27-f{display:flex;gap:6px;margin-top:8px}
+.k27-f input{width:100%;min-width:0;font-size:16px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.k27-f button{flex:none;font-size:13.5px;font-weight:800;border:0;border-radius:10px;padding:0 12px;color:#fff;background:color-mix(in srgb,var(--k) 85%,#000);cursor:pointer}
+.k27-more{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:13px}
+.k27-more a{text-decoration:none;color:var(--ink-2);background:var(--accent-soft);border-radius:999px;padding:5px 11px}
+.k27-more a b{color:var(--ink)}
+@media (max-width:720px){.k27-g{grid-template-columns:1fr;gap:10px}.k27-c strong{font-size:27px}}
+@media (prefers-color-scheme: dark){.k27-c small,.k27-c strong{color:var(--k)}.k27-c a.go,.k27-f button{color:#0f1117;background:var(--k)}.nx-n{color:#0f1117}.nx-a:hover{color:#0f1117}}
+</style></head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
@@ -93,6 +122,7 @@
         <div class="line"><span>실질 인상률<em id="o-realnote"></em></span><b id="o-real"></b></div>
       </div>
       <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+      <div class="nx" id="nx" hidden></div>
     </section>
   </div>
   <article>
@@ -141,7 +171,7 @@
     <h2>자주 묻는 질문</h2>
     <div class="faq"><details><summary>연봉이 5% 오르면 월급도 5% 오르나요?</summary><p>세전 월급은 5% 오르지만 실수령액은 그보다 적게 올라요. 오른 부분에 4대보험과 누진 세율이 붙기 때문이에요.</p></details><details><summary>평균 연봉 인상률은 얼마인가요?</summary><p>2025년 직장인(상용근로자) 평균 연봉은 5,061만원으로 1년 전보다 2.9% 올랐고, 2026년 상반기 평균 월급은 3.1% 올랐어요. 2027년에는 최저임금 3.7%, 공무원 보수 3.9%가 오르고, 외국계 기업은 평균 3.6% 인상을 예상해요. 한국은행이 보는 2027년 물가 상승률이 2.4%라서, 연봉이 2.4%보다 적게 오르면 실제 소득은 줄어드는 셈이에요.</p></details><details><summary>인상분이 소급되면 세금이 많이 떼이나요?</summary><p>소급분을 한 달에 몰아 받으면 그 달 원천징수 세금이 커질 수 있어요. 1년 세금은 연말정산 때 다시 계산해서 많이 뗐으면 돌려받아요.</p></details><details><summary>연봉이 올라서 세금 구간이 바뀌면 손해인가요?</summary><p>아니에요. 높은 세율은 구간을 넘은 부분에만 붙어서, 연봉이 오르면 실수령액은 항상 늘어요. 늘어나는 폭이 인상률보다 작을 뿐이에요.</p></details><details><summary>인상분 중 실제로 손에 남는 비율은 얼마나 되나요?</summary><p>연봉과 부양가족에 따라 다르지만 연봉 3천만원이면 약 88%, 4천~7천만원이면 약 76%, 1억원이면 약 70%예요(부양가족 1명, 3% 인상 기준). 위 계산기의 &#x27;인상분 실수령 비율&#x27;에서 내 경우를 바로 볼 수 있어요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연봉이 5% 오르면 월급도 5% 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "세전 월급은 5% 오르지만 실수령액은 그보다 적게 올라요. 오른 부분에 4대보험과 누진 세율이 붙기 때문이에요."}}, {"@type": "Question", "name": "평균 연봉 인상률은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2025년 직장인(상용근로자) 평균 연봉은 5,061만원으로 1년 전보다 2.9% 올랐고, 2026년 상반기 평균 월급은 3.1% 올랐어요. 2027년에는 최저임금 3.7%, 공무원 보수 3.9%가 오르고, 외국계 기업은 평균 3.6% 인상을 예상해요. 한국은행이 보는 2027년 물가 상승률이 2.4%라서, 연봉이 2.4%보다 적게 오르면 실제 소득은 줄어드는 셈이에요."}}, {"@type": "Question", "name": "인상분이 소급되면 세금이 많이 떼이나요?", "acceptedAnswer": {"@type": "Answer", "text": "소급분을 한 달에 몰아 받으면 그 달 원천징수 세금이 커질 수 있어요. 1년 세금은 연말정산 때 다시 계산해서 많이 뗐으면 돌려받아요."}}, {"@type": "Question", "name": "연봉이 올라서 세금 구간이 바뀌면 손해인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 높은 세율은 구간을 넘은 부분에만 붙어서, 연봉이 오르면 실수령액은 항상 늘어요. 늘어나는 폭이 인상률보다 작을 뿐이에요."}}, {"@type": "Question", "name": "인상분 중 실제로 손에 남는 비율은 얼마나 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "연봉과 부양가족에 따라 다르지만 연봉 3천만원이면 약 88%, 4천~7천만원이면 약 76%, 1억원이면 약 70%예요(부양가족 1명, 3% 인상 기준). 위 계산기의 '인상분 실수령 비율'에서 내 경우를 바로 볼 수 있어요."}}]}</script>
-    <p class="hint">최종 업데이트: 2026-12-06</p>
+    <p class="hint">최종 업데이트: 2026-12-12</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/salary/" data-k="연봉 실수령액 계산기 (2027 반영) 2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 실수령액 계산기 (2027 반영)</strong><span>2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/salary-rank/" data-k="내 연봉 상위 몇 % 계산기 국세청 통계로 내 연봉이 직장인 중 상위 몇 %, 100명 중 몇 번째인지 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>내 연봉 상위 몇 % 계산기</strong><span>국세청 통계로 내 연봉이 직장인 중 상위 몇 %, 100명 중 몇 번째인지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/bonus-tax/" data-k="성과급 세금 계산기 성과급 세후 실수령액과 원천징수·연말정산 환급 예상 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>성과급 세금 계산기</strong><span>성과급 세후 실수령액과 원천징수·연말정산 환급 예상</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -415,5 +445,28 @@ function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.clos
 document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
 document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
 </script>
+<script>(function(){
+const NXm=n=>Math.round(n/1e4).toLocaleString('ko-KR')+'만원';
+const NXw=n=>{n=Math.round(n);if(Math.abs(n)<1e4)return n.toLocaleString('ko-KR')+'원';const a=Math.floor(n/1e4),b=n%1e4;return a.toLocaleString('ko-KR')+'만'+(b?b.toLocaleString('ko-KR')+'원':'원')};
+const NXv=id=>{const e=document.getElementById(id);return e?Math.max(0,+e.value||0):0};
+const NXq=o=>Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+function NXrow(i,html,links){return `<div class="nx-i"><span class="nx-n">${i}</span><div class="nx-b">${html}${links.length?'<div>'+links.map(([h,t])=>`<a class="nx-a" href="${h}" data-nx>${t} →</a>`).join('')+'</div>':''}</div></div>`}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-nx]');if(a&&window.gtag)gtag('event','next_click',{calc:location.pathname,to:a.getAttribute('href').split('?')[0]})});
+
+const box=document.getElementById('nx');if(!box)return;
+function draw(){
+  const A=NXv('cur')*1e4,seg=document.querySelector('.seg button[aria-pressed="true"]'),md=seg?seg.dataset.m:'pct';
+  const B=md==='pct'?Math.round(A*(1+NXv('pct')/100)):NXv('newv')*1e4,inf=(+document.getElementById('infl').value||0)/100;
+  if(!(A>0&&B>0)){box.hidden=true;return}box.hidden=false;
+  const up=B-A,need=A*inf,p=up/A,real=(1+p)/(1+inf)-1,bm=Math.round(B/1e4),out=[];let i=0;
+  if(up<need)out.push(NXrow(++i,`<p>물가 ${(inf*100).toFixed(1)}%만 따라가려면 <b>${NXm(need)}</b>은 올라야 해요. 지금 인상안은 <b>${NXm(need-up)} 모자라서</b> 실제로는 깎인 셈이에요.</p><small>협상 기준선: 최소 ${(inf*100).toFixed(1)}% · 2027년 최저임금 3.7%, 공무원 3.9%, 외국계 예상 3.6%</small>`,[]));
+  else out.push(NXrow(++i,`<p>물가를 빼고도 <b>${NXm(up-need)}</b> 더 올랐어요 (실질 ${(real*100).toFixed(2)}%). 협상할 때는 '세전 인상액'보다 이 진짜 인상분을 기준으로 보세요.</p>`,[]));
+  out.push(NXrow(++i,`<p>2027년 1월부터 국민연금·장기요양·고용보험이 올라서, 위 월급(2026년 요율)보다 <b>한 달 1~2만원</b> 적게 들어와요. 연봉 5천이면 월 1만3,360원이에요.</p>`,[[`/salary/?`+NXq({annual:bm,nontax:NXv('nontax'),people:Math.max(1,NXv('people')),kids:NXv('kids')}),'새 연봉으로 2027 월급 보기']]));
+  out.push(NXrow(++i,`<p>새 연봉 <b>${bm.toLocaleString('ko-KR')}만원</b>, 같은 직장인 중 어디쯤일까요? 협상 근거로 쓰기 좋아요.</p>`,[[`/salary-rank/?`+NXq({annual:bm}),'내 연봉 상위 몇 % 보기']]));
+  out.push(NXrow(++i,real<0?`<p>물가보다 덜 올랐다면 이직도 숫자로 따져 볼 때예요. 지금 나가면 받는 퇴직금·연차수당·실업급여부터 확인해 보세요.</p>`:`<p>이직 제안과 비교 중이라면, 지금 회사를 나갈 때 받는 퇴직금·연차수당도 같이 계산해 보세요.</p>`,[['/quit-check/','퇴사·이직 전 돈 체크']]));
+  box.innerHTML='<h3>이 결과로 다음에 할 일</h3>'+out.join('');
+}
+const t=document.getElementById('o-inc');if(t)new MutationObserver(draw).observe(t,{childList:true,characterData:true,subtree:true});draw();
+})();</script>
 </body>
 </html>
