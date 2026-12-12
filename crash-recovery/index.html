@@ -405,5 +405,11 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
 </body>
 </html>
