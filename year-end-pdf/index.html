@@ -31,7 +31,25 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
-</head>
+<style>
+.cal{border:1.5px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;padding:14px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));display:flex;flex-direction:column;gap:10px}
+.cal h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.cal>p{margin:-4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.cal ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cal li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.cal li:first-child{border-top:0}
+.cal label{flex:1;min-width:0;display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:14px;line-height:1.45;cursor:pointer;font-weight:400}
+.cal label input{width:20px;height:20px;flex:none;margin-top:1px}
+.cal label b{display:block;font-size:12.5px;font-weight:800;color:var(--accent)}
+.cal li a{flex:none;font-size:12px;font-weight:700;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.cal li a:hover{border-color:var(--accent);color:var(--accent)}
+.cal-go{font:inherit;font-size:15.5px;font-weight:800;border:0;border-radius:12px;padding:13px 16px;background:var(--accent);color:#fff;cursor:pointer}
+.cal-go:disabled{opacity:.45;cursor:default}
+.cal .msg{font-size:13px;font-weight:700;color:var(--ok)}
+.cal .msg:empty{display:none}
+.cal small{font-size:12px;color:var(--ink-3);line-height:1.55}
+@media (prefers-color-scheme: dark){.cal-go{color:#0f1117}}
+</style></head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
@@ -619,5 +637,58 @@ function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.clos
 document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
 document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
 </script>
-</body>
+<script>
+(function(){
+const box=document.getElementById('dg-res')||document.getElementById('yp-res');if(!box)return;
+const DIAG=location.pathname.replace(/\//g,'')||'home';
+const p2=n=>String(n).padStart(2,'0'), ymd=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+const W='일월화수목금토';
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+function pd(s){s=String(s||'');if(!s||/^오늘/.test(s))return null;let m,d=null;
+  if((m=s.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})\s*~\s*(\d{1,2})일/)))d=new Date(+m[1],m[2]-1,+m[4]);
+  else if((m=s.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/)))d=new Date(+m[1],m[2]-1,+m[3]);
+  else if((m=s.match(/(\d{4})년\s*(\d{1,2})월\s*말/)))d=new Date(+m[1],+m[2],0);
+  else if((m=s.match(/(\d{1,2})월\s*(\d{1,2})일/))){const t=today();d=new Date(t.getFullYear(),m[1]-1,+m[2]);if(d<t)d=new Date(t.getFullYear()+1,m[1]-1,+m[2])}
+  if(!d||isNaN(d)||d<today())return null;return d}
+function items(){return [...box.querySelectorAll('.dg-todo li')].map(li=>{const due=li.querySelector('.dg-due'),b=li.querySelector('.tt b'),sp=li.querySelector('.tt span');
+    const d=due&&pd(due.textContent);if(!d)return null;
+    return {d,due:due.textContent.trim(),t:(b?b.textContent:'').replace(/^\d+\.\s*/,'').trim(),x:(sp?sp.textContent:'').trim()}}).filter(Boolean)
+  .sort((a,b)=>a.d-b.d)}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ie=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function fold(l){const e=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=e.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const cut=(s,k)=>s.length>k?s.slice(0,k-1)+'…':s;
+function desc(it){return '마감: '+it.due+(it.x?'\n'+cut(it.x,260):'')+'\n\n내 결과 다시 보기: '+location.href+'\n(캘코 calqo.kr — 숫자는 홈택스·회사·은행 안내로 꼭 확인하세요)'}
+function ics(list){const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calqo.kr//diag//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:캘코 마감일'];
+  list.forEach((it,i)=>{const e=new Date(it.d);e.setDate(e.getDate()+1);
+    L.push('BEGIN:VEVENT','UID:'+ymd(it.d)+'-'+i+'-'+Math.random().toString(36).slice(2,10)+'@calqo.kr','DTSTAMP:'+st,
+      'DTSTART;VALUE=DATE:'+ymd(it.d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+ie('[캘코] '+it.t),'DESCRIPTION:'+ie(desc(it)),'URL:'+location.href,'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('내일 마감 · '+it.t),'TRIGGER:-PT15H','END:VALARM',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('오늘 마감 · '+it.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
+function gurl(it){const e=new Date(it.d);e.setDate(e.getDate()+1);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('[캘코] '+it.t)+'&dates='+ymd(it.d)+'/'+ymd(e)+'&details='+encodeURIComponent(desc(it))}
+function draw(){if(box.hidden||box.querySelector('.cal'))return;const ol=box.querySelector('.dg-todo');if(!ol)return;const L=items();if(!L.length)return;
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inapp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+  const el=document.createElement('div');el.className='cal';
+  el.innerHTML=`<h3>📅 마감일, 휴대폰 달력에 넣기</h3><p>날짜가 정해진 할 일 ${L.length}개예요. 넣어 두면 <b>전날·당일 오전 9시</b>에 알림이 울리고, 알림을 누르면 이 결과로 다시 올 수 있어요.</p>
+  <ul>`+L.map((it,i)=>`<li><label><input type="checkbox" data-i="${i}" checked><span><b>${it.d.getMonth()+1}월 ${it.d.getDate()}일 (${W[it.d.getDay()]})${it.d.getFullYear()!==today().getFullYear()?' · '+it.d.getFullYear()+'년':''}</b>${esc(it.t)}</span></label><a href="${esc(gurl(it))}" target="_blank" rel="noopener" data-g="${i}">구글 캘린더</a></li>`).join('')+`</ul>
+  <button type="button" class="cal-go">선택한 ${L.length}개 달력에 넣기</button><span class="msg" role="status"></span>
+  <small>${ios?'아이폰은 열리는 화면에서 <b>모두 추가</b>를 누르면 돼요.':'안드로이드는 받은 파일(캘코_마감일.ics)을 눌러 달력 앱으로 열거나, 할 일 옆 <b>구글 캘린더</b>로 하나씩 넣어도 돼요.'}${inapp?' 카카오톡·네이버 앱 안에서 안 열리면 오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.':''} 달력 파일은 이 휴대폰 안에서 만들어져요. 캘코 서버로는 아무것도 보내지 않아요.</small>`;
+  ol.after(el);
+  const go=el.querySelector('.cal-go'),msg=el.querySelector('.msg'),cbs=[...el.querySelectorAll('input[type=checkbox]')];
+  const sel=()=>cbs.filter(c=>c.checked).map(c=>L[+c.dataset.i]);
+  cbs.forEach(c=>c.addEventListener('change',()=>{const n=sel().length;go.disabled=!n;go.textContent=n?`선택한 ${n}개 달력에 넣기`:'넣을 마감일을 골라 주세요'}));
+  go.addEventListener('click',()=>{const s=sel();if(!s.length)return;
+    const blob=new Blob([ics(s)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob);
+    if(ios){location.href=u}else{const a=document.createElement('a');a.href=u;a.download='캘코_마감일.ics';document.body.appendChild(a);a.click();a.remove()}
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    msg.textContent=ios?'달력 화면이 열려요. 모두 추가를 눌러 주세요.':'달력 파일을 받았어요. 파일을 눌러 달력 앱으로 열어 주세요.';
+    if(window.gtag)gtag('event','cal_add',{diag:DIAG,n:s.length,via:'ics'})});
+  el.querySelectorAll('a[data-g]').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','cal_add',{diag:DIAG,n:1,via:'google'})}))}
+new MutationObserver(draw).observe(box,{childList:true,attributes:true,attributeFilter:['hidden']});draw();
+})();
+</script></body>
 </html>

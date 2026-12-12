@@ -31,7 +31,25 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
-<style>#dg-quiz:has(#dg-sy){flex-flow:row wrap;column-gap:4%}#dg-quiz:has(#dg-sy)>*{width:100%}#dg-quiz .dg-f:has(#dg-sy),#dg-quiz .dg-f:has(#dg-sm),#dg-quiz .dg-f:has(#dg-sd){min-width:0}#dg-quiz .dg-f:has(#dg-sy) input,#dg-quiz .dg-f:has(#dg-sm) input,#dg-quiz .dg-f:has(#dg-sd) input{width:100%;min-width:0}#dg-quiz .dg-f:has(#dg-sy){width:38%}#dg-quiz .dg-f:has(#dg-sm),#dg-quiz .dg-f:has(#dg-sd){width:25%}.dg-f:has(#dg-sy) .dg-num-v,.dg-f:has(#dg-sm) .dg-num-v,.dg-f:has(#dg-sd) .dg-num-v{display:none}</style></head>
+<style>#dg-quiz:has(#dg-sy){flex-flow:row wrap;column-gap:4%}#dg-quiz:has(#dg-sy)>*{width:100%}#dg-quiz .dg-f:has(#dg-sy),#dg-quiz .dg-f:has(#dg-sm),#dg-quiz .dg-f:has(#dg-sd){min-width:0}#dg-quiz .dg-f:has(#dg-sy) input,#dg-quiz .dg-f:has(#dg-sm) input,#dg-quiz .dg-f:has(#dg-sd) input{width:100%;min-width:0}#dg-quiz .dg-f:has(#dg-sy){width:38%}#dg-quiz .dg-f:has(#dg-sm),#dg-quiz .dg-f:has(#dg-sd){width:25%}.dg-f:has(#dg-sy) .dg-num-v,.dg-f:has(#dg-sm) .dg-num-v,.dg-f:has(#dg-sd) .dg-num-v{display:none}</style><style>
+.cal{border:1.5px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:16px;padding:14px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));display:flex;flex-direction:column;gap:10px}
+.cal h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.cal>p{margin:-4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.cal ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cal li{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.cal li:first-child{border-top:0}
+.cal label{flex:1;min-width:0;display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:14px;line-height:1.45;cursor:pointer;font-weight:400}
+.cal label input{width:20px;height:20px;flex:none;margin-top:1px}
+.cal label b{display:block;font-size:12.5px;font-weight:800;color:var(--accent)}
+.cal li a{flex:none;font-size:12px;font-weight:700;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.cal li a:hover{border-color:var(--accent);color:var(--accent)}
+.cal-go{font:inherit;font-size:15.5px;font-weight:800;border:0;border-radius:12px;padding:13px 16px;background:var(--accent);color:#fff;cursor:pointer}
+.cal-go:disabled{opacity:.45;cursor:default}
+.cal .msg{font-size:13px;font-weight:700;color:var(--ok)}
+.cal .msg:empty{display:none}
+.cal small{font-size:12px;color:var(--ink-3);line-height:1.55}
+@media (prefers-color-scheme: dark){.cal-go{color:#0f1117}}
+</style></head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
@@ -225,10 +243,10 @@ function DIAG(A){
   else{head=`${mkw(L)}에 나가면 약 <em>${mw(total)}</em>을 받아요`;sub=parts.join(' + ')+'이에요.'+(uiOK?` 실업급여는 하루 ${uday.toLocaleString('ko-KR')}원씩, 약 ${Math.round(udays/30*10)/10}개월 동안 나눠 받아요.`:'')}
   const T=[],Wn=[];
   if(best&&best.g>=3e5)T.push({s:99,t:`마지막 근무일을 ${mk(best.d)}로 미룰 수 있는지 회사와 이야기하기`,due:`사직서 내기 전`,d:`${best.why}까지 재직하면 ${mw(best.g)}을 더 받아요. 퇴직금·연차는 '1년 근로 다음 날(입사 기념일)'에 재직해야 생기고, 성과급은 지급일 재직 조건이 붙는 경우가 많아요. 사직서의 퇴사일은 '마지막 근무일 다음 날'로 적는 회사도 있으니 날짜를 꼭 맞춰 보세요.`});
-  if(uiOK)T.push({s:96,t:'고용24에서 실업급여 신청하기',due:`퇴사 다음 날부터 바로 (${ymk(addM(addD(L,1),12))} 전까지 다 받아야 해요)`,d:`회사가 이직확인서에 퇴사 사유를 '${{push:'경영상 필요·권고사직',contract:'계약 기간 만료',just:'정당한 사유'}[why]}'로 적었는지 먼저 확인하세요. 고용24에서 구직 등록 → 수급자격 신청 교육(온라인) → 고용센터 방문 순서예요. 예상: 하루 ${uday.toLocaleString('ko-KR')}원 × ${udays}일 = ${mw(uiTot)}.`});
-  if(B.lpay>0)T.push({s:88,t:`남은 연차 ${B.days}일, 쓰고 나갈지 돈으로 받을지 정하기`,due:'퇴사 2~3주 전',d:`돈으로 받으면 약 ${mw(B.lpay)}(세전, 월급 ÷ 209 × 8 × ${B.days}일)이에요.${B.lv.n?` 지금 남은 ${X.left}일에 퇴사 전까지 새로 생기는 ${B.lv.n}일을 더했어요.`:''} 회사가 연차 사용 촉진을 했으면 수당이 없을 수 있으니 확인하세요.`});
-  if(B.sev>0&&age<55)T.push({s:86,t:'IRP 계좌 만들어 회사에 알려 주기',due:'퇴사 1~2주 전',d:`55세 전에 받는 퇴직금은 IRP 계좌로 받는 게 원칙이에요(300만원 이하 등 예외). 퇴직금은 퇴사 후 14일 안에 들어와요. 바로 찾으면 퇴직소득세 ${mw(B.tax)}을 떼고, 55세 이후 연금으로 받으면 세금이 약 ${mw(B.tax*.3)} 줄어요.`});
-  else if(B.sev>0)T.push({s:80,t:'퇴직금 받을 계좌 정하기 (IRP면 세금 30% 덜)',due:'퇴사 1~2주 전',d:`퇴직금은 퇴사 후 14일 안에 들어와요. 바로 받으면 퇴직소득세 ${mw(B.tax)}을 떼고, IRP에 넣어 연금으로 받으면 약 ${mw(B.tax*.3)} 줄어요.`});
+  if(uiOK)T.push({s:96,t:'고용24에서 실업급여 신청하기',due:`퇴사 다음 날 ${ymk(addD(L,1))}부터 바로 (${ymk(addM(addD(L,1),12))} 전까지 다 받아야 해요)`,d:`회사가 이직확인서에 퇴사 사유를 '${{push:'경영상 필요·권고사직',contract:'계약 기간 만료',just:'정당한 사유'}[why]}'로 적었는지 먼저 확인하세요. 고용24에서 구직 등록 → 수급자격 신청 교육(온라인) → 고용센터 방문 순서예요. 예상: 하루 ${uday.toLocaleString('ko-KR')}원 × ${udays}일 = ${mw(uiTot)}.`});
+  if(B.lpay>0)T.push({s:88,t:`남은 연차 ${B.days}일, 쓰고 나갈지 돈으로 받을지 정하기`,due:`퇴사 2~3주 전 (${ymk(addD(L,-14))}까지)`,d:`돈으로 받으면 약 ${mw(B.lpay)}(세전, 월급 ÷ 209 × 8 × ${B.days}일)이에요.${B.lv.n?` 지금 남은 ${X.left}일에 퇴사 전까지 새로 생기는 ${B.lv.n}일을 더했어요.`:''} 회사가 연차 사용 촉진을 했으면 수당이 없을 수 있으니 확인하세요.`});
+  if(B.sev>0&&age<55)T.push({s:86,t:'IRP 계좌 만들어 회사에 알려 주기',due:`퇴사 1~2주 전 (${ymk(addD(L,-7))}까지)`,d:`55세 전에 받는 퇴직금은 IRP 계좌로 받는 게 원칙이에요(300만원 이하 등 예외). 퇴직금은 퇴사 후 14일 안에 들어와요. 바로 찾으면 퇴직소득세 ${mw(B.tax)}을 떼고, 55세 이후 연금으로 받으면 세금이 약 ${mw(B.tax*.3)} 줄어요.`});
+  else if(B.sev>0)T.push({s:80,t:'퇴직금 받을 계좌 정하기 (IRP면 세금 30% 덜)',due:`퇴사 1~2주 전 (${ymk(addD(L,-7))}까지)`,d:`퇴직금은 퇴사 후 14일 안에 들어와요. 바로 받으면 퇴직소득세 ${mw(B.tax)}을 떼고, IRP에 넣어 연금으로 받으면 약 ${mw(B.tax*.3)} 줄어요.`});
   if(!gotJob)T.push({s:84,t:'건강보험 어떻게 할지 정하기',due:'첫 지역보험료 고지서 납부기한 + 2개월 안',d:`퇴사하면 지역가입자로 바뀌어요. ① 가족이 직장가입자면 피부양자 등록(소득·재산 기준), ② 안 되면 ${mon>=12?'임의계속가입 신청으로 최대 36개월 동안 회사 다닐 때 내 몫 보험료만 내기(퇴사 전 18개월 중 1년 이상 직장가입자)':'지역보험료(재산·소득 기준)'} 순서로 따져 보세요.${mon>=12?' 지역보험료가 더 싸면 그대로 두면 돼요.':''}`});
   if(L.getFullYear()===2026)T.push({s:gotJob?82:74,t:'2026년 연말정산은 2027년 5월에 직접 마무리하기',due:'2027년 5월 31일',d:`12월에 퇴사하면 회사는 기본 공제만으로 정산해요. 카드·의료비·교육비·월세·연금저축 공제는 2027년 5월 종합소득세 신고(홈택스)로 더 돌려받을 수 있어요.${gotJob?' 새 회사는 2027년 소득만 정산해요.':''}`});
   else T.push({s:gotJob?82:74,t:'2026년 연말정산 서류 퇴사 전에 내기',due:L<new Date(2027,0,15)?'간소화 자료 열리는 1월 15일 이후':'퇴사 전',d:`2026년분 연말정산은 ${mk(L)}까지 다니는 이 회사에서 해요. 간소화 자료가 1월 15일쯤 열리니 그 뒤 서류를 내고 나가세요. 못 냈으면 2027년 5월에 직접 신고하면 돼요.${gotJob?' 2027년 이 회사에서 받은 급여는 새 회사에 원천징수영수증을 내 합쳐서 정산해요.':' 2027년 받은 급여는 2028년 5월에 신고해요.'}`});
@@ -352,5 +370,58 @@ function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.clos
 document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
 document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
 </script>
-</body>
+<script>
+(function(){
+const box=document.getElementById('dg-res')||document.getElementById('yp-res');if(!box)return;
+const DIAG=location.pathname.replace(/\//g,'')||'home';
+const p2=n=>String(n).padStart(2,'0'), ymd=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+const W='일월화수목금토';
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+function pd(s){s=String(s||'');if(!s||/^오늘/.test(s))return null;let m,d=null;
+  if((m=s.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})\s*~\s*(\d{1,2})일/)))d=new Date(+m[1],m[2]-1,+m[4]);
+  else if((m=s.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/)))d=new Date(+m[1],m[2]-1,+m[3]);
+  else if((m=s.match(/(\d{4})년\s*(\d{1,2})월\s*말/)))d=new Date(+m[1],+m[2],0);
+  else if((m=s.match(/(\d{1,2})월\s*(\d{1,2})일/))){const t=today();d=new Date(t.getFullYear(),m[1]-1,+m[2]);if(d<t)d=new Date(t.getFullYear()+1,m[1]-1,+m[2])}
+  if(!d||isNaN(d)||d<today())return null;return d}
+function items(){return [...box.querySelectorAll('.dg-todo li')].map(li=>{const due=li.querySelector('.dg-due'),b=li.querySelector('.tt b'),sp=li.querySelector('.tt span');
+    const d=due&&pd(due.textContent);if(!d)return null;
+    return {d,due:due.textContent.trim(),t:(b?b.textContent:'').replace(/^\d+\.\s*/,'').trim(),x:(sp?sp.textContent:'').trim()}}).filter(Boolean)
+  .sort((a,b)=>a.d-b.d)}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ie=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function fold(l){const e=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=e.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const cut=(s,k)=>s.length>k?s.slice(0,k-1)+'…':s;
+function desc(it){return '마감: '+it.due+(it.x?'\n'+cut(it.x,260):'')+'\n\n내 결과 다시 보기: '+location.href+'\n(캘코 calqo.kr — 숫자는 홈택스·회사·은행 안내로 꼭 확인하세요)'}
+function ics(list){const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calqo.kr//diag//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:캘코 마감일'];
+  list.forEach((it,i)=>{const e=new Date(it.d);e.setDate(e.getDate()+1);
+    L.push('BEGIN:VEVENT','UID:'+ymd(it.d)+'-'+i+'-'+Math.random().toString(36).slice(2,10)+'@calqo.kr','DTSTAMP:'+st,
+      'DTSTART;VALUE=DATE:'+ymd(it.d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+ie('[캘코] '+it.t),'DESCRIPTION:'+ie(desc(it)),'URL:'+location.href,'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('내일 마감 · '+it.t),'TRIGGER:-PT15H','END:VALARM',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('오늘 마감 · '+it.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT')});
+  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
+function gurl(it){const e=new Date(it.d);e.setDate(e.getDate()+1);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('[캘코] '+it.t)+'&dates='+ymd(it.d)+'/'+ymd(e)+'&details='+encodeURIComponent(desc(it))}
+function draw(){if(box.hidden||box.querySelector('.cal'))return;const ol=box.querySelector('.dg-todo');if(!ol)return;const L=items();if(!L.length)return;
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inapp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+  const el=document.createElement('div');el.className='cal';
+  el.innerHTML=`<h3>📅 마감일, 휴대폰 달력에 넣기</h3><p>날짜가 정해진 할 일 ${L.length}개예요. 넣어 두면 <b>전날·당일 오전 9시</b>에 알림이 울리고, 알림을 누르면 이 결과로 다시 올 수 있어요.</p>
+  <ul>`+L.map((it,i)=>`<li><label><input type="checkbox" data-i="${i}" checked><span><b>${it.d.getMonth()+1}월 ${it.d.getDate()}일 (${W[it.d.getDay()]})${it.d.getFullYear()!==today().getFullYear()?' · '+it.d.getFullYear()+'년':''}</b>${esc(it.t)}</span></label><a href="${esc(gurl(it))}" target="_blank" rel="noopener" data-g="${i}">구글 캘린더</a></li>`).join('')+`</ul>
+  <button type="button" class="cal-go">선택한 ${L.length}개 달력에 넣기</button><span class="msg" role="status"></span>
+  <small>${ios?'아이폰은 열리는 화면에서 <b>모두 추가</b>를 누르면 돼요.':'안드로이드는 받은 파일(캘코_마감일.ics)을 눌러 달력 앱으로 열거나, 할 일 옆 <b>구글 캘린더</b>로 하나씩 넣어도 돼요.'}${inapp?' 카카오톡·네이버 앱 안에서 안 열리면 오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.':''} 달력 파일은 이 휴대폰 안에서 만들어져요. 캘코 서버로는 아무것도 보내지 않아요.</small>`;
+  ol.after(el);
+  const go=el.querySelector('.cal-go'),msg=el.querySelector('.msg'),cbs=[...el.querySelectorAll('input[type=checkbox]')];
+  const sel=()=>cbs.filter(c=>c.checked).map(c=>L[+c.dataset.i]);
+  cbs.forEach(c=>c.addEventListener('change',()=>{const n=sel().length;go.disabled=!n;go.textContent=n?`선택한 ${n}개 달력에 넣기`:'넣을 마감일을 골라 주세요'}));
+  go.addEventListener('click',()=>{const s=sel();if(!s.length)return;
+    const blob=new Blob([ics(s)],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob);
+    if(ios){location.href=u}else{const a=document.createElement('a');a.href=u;a.download='캘코_마감일.ics';document.body.appendChild(a);a.click();a.remove()}
+    setTimeout(()=>URL.revokeObjectURL(u),60000);
+    msg.textContent=ios?'달력 화면이 열려요. 모두 추가를 눌러 주세요.':'달력 파일을 받았어요. 파일을 눌러 달력 앱으로 열어 주세요.';
+    if(window.gtag)gtag('event','cal_add',{diag:DIAG,n:s.length,via:'ics'})});
+  el.querySelectorAll('a[data-g]').forEach(a=>a.addEventListener('click',()=>{if(window.gtag)gtag('event','cal_add',{diag:DIAG,n:1,via:'google'})}))}
+new MutationObserver(draw).observe(box,{childList:true,attributes:true,attributeFilter:['hidden']});draw();
+})();
+</script></body>
 </html>
