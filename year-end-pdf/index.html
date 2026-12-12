@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연말정산 간소화 PDF 자동 진단 2026 · 올리면 공제 빠진 것 확인 | 캘코</title>
+<meta name="description" content="홈택스 연말정산 간소화 PDF를 넣으면 카드 25% 문턱·의료비 3%·실손보험금 빼기·청약·전세대출 400만원 한도까지 항목별로 진단해요. PDF는 서버로 보내지 않아요.">
+<link rel="canonical" href="https://calqo.kr/year-end-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="연말정산 간소화 PDF 자동 진단 2026 · 올리면 공제 빠진 것 확인 | 캘코">
+<meta property="og:description" content="홈택스 연말정산 간소화 PDF를 넣으면 카드 25% 문턱·의료비 3%·실손보험금 빼기·청약·전세대출 400만원 한도까지 항목별로 진단해요. PDF는 서버로 보내지 않아요.">
+<meta property="og:url" content="https://calqo.kr/year-end-pdf/">
+<meta property="og:image" content="https://calqo.kr/assets/og/year-end-tax.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="연말정산 간소화 PDF 자동 진단 2026 · 올리면 공제 빠진 것 확인 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연말정산 간소화 PDF 자동 진단 2026 · 올리면 공제 빠진 것 확인 | 캘코">
+<meta name="twitter:description" content="홈택스 연말정산 간소화 PDF를 넣으면 카드 25% 문턱·의료비 3%·실손보험금 빼기·청약·전세대출 400만원 한도까지 항목별로 진단해요. PDF는 서버로 보내지 않아요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/year-end-tax.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax" class=on aria-current=page>절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<style>
+.dg{display:flex;flex-direction:column;gap:14px;max-width:720px;width:100%}
+.dg-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:14px}
+.dg-prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--ink-3)}
+.dg-prog .bar{flex:1;height:8px}
+.dg-q{margin:0;font-size:clamp(19px,4.6vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.dg-qh{margin:-6px 0 0;font-size:13.5px;color:var(--ink-3)}
+.dg-f{display:flex;flex-direction:column;gap:8px}
+.dg-f>b{font-size:14px;font-weight:700}
+.dg-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dg-opts button{font:inherit;font-size:15px;font-weight:700;text-align:left;color:var(--ink);background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center}
+.dg-opts button small{font-size:12.5px;font-weight:500;color:var(--ink-3)}
+.dg-opts button:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.dg-opts button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.dg-num{display:flex;align-items:center;gap:8px}
+.dg-num input{font-size:20px;font-weight:700;max-width:220px}
+.dg-num span{font-weight:700;color:var(--ink-2)}
+.dg-num-v{font-size:13px;color:var(--ink-3);min-height:18px}
+.dg-nav{display:flex;gap:8px;justify-content:space-between}
+.dg-nav button{font:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:13px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.dg-nav button.go{flex:1;background:var(--accent);border-color:var(--accent);color:#fff}
+.dg-nav button.go:disabled{opacity:.45;cursor:default}
+.dg-nav button[hidden]{display:none}
+.dg-sum{display:flex;flex-wrap:wrap;gap:6px}
+.dg-sum button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.dg-sum button:hover{border-color:var(--accent);color:var(--accent)}
+.dg-head{border-radius:14px;padding:18px;background:var(--accent-soft);display:flex;flex-direction:column;gap:6px}
+.dg-head small{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.dg-head b{font-size:clamp(20px,5vw,25px);line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.dg-head b em{font-style:normal;color:var(--accent)}
+.dg-head p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.dg-head.warn{background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.dg-head.warn small,.dg-head.warn b em{color:var(--warn)}
+.dg-res h3{margin:6px 0 0;font-size:16.5px;font-weight:800}
+.dg-todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.dg-todo li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.dg-todo input{width:22px;height:22px;margin-top:1px;flex:none}
+.dg-todo .tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dg-todo .tt b{font-size:15.5px;line-height:1.4}
+.dg-todo .tt span{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.dg-due{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.dg-todo li.done .tt b{text-decoration:line-through;color:var(--ink-3)}
+.dg-warn{display:flex;flex-direction:column;gap:8px}
+.dg-warn div{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:0 12px 12px 0;padding:11px 14px;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.dg-warn div b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.dg-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.dg-links a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dg-links a b{font-size:14.5px}
+.dg-links a span{font-size:12.5px;color:var(--ink-3)}
+.dg-links a:hover{border-color:var(--accent)}
+.dg-links a:hover b{color:var(--accent)}
+.dg-ai{border:2px solid var(--accent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.dg-ai h3{margin:0;display:flex;align-items:center;gap:8px}
+.dg-ai p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.dg-ai textarea{font:inherit;font-size:14px;line-height:1.6;width:100%;min-height:210px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink)}
+.dg-ai button{font:inherit;font-size:15.5px;font-weight:800;border:0;border-radius:12px;padding:13px 16px;background:var(--accent);color:#fff;cursor:pointer}
+.dg-ai .msg{font-size:13px;font-weight:700;color:var(--ok);min-height:0}
+.dg-ai .msg:empty{display:none}
+.dg-ai small{font-size:12px;color:var(--ink-3);line-height:1.5}
+.dg-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dg-act button{font:inherit;font-size:14px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);border-radius:12px;padding:11px 14px;cursor:pointer}
+.dg-act button:hover{border-color:var(--accent);color:var(--accent)}
+.dg-act .share-msg{grid-column:1/-1}
+.dg-why{font-size:12.5px;color:var(--ink-3);margin:0}
+.dg-intro{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-3);margin:0;padding:0;list-style:none}
+.dg-intro li::before{content:"✓ ";color:var(--accent);font-weight:800}
+.dg-box{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:14px 0 0;text-decoration:none;color:var(--ink)}
+.dg-box b{color:var(--accent)}
+</style>
+<style>
+.yp-in{display:grid;grid-template-columns:1fr;gap:14px}
+.yp-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:16px;padding:26px 16px;background:var(--accent-soft);cursor:pointer;transition:background .15s}
+.yp-drop.on{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.yp-drop b{font-size:17px;font-weight:800;color:var(--accent)}
+.yp-drop span{font-size:13px;color:var(--ink-2)}
+.yp-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.yp-lock{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--ok) 10%,transparent);font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.yp-lock b{color:var(--ink)}
+.yp-lock i{font-style:normal;font-size:20px;line-height:1}
+.yp-pw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.yp-pw input{max-width:220px;font-size:16px}
+.yp-pw button,.yp-demo{font:inherit;font-size:14px;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2)}
+.yp-pw button{background:var(--accent);border-color:var(--accent);color:#fff}
+.yp-demo:hover{border-color:var(--accent);color:var(--accent)}
+.yp-st{font-size:13.5px;font-weight:700;min-height:0;margin:0}
+.yp-st:empty{display:none}
+.yp-st.err{color:var(--warn)}
+.yp-tb{width:100%;max-width:100%;min-width:0;border-collapse:collapse;font-size:14px;table-layout:fixed;display:table}
+.yp-tb th:nth-child(2),.yp-tb td.n{width:96px}
+.yp-tb td:first-child{word-break:keep-all;overflow-wrap:anywhere}
+.yp-tb th,.yp-tb td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.yp-tb th{font-size:12.5px;color:var(--ink-3);font-weight:700}
+.yp-tb td.n{text-align:right;white-space:nowrap;font-weight:700}
+.yp-tb td small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.5;margin-top:2px;font-weight:400}
+.yp-bd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.yp-bd.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.yp-bd.no{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.yp-bd.ck{color:var(--accent);background:var(--accent-soft)}
+.yp-bd.au{color:var(--ink-3);background:var(--surface-2)}
+.yp-demo-tag{font-size:12.5px;font-weight:800;color:var(--warn)}
+@media (max-width:560px){.yp-tb th:nth-child(2),.yp-tb td.n{font-size:13px;width:78px}.yp-tb td,.yp-tb th{padding:9px 4px}}
+</style>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#tax">연말정산·절세</a><span>›</span>간소화 PDF 진단</div>
+    <h1>연말정산 간소화 PDF 자동 진단</h1>
+    <p class="lead">홈택스에서 받은 <b>간소화 PDF를 넣으면</b> 항목마다 공제가 실제로 붙는지, 한도·문턱에 걸렸는지, 따로 챙길 서류가 뭔지 바로 정리해 드려요.</p>
+    <span class="tag">2026년 귀속 (2027년 1~2월 정산) 기준</span>
+  </header>
+  <div class="dg">
+    <div class="dg-card yp-in">
+      <div class="yp-lock"><i>🔒</i><span><b>PDF는 캘코 서버로 보내지 않아요.</b> 지금 이 화면(내 휴대폰·컴퓨터) 안에서만 읽고, 닫으면 사라져요. 주민번호·병원 이름은 결과에 남기지 않아요.</span></div>
+      <div class="dg-f"><b>1. 연봉(세전)은 얼마예요?</b><div class="dg-num"><input id="yp-sal" type="number" inputmode="numeric" min="0" step="1" aria-label="연봉 만원"><span>만원</span></div><div class="dg-num-v" id="yp-sal-v"></div></div>
+      <div class="dg-f"><b>2. 자녀는요?</b><div class="dg-opts yp-opts"><button type="button" data-f="kids" data-v="0" aria-pressed="false">없음</button><button type="button" data-f="kids" data-v="1" aria-pressed="false">1명</button><button type="button" data-f="kids" data-v="2" aria-pressed="false">2명 이상</button></div></div>
+      <div class="dg-f"><b>3. 12월 31일 기준 집은요?</b><div class="dg-opts yp-opts"><button type="button" data-f="house" data-v="hh" aria-pressed="false">무주택 세대주<small>전세·월세 내 이름으로</small></button><button type="button" data-f="house" data-v="sp" aria-pressed="false">무주택 · 세대주의 배우자</button><button type="button" data-f="house" data-v="mem" aria-pressed="false">무주택 세대원<small>부모님 세대 등</small></button><button type="button" data-f="house" data-v="own" aria-pressed="false">집 있음</button></div></div>
+      <div class="dg-f"><b>4. 간소화 PDF를 넣어 주세요</b>
+        <label class="yp-drop" id="yp-drop"><input id="yp-file" type="file" accept="application/pdf,.pdf" aria-label="간소화 PDF 고르기"><b>📄 PDF 고르기</b><span>또는 여기로 끌어다 놓기 · 홈택스 [한 번에 내려받기] PDF</span></label>
+        <div class="yp-pw" id="yp-pwb" hidden><input id="yp-pw" type="password" autocomplete="off" placeholder="PDF 비밀번호" aria-label="PDF 비밀번호"><button type="button" id="yp-pwgo">열기</button></div>
+        <p class="yp-st" id="yp-st" role="status"></p>
+      </div>
+      <button type="button" class="yp-demo" id="yp-demo">PDF가 아직 없어요 · 예시로 먼저 보기</button>
+    </div>
+    <div id="yp-res" hidden></div>
+  </div>
+  <article>
+    <h2>간소화 PDF는 이렇게 받아요</h2>
+    <ol>
+      <li>홈택스(손택스 앱)에 로그인 → <b>연말정산 간소화</b> 메뉴로 들어가요. 2026년 귀속 자료는 <b>2027년 1월 15일</b>부터 볼 수 있고, 병원·카드사가 고친 자료까지 들어간 확정본은 1월 20일쯤 나와요.</li>
+      <li><b>한 번에 내려받기</b>를 누르고 내려받을 항목을 모두 고른 뒤 PDF로 저장해요. 비밀번호를 걸었다면 이 화면에서 비밀번호를 넣으면 돼요.</li>
+      <li>저장한 PDF를 위 칸에 넣으면 바로 진단이 나와요. 휴대폰이면 [파일] 앱이나 다운로드 폴더에서 고르면 돼요.</li>
+    </ol>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>내 PDF는 어디로도 보내지 않아요</h2></summary><div class="sec-b">
+    <p>캘코는 PDF를 서버에 올리지 않아요. 파일을 고르면 지금 보고 있는 브라우저 안에서 글자를 읽어 금액만 뽑고, 화면을 닫으면 사라져요. 방문 통계에도 금액·이름은 보내지 않고 "진단을 했다"는 기록만 남겨요. 간소화 PDF에는 주민등록번호·병원 이름·카드 사용처가 들어 있으니, 다른 사이트에 올릴 때도 이 점을 꼭 확인하세요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>무엇을 진단하나요</h2></summary><div class="sec-b">
+    <p>간소화 자료는 "이만큼 썼다"는 기록일 뿐, 그 돈이 전부 공제되는 건 아니에요. 이 진단은 항목마다 <b>문턱을 넘었는지, 한도에 걸렸는지, 받을 수 있는 사람인지</b>를 2026년 귀속 기준으로 확인해요.</p>
+    <ul>
+      <li><b>카드·현금영수증</b>: 총급여의 25%를 넘게 쓴 부분부터 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%(총급여 7천만원 이하면 도서·공연·영화·체육시설도 30%)를 공제해요. 기본 한도는 총급여 7천만원 이하 300만원, 초과 250만원이고 자녀가 있으면 1명당 50만원(7천만원 초과는 25만원)씩, 최대 100만원(50만원) 늘어요. 전통시장·대중교통·문화비는 따로 추가 한도(300만원, 7천만원 초과 200만원)가 있어요.</li>
+      <li><b>의료비</b>: 총급여의 3%를 넘게 쓴 부분의 15%를 세액공제해요. <b>실손보험으로 돌려받은 돈은 빼야</b> 해요. 간소화에 실손보험금 수령액이 같이 나오는 이유예요. 안경·콘택트렌즈는 1명당 50만원까지예요.</li>
+      <li><b>보장성 보험</b>: 자동차보험·실손보험 등 1년 100만원까지 12%를 세액공제해요. 100만원을 넘게 내도 더 받지 않아요.</li>
+      <li><b>주택청약·전세대출</b>: 청약은 총급여 7천만원 이하 무주택 세대주(또는 배우자)가 1년 300만원까지 넣은 돈의 40%, 전세대출은 갚은 원금+이자의 40%를 소득공제해요. 두 가지를 합쳐 400만원이 한도라, <b>전세대출만으로 한도가 차면 청약 공제는 더 붙지 않아요.</b></li>
+      <li><b>월세·연금저축·기부금·교육비</b>: 자료에 있으면 세액공제 금액을 같이 보여 드려요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>간소화에 안 나오는 것</h2></summary><div class="sec-b">
+    <p>월세(집주인이 신고하지 않은 경우), 안경점 영수증, 종교단체·작은 단체 기부금, 교복·체험학습비, 취학 전 아이 학원비는 간소화에 빠지는 경우가 많아요. 진단 결과의 "따로 챙길 것"에 내 경우 해당하는 것만 골라 보여 드려요. 놓친 공제는 5년 안에 경정청구로 돌려받을 수 있어요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>계산에 넣지 않은 것</h2></summary><div class="sec-b">
+    <p>간소화 PDF에는 연봉·가족 수·매달 뗀 세금이 없어요. 그래서 위에서 연봉만 따로 받고, 부양가족 기본공제·자녀 세액공제는 넣지 않았어요. 화면의 "세금이 줄어드는 금액"은 이 자료로 생기는 공제 효과를 대략 보여 주는 숫자이고, 실제로 돌려받는 돈은 매달 뗀 세금과 비교해야 나와요. 연말정산 환급 계산기 링크에 PDF 금액을 미리 넣어 두었으니 이어서 확인해 보세요.</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>내 PDF가 캘코 서버에 저장되나요?</summary><p>아니요. PDF는 지금 쓰는 휴대폰·컴퓨터의 브라우저 안에서만 읽고 어디에도 보내지 않아요. 페이지를 닫거나 [결과 지우기]를 누르면 읽은 금액도 사라져요. 방문 통계에는 진단을 했다는 사실만 남고 금액·이름은 보내지 않아요.</p></details><details><summary>비밀번호를 걸어서 내려받았는데 읽을 수 있나요?</summary><p>네. 비밀번호 칸이 나오면 내려받을 때 정한 비밀번호를 넣으면 돼요. 비밀번호도 이 화면 안에서만 쓰이고 저장하지 않아요.</p></details><details><summary>2026년 귀속 자료는 언제부터 받을 수 있나요?</summary><p>홈택스 연말정산 간소화는 보통 1월 15일에 열리고, 병원·카드사가 고치거나 늦게 낸 자료가 더해진 확정본은 1월 20일쯤 나와요. 그 전에 지난해 PDF를 넣어 보면 어떤 항목이 한도·문턱에 걸리는지 미리 연습해 볼 수 있어요.</p></details><details><summary>가족 자료도 같이 진단되나요?</summary><p>부양가족이 자료 제공에 동의해서 내 PDF에 같이 들어 있으면 함께 더해서 봐요. 다만 그 가족이 기본공제 대상인지(소득 100만원 이하 등)는 PDF로 알 수 없어서 직접 확인해야 해요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "내 PDF가 캘코 서버에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PDF는 지금 쓰는 휴대폰·컴퓨터의 브라우저 안에서만 읽고 어디에도 보내지 않아요. 페이지를 닫거나 [결과 지우기]를 누르면 읽은 금액도 사라져요. 방문 통계에는 진단을 했다는 사실만 남고 금액·이름은 보내지 않아요."}}, {"@type": "Question", "name": "비밀번호를 걸어서 내려받았는데 읽을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 비밀번호 칸이 나오면 내려받을 때 정한 비밀번호를 넣으면 돼요. 비밀번호도 이 화면 안에서만 쓰이고 저장하지 않아요."}}, {"@type": "Question", "name": "2026년 귀속 자료는 언제부터 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "홈택스 연말정산 간소화는 보통 1월 15일에 열리고, 병원·카드사가 고치거나 늦게 낸 자료가 더해진 확정본은 1월 20일쯤 나와요. 그 전에 지난해 PDF를 넣어 보면 어떤 항목이 한도·문턱에 걸리는지 미리 연습해 볼 수 있어요."}}, {"@type": "Question", "name": "가족 자료도 같이 진단되나요?", "acceptedAnswer": {"@type": "Answer", "text": "부양가족이 자료 제공에 동의해서 내 PDF에 같이 들어 있으면 함께 더해서 봐요. 다만 그 가족이 기본공제 대상인지(소득 100만원 이하 등)는 PDF로 알 수 없어서 직접 확인해야 해요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-13</p>
+  </article>
+</main>
+<script>
+/* 캘코 연말정산 간소화 PDF 읽기 장치 (v1)
+ * - 브라우저 안에서만 동작: PDF는 어디에도 보내지 않음
+ * - 입력: 쪽마다 글자 줄 배열 (pdf.js 글자 조각을 줄로 묶은 것)
+ * - 출력: 사람별·항목별 합계 (이름·주민번호·카드번호·병원 이름은 결과에 담지 않음)
+ */
+(function (root) {
+  'use strict';
+
+  var NUM = /-?\d{1,3}(?:,\d{3})+|-?\d+/g;
+  function nums(s) {
+    var m = String(s).replace(/\d{6}-[\d*]{7}/g, ' ').match(NUM) || [];
+    return m.map(function (x) { return parseInt(x.replace(/,/g, ''), 10); });
+  }
+  function last(a) { return a.length ? a[a.length - 1] : null; }
+  function squash(s) { return String(s).replace(/\s+/g, ''); }
+
+  // 항목 이름표 (쪽 제목 대괄호 안 글자 → 캘코 항목 키)
+  var SECTIONS = [
+    ['건강보험료', 'health', '건강보험료'],
+    ['고용보험료', 'employ', '고용보험료'],
+    ['국민연금보험료', 'pension', '국민연금'],
+    ['보장성보험', 'insurance', '보장성 보험'],
+    ['장애인전용보장성보험', 'insurance', '보장성 보험'],
+    ['실손의료보험금', 'silson', '실손보험금 받은 돈'],
+    ['의료비', 'medical', '의료비'],
+    ['교육비', 'education', '교육비'],
+    ['직불카드등', 'debit', '체크카드·직불'],
+    ['신용카드', 'credit', '신용카드'],
+    ['현금영수증', 'cash', '현금영수증'],
+    ['주택임차차입금', 'rentLoan', '전세대출 원리금'],
+    ['장기주택저당차입금', 'mortgage', '주택담보대출 이자'],
+    ['주택마련저축', 'houseSave', '주택청약'],
+    ['월세액', 'monthlyRent', '월세'],
+    ['연금저축', 'pensionSaving', '연금저축'],
+    ['퇴직연금', 'irp', '퇴직연금·IRP'],
+    ['고향사랑기부금', 'hometown', '고향사랑기부금'],
+    ['기부금', 'donation', '기부금'],
+    ['소기업', 'yellowUmbrella', '노란우산공제'],
+    ['벤처', 'venture', '벤처투자'],
+    ['장기집합투자', 'fund', '장기펀드']
+  ];
+
+  function sectionOf(lines) {
+    // 쪽 위쪽 8줄 안의 [ ... ] 제목을 찾음
+    for (var i = 0; i < Math.min(lines.length, 8); i++) {
+      var m = lines[i].match(/\[([^\]]+)\]/);
+      if (!m) continue;
+      var t = squash(m[1]).replace(/[,·]/g, '');
+      for (var j = 0; j < SECTIONS.length; j++) {
+        if (t.indexOf(SECTIONS[j][0]) === 0 || t.indexOf(SECTIONS[j][0]) >= 0) {
+          return { key: SECTIONS[j][1], label: SECTIONS[j][2], title: m[1].trim() };
+        }
+      }
+      return { key: 'other', label: m[1].trim(), title: m[1].trim() };
+    }
+    return null;
+  }
+
+  function yearOf(lines) {
+    for (var i = 0; i < Math.min(lines.length, 6); i++) {
+      var m = lines[i].match(/(20\d\d)\s*년\s*귀속/);
+      if (m) return +m[1];
+    }
+    return null;
+  }
+
+  // 인적사항 아래 줄의 첫 낱말 = 이름 (결과에는 이름 대신 순번만 남김)
+  function personOf(lines) {
+    for (var i = 0; i < lines.length - 2; i++) {
+      if (/인적사항/.test(lines[i])) {
+        for (var k = i + 1; k < Math.min(i + 4, lines.length); k++) {
+          if (/성명/.test(lines[k])) continue;
+          var w = lines[k].trim().split(/\s+/)[0];
+          if (w && /^[가-힣A-Za-z*]{2,}$/.test(w)) return w;
+        }
+      }
+    }
+    return '?';
+  }
+
+  // 카드·현금영수증 '사용금액 집계' 줄: 머리줄 낱말 순서대로 숫자 짝짓기
+  function cardSummary(lines) {
+    for (var i = 0; i < lines.length - 2; i++) {
+      if (!/사용금액\s*집계/.test(lines[i])) continue;
+      for (var h = i + 1; h < Math.min(i + 4, lines.length); h++) {
+        if (/일반/.test(lines[h]) && /합계/.test(lines[h])) {
+          var heads = lines[h].trim().split(/\s+/);
+          for (var v = h + 1; v < Math.min(h + 3, lines.length); v++) {
+            var n = nums(lines[v]);
+            if (n.length === heads.length) {
+              var o = {};
+              heads.forEach(function (name, idx) {
+                var key = { '일반': 'general', '전통시장': 'market', '대중교통': 'transit',
+                  '문화체육': 'culture', '주택임차료': 'rent', '합계금액': 'total' }[name] || name;
+                o[key] = n[idx];
+              });
+              return o;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  // 의료비: 의료비·안경·산후조리원 합계 따로, 종류별(일반·난임·미숙아 등) 묶음
+  function medicalDetail(lines, acc) {
+    lines.forEach(function (l) {
+      var s = squash(l);
+      var v = last(nums(l));
+      if (v === null) return;
+      if (/^의료비인별합계금액/.test(s)) acc.medicalOnly = v;
+      else if (/^안경구입비인별합계금액/.test(s)) acc.glasses = v;
+      else if (/^산후조리원인별합계금액/.test(s)) acc.postnatal = v;
+      else if (/^\*\*\d/.test(l.trim())) {
+        // 지출처 한 줄: 사업자번호(가림) 상호(가림) 종류 금액 → 종류만 모음
+        var parts = l.trim().split(/\s{2,}/);
+        var kind = parts.length >= 4 ? parts[parts.length - 2] : '일반';
+        acc.kinds[kind] = (acc.kinds[kind] || 0) + v;
+        acc.places += 1;
+      }
+    });
+  }
+
+  // 그 밖의 항목: 아래쪽 '인별합계금액' > '총합계' > '합계' 순서로 금액 찾기
+  function totalOf(lines) {
+    var pick = null, rank = 9;
+    lines.forEach(function (l) {
+      var s = squash(l);
+      var v = last(nums(l));
+      if (v === null) return;
+      var r = /^인별합계금액/.test(s) ? 1 : /^총합계/.test(s) ? 2 : /^합계/.test(s) ? 3 : 9;
+      if (r < rank || (r === rank && r < 9)) { pick = v; rank = r; }
+    });
+    return pick;
+  }
+
+  function parse(pages) {
+    var out = { year: null, people: [], warnings: [] };
+    var map = {}, order = [];
+    var cur = null;
+    pages.forEach(function (lines, idx) {
+      var sec = sectionOf(lines) || (cur && cur.sec);
+      if (!sec) { out.warnings.push((idx + 1) + '쪽: 항목 이름을 못 찾음'); return; }
+      out.year = out.year || yearOf(lines);
+      var who = personOf(lines);
+      if (who === '?' && cur) who = cur.who;
+      if (!map[who]) { map[who] = { no: order.length + 1, items: {} }; order.push(who); }
+      var items = map[who].items;
+      var it = items[sec.key] || (items[sec.key] = { label: sec.label, pages: [] });
+      it.pages.push(idx + 1);
+      cur = { sec: sec, who: who };
+
+      if (sec.key === 'credit' || sec.key === 'debit' || sec.key === 'cash') {
+        var c = cardSummary(lines);
+        if (c) { it.split = c; it.total = c.total; }
+      } else if (sec.key === 'medical') {
+        it.kinds = it.kinds || {}; it.places = it.places || 0;
+        medicalDetail(lines, it);
+        var t = totalOf(lines);
+        if (t !== null) it.total = t;
+      } else {
+        var tt = totalOf(lines);
+        if (tt !== null) it.total = tt;
+      }
+    });
+    order.forEach(function (who) {
+      var p = map[who];
+      Object.keys(p.items).forEach(function (k) {
+        if (p.items[k].total == null) out.warnings.push(p.items[k].label + ': 합계 금액을 못 찾음');
+      });
+      out.people.push({ no: p.no, items: p.items });
+    });
+    return out;
+  }
+
+  // pdf.js 글자 조각 → 줄 (y가 같은 조각끼리, x 순서로, 틈이 넓으면 띄어쓰기 2칸)
+  function itemsToLines(items) {
+    var rows = [];
+    items.forEach(function (it) {
+      if (!it.str || !it.str.trim()) return;
+      var x = it.transform[4], y = it.transform[5], w = it.width || 0;
+      var row = null;
+      for (var i = 0; i < rows.length; i++) if (Math.abs(rows[i].y - y) < 2.5) { row = rows[i]; break; }
+      if (!row) { row = { y: y, parts: [] }; rows.push(row); }
+      row.parts.push({ x: x, w: w, s: it.str });
+    });
+    rows.sort(function (a, b) { return b.y - a.y; });
+    return rows.map(function (r) {
+      r.parts.sort(function (a, b) { return a.x - b.x; });
+      var s = '', end = null;
+      r.parts.forEach(function (p) {
+        if (end !== null) s += (p.x - end > 6) ? '   ' : (p.x - end > 1 ? ' ' : '');
+        s += p.s; end = p.x + p.w;
+      });
+      return s;
+    });
+  }
+
+  async function readPdf(pdfjsLib, data) {
+    var doc = await pdfjsLib.getDocument({ data: data }).promise;
+    var pages = [];
+    for (var i = 1; i <= doc.numPages; i++) {
+      var pg = await doc.getPage(i);
+      var tc = await pg.getTextContent();
+      pages.push(itemsToLines(tc.items));
+    }
+    return parse(pages);
+  }
+
+  var api = { parse: parse, itemsToLines: itemsToLines, readPdf: readPdf };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.CalqoYS = api;
+})(this);
+
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const mw=n=>{const s=n<0?'-':'';n=Math.abs(n);const v=Math.round(n/1e4);if(n>0&&v===0)return s+Math.round(n).toLocaleString('ko-KR')+'원';return s+(v>=1e4?(Math.floor(v/1e4)+'억'+(v%1e4?' '+(v%1e4).toLocaleString('ko-KR')+'만':'')+'원'):v.toLocaleString('ko-KR')+'만원')};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function earnDed(G){let d;if(G<=5e6)d=G*.7;else if(G<=15e6)d=3.5e6+(G-5e6)*.4;else if(G<=45e6)d=7.5e6+(G-15e6)*.15;else if(G<=1e8)d=12e6+(G-45e6)*.05;else d=14.75e6+(G-1e8)*.02;return Math.min(d,2e7)}
+const BR=[[14e6,.06],[50e6,.15],[88e6,.24],[150e6,.35],[300e6,.38],[500e6,.40],[1e9,.42],[Infinity,.45]];
+const rateOf=T=>{for(const[l,r]of BR)if(T<=l)return r};
+const S={sal:'5000',kids:'0',house:'hh'};
+const q0=new URLSearchParams(location.search);['sal','kids','house'].forEach(k=>{if(q0.has(k))S[k]=q0.get(k)});
+let LAST=null,DATA=null,DEMO=false;
+
+// ---- 1. 카드 공제 (조특법 126조의2, 2026년 귀속)
+function cardCalc(G,kids,c){
+  const low=G<=7e7;let cg=c.cg,dg=c.dg,cu=c.cu;
+  if(!low){cg+=c.cuC;dg+=c.cuD;cu=0}            // 총급여 7천 초과면 문화비 우대 없음 → 결제수단대로
+  const mk=c.mk,tr=c.tr,use=cg+dg+cu+mk+tr,thr=G*.25;
+  const gross=cg*.15+(dg+cu)*.3+(mk+tr)*.4;
+  let sub;if(thr<=cg)sub=thr*.15;else if(thr<=cg+dg+cu)sub=cg*.15+(thr-cg)*.3;else sub=cg*.15+(dg+cu)*.3+Math.min(thr-cg-dg-cu,mk+tr)*.4;
+  const ded=Math.max(0,gross-sub);
+  const L=(low?3e6:2.5e6)+(kids>=2?(low?1e6:5e5):kids===1?(low?5e5:2.5e5):0), E=low?3e6:2e6;
+  const extraPart=mk*.4+tr*.4+(low?cu*.3:0);
+  const fin=Math.min(ded,L)+Math.min(Math.max(0,ded-L),E,extraPart);
+  // 문턱을 넘긴 뒤: 체크카드 100만원을 신용카드 대신 썼다면
+  return{use,thr,ded,L,E,fin,low,cg,dg:dg+cu,mk,tr,capped:ded>fin+1}}
+
+// ---- 2. 진단
+function diag(P,G,kids,house,year){
+  const I={},sumK=(k,f)=>P.people.reduce((a,p)=>a+((p.items[k]&&(f?f(p.items[k]):p.items[k].total))||0),0);
+  const has=k=>P.people.some(p=>p.items[k]);
+  const sp=(k,f)=>P.people.reduce((a,p)=>a+((p.items[k]&&p.items[k].split&&p.items[k].split[f])||0),0);
+  const c={cg:sp('credit','general'),dg:sp('debit','general')+sp('cash','general')+sp('cash','rent'),
+    cu:sp('credit','culture')+sp('debit','culture')+sp('cash','culture'),cuC:sp('credit','culture'),cuD:sp('debit','culture')+sp('cash','culture'),
+    mk:sp('credit','market')+sp('debit','market')+sp('cash','market'),tr:sp('credit','transit')+sp('debit','transit')+sp('cash','transit')};
+  const hi=sumK('health'),em=sumK('employ'),np=sumK('pension');
+  const ins=sumK('insurance'),med=sumK('medical'),sil=sumK('silson'),gl=sumK('medical',x=>x.glasses||0);
+  const hs=sumK('houseSave'),rl=sumK('rentLoan'),mo=sumK('mortgage'),mr=sumK('monthlyRent');
+  const ps=sumK('pensionSaving'),irp=sumK('irp'),don=sumK('donation'),home=sumK('hometown'),edu=sumK('education');
+  const rows=[],todo=[],miss=[];let dedSum=0,credSum=0;
+  const base0=Math.max(0,G-earnDed(G)-1.5e6-hi-em-np);
+  // 카드
+  const cardAny=has('credit')||has('debit')||has('cash');let C=null;
+  if(cardAny){C=cardCalc(G,kids,c);dedSum+=C.fin;
+    let st,tx;
+    if(C.use<=C.thr){st=['no','문턱 못 넘음'];tx=`카드 공제는 총급여의 25%(${mw(C.thr)})를 넘게 쓴 부분부터예요. ${mw(C.thr-C.use)} 모자라서 이 자료로는 공제가 0원이에요.`;
+      todo.push({s:62,t:'카드 공제가 0원이에요 — 맞벌이면 한쪽으로 모을 수 있는지 보기',due:'회사 제출 전',d:`쓴 돈 ${mw(C.use)}이 문턱 ${mw(C.thr)}보다 적어요. 카드는 쓴 사람(명의자) 기준이라 배우자 것을 내 쪽에 넣을 수는 없지만, 부양가족(소득 100만원 이하) 카드는 넣을 수 있어요. 내년엔 연봉이 낮은 쪽 카드로 몰아 쓰면 문턱을 넘기 쉬워요.`})}
+    else if(C.capped){st=['ck','한도 꽉 참'];tx=`문턱을 넘은 뒤 계산한 공제가 ${mw(C.ded)}인데, 한도 때문에 ${mw(C.fin)}까지만 인정돼요. 전통시장·대중교통 말고는 더 써도 공제가 안 늘고, 신용카드를 체크카드로 바꿨어도 결과는 같아요.`}
+    else{st=['ok','공제 받음'];tx=`문턱 ${mw(C.thr)}을 넘은 ${mw(C.use-C.thr)}에 공제율(신용 15%·체크·현금 30%·시장·교통 40%)을 매겨 약 ${mw(C.fin)}이 소득공제돼요.`;
+      if(C.cg>C.thr&&C.cg>0)todo.push({s:40,t:'내년엔 문턱까지 신용카드, 넘은 뒤엔 체크카드',due:'2027년 사용분부터',d:`올해는 신용카드만으로 문턱을 넘었어요. 문턱을 넘은 뒤 쓰는 돈은 체크카드·현금영수증이 2배(30%) 공제돼요. 2027년 사용분부터 대중교통 40%는 없어지고, 도서·공연은 연봉과 상관없이 우대돼요.`})}
+    const parts=[['신용카드',sumK('credit')],['체크·직불',sumK('debit')],['현금영수증',sumK('cash')]].filter(x=>x[1]>0).map(x=>x[0]+' '+mw(x[1])).join(' · ');
+    rows.push({n:'신용카드·체크카드·현금영수증',a:C.use,st,tx:(parts?parts+'<br>':'')+tx,eff:C.fin,kind:'소득공제'})}
+  // 의료비
+  if(has('medical')){const net=Math.max(0,med-sil),th=G*.03,d=Math.max(0,net-th),cr=d*.15;credSum+=cr;
+    let st,tx;
+    if(net<=th){st=['no','문턱 못 넘음'];tx=`의료비는 총급여의 3%(${mw(th)})를 넘게 쓴 부분만 15% 공제돼요. ${sil?'실손보험금을 뺀 ':''}${mw(net)}이라 ${mw(th-net)} 모자라요.`}
+    else{st=['ok','공제 받음'];tx=`${sil?'실손보험금을 뺀 ':''}${mw(net)} 중 3% 문턱(${mw(th)})을 넘은 ${mw(d)}의 15%, 약 ${mw(cr)}이 세액공제돼요.`}
+    rows.push({n:'의료비',a:med,st,tx,eff:cr,kind:'세액공제'});
+    if(sil>0)todo.push({s:96,t:`의료비에서 실손보험금 ${mw(sil)} 빼고 내기`,due:'회사 제출 전',d:`간소화에 실손보험금으로 돌려받은 ${mw(sil)}이 같이 나와요. 이만큼은 의료비에서 빼야 해요. 빼지 않고 받으면 나중에 국세청에서 공제를 되돌리고 가산세까지 붙을 수 있어요. 대부분 회사 프로그램이 자동으로 빼 주니, 정산 결과지에서 빠졌는지만 확인하세요.`});
+    if(net<=th&&net>0)todo.push({s:55,t:'맞벌이면 의료비는 연봉 낮은 쪽으로',due:'회사 제출 전',d:'의료비 문턱(총급여 3%)은 연봉이 낮을수록 낮아요. 배우자를 위해 쓴 의료비는 배우자 연봉과 상관없이 내 쪽에서도 공제할 수 있어서, 연봉이 낮은 쪽에 몰면 문턱을 넘기 쉬워요.'})}
+  if(sil>0&&!has('medical'))rows.push({n:'실손보험금 받은 돈',a:sil,st:['ck','빼야 할 돈'],tx:'의료비 공제를 받을 때 이만큼 빼고 계산해요.',eff:0});
+  if(has('silson')&&has('medical'))rows.push({n:'실손보험금 받은 돈',a:sil,st:['ck','의료비에서 뺌'],tx:'위 의료비 계산에서 이미 뺐어요.',eff:0});
+  if(gl===0)miss.push({s:50,t:'안경·콘택트렌즈 영수증',d:'안경점은 간소화에 잘 안 나와요. 시력 교정용이면 1명당 1년 50만원까지 의료비에 들어가요. 안경점에서 "연말정산용 영수증(구입자 이름·용도)"을 받아 회사에 내세요.'});
+  // 보장성 보험
+  if(has('insurance')){const cr=Math.min(ins,1e6)*.12;credSum+=cr;
+    rows.push({n:'보장성 보험료',a:ins,st:ins>1e6?['ck','한도 넘음']:['ok','공제 받음'],tx:ins>1e6?`1년 100만원까지만 12% 공제돼요. 넘은 ${mw(ins-1e6)}은 공제가 안 붙어요. 최대 ${mw(cr)}.`:`낸 보험료의 12%, 약 ${mw(cr)}이 세액공제돼요.`,eff:cr,kind:'세액공제'})}
+  // 집: 청약 + 전세대출
+  const hh=house==='hh',spouse=house==='sp',noHome=house!=='own';
+  if(has('houseSave')||has('rentLoan')){
+    const hsOK=hs>0&&G<=7e7&&(hh||spouse), rlOK=rl>0&&(hh||house==='mem');
+    const hsD=hsOK?Math.min(hs,3e6)*.4:0, rlD=rlOK?rl*.4:0, tot=Math.min(hsD+rlD,4e6);dedSum+=tot;
+    if(has('rentLoan')){let st,tx;
+      if(!rlOK){st=['no','대상 아님'];tx=house==='own'?'집이 있으면 전세대출 원리금 공제를 못 받아요.':'12월 31일 기준 무주택 세대주여야 받아요(세대주가 안 받으면 세대원도 가능).'}
+      else if(rlD>=4e6){st=['ck','한도 꽉 참'];tx=`갚은 원금+이자의 40%(${mw(rl*.4)})가 한도 400만원을 넘어서, 400만원만 소득공제돼요.`}
+      else{st=['ok','공제 받음'];tx=`갚은 원금+이자의 40%, 약 ${mw(rlD)}이 소득공제돼요(청약과 합쳐 400만원 한도).`}
+      rows.push({n:'전세대출 원리금',a:rl,st,tx,eff:rlD,kind:'소득공제'});
+      if(rlOK)todo.push({s:80,t:'전세대출 공제 서류 확인하기',due:'회사 제출 전',d:'간소화 자료 말고도 임대차계약서 사본과 주민등록등본(계약서 주소에 전입)을 같이 내라는 회사가 많아요. 국민주택규모(전용 85㎡ 이하, 읍·면은 100㎡) 집이어야 하고, 대출을 받은 날이 계약 시작·전입 전후 3개월 안이어야 해요.'})}
+    if(has('houseSave')){let st,tx;
+      if(G>7e7){st=['no','대상 아님'];tx='총급여 7천만원이 넘으면 청약 소득공제를 못 받아요. 간소화에 떠도 회사에 넣으면 안 돼요.'}
+      else if(!(hh||spouse)){st=['no','대상 아님'];tx='무주택 세대주(또는 그 배우자)만 받아요. 부모님 세대에 같이 살면 세대원이라 빠져요.'}
+      else if(rlOK&&rlD>=4e6){st=['no','한도에 막힘'];tx='전세대출 공제로 청약과 합친 한도 400만원을 이미 다 채웠어요. 그래서 청약 공제는 더 붙지 않아요.'}
+      else{st=['ok','공제 받음'];tx=`넣은 돈(1년 300만원까지)의 40%, 약 ${mw(Math.min(hsD,4e6-Math.min(rlD,4e6)))}이 소득공제돼요.${hs>3e6?' 300만원 넘게 넣은 부분은 공제가 없어요.':''}`}
+      rows.push({n:'주택청약',a:hs,st,tx,eff:0,kind:'소득공제'});
+      if(hsOK&&!(rlOK&&rlD>=4e6))todo.push({s:78,t:'청약통장 은행에 무주택 확인서 냈는지 보기',due:'2027년 2월 말까지',d:'무주택 확인서를 은행에 내야 청약 공제가 돼요. 예전에 한 번 냈으면 다시 안 내도 돼요. 은행 앱이나 지점에서 확인할 수 있어요.'})}}
+  if(has('mortgage'))rows.push({n:'주택담보대출 이자',a:mo,st:['ck','조건 확인'],tx:'집 살 때 기준시가 6억원 이하·취득 3개월 안 대출 등 조건과 대출 기간·방식에 따라 한도가 600만~2,000만원으로 달라요. 이 진단 합계에는 넣지 않았어요.',eff:0});
+  // 월세
+  if(has('monthlyRent')){const ok=G<=8e7&&noHome,cr=ok?Math.min(mr,1e7)*(G<=5.5e7?.17:.15):0;credSum+=cr;
+    rows.push({n:'월세',a:mr,st:ok?['ok','공제 받음']:['no','대상 아님'],tx:ok?`월세(1년 1,000만원까지)의 ${G<=5.5e7?17:15}%, 약 ${mw(cr)}이 세액공제돼요.`:'총급여 8천만원 이하 무주택 세대주(일부 세대원)만 받아요.',eff:cr,kind:'세액공제'})}
+  else if(noHome&&!has('rentLoan'))miss.push({s:70,t:'월세를 낸다면 서류를 따로 내세요',d:'월세는 집주인이 신고하지 않으면 간소화에 안 나와요. 총급여 8천만원 이하 무주택 세대주면 임대차계약서·주민등록등본·이체 내역으로 1년 1,000만원까지 15~17% 세액공제돼요. 회사에 못 내면 5월에 직접 신고해도 돼요.'});
+  // 연금저축·IRP
+  if(has('pensionSaving')||has('irp')){const pr=G<=5.5e7?.15:.12,b=Math.min(Math.min(ps,6e6)+irp,9e6),cr=b*pr;credSum+=cr;
+    rows.push({n:'연금저축·IRP',a:ps+irp,st:['ok','공제 받음'],tx:`1년 900만원(연금저축만은 600만원)까지 ${pr*100}% 세액공제, 약 ${mw(cr)}이에요.${ps+irp>9e6?' 한도 넘은 금액은 내년 이후 연금으로 받을 때 비과세로 돌릴 수 있어요.':''}`,eff:cr,kind:'세액공제'})}
+  else miss.push({s:30,t:'연금저축·IRP는 2026년 몫이 이미 끝났어요',d:'연금저축·IRP는 12월 31일까지 넣은 돈만 그해 공제돼요. 2027년엔 월 25만원씩만 넣어도 1년에 40만~50만원가량 돌려받아요.'});
+  // 기부금·교육비
+  if(has('donation')){const cr=Math.min(don,1e7)*.15+Math.max(0,don-1e7)*.3;credSum+=cr;
+    rows.push({n:'기부금',a:don,st:['ok','공제 받음'],tx:`기부금의 15%(1천만원 넘는 부분은 30%), 약 ${mw(cr)}이에요. 종교단체는 단체마다 한도가 달라요.`,eff:cr,kind:'세액공제'})}
+  else miss.push({s:45,t:'종교단체·작은 단체 기부금 영수증',d:'성당·교회·절이나 작은 단체는 기부금 영수증을 국세청에 안 올리는 곳이 많아 간소화에 안 나와요. 기부금 영수증과 단체 고유번호증 사본을 받아 회사에 내세요.'});
+  if(has('hometown'))rows.push({n:'고향사랑기부금',a:home,st:['ok','공제 받음'],tx:'10만원까지는 거의 전액 돌려받고, 넘는 부분은 일정 비율로 공제돼요. 이 진단 합계에는 넣지 않았어요.',eff:0});
+  if(has('education')){const cr=edu*.15;credSum+=cr;rows.push({n:'교육비',a:edu,st:['ok','공제 받음'],tx:`15% 세액공제, 약 ${mw(cr)}이에요(취학 전·초중고 1명당 300만원, 대학생 900만원 한도라 실제는 줄 수 있어요).`,eff:cr,kind:'세액공제'})}
+  if(kids>0)miss.push({s:60,t:'교복·체육복, 취학 전 학원비 영수증',d:'교복은 중·고등학생 1명당 50만원, 체험학습비는 30만원까지 교육비에 들어가요. 취학 전 아이의 학원·체육시설 수강료도 공제돼요. 간소화에 안 나오면 영수증을 받아 내세요.'});
+  if(kids>0&&P.people.length<2)todo.push({s:85,t:'자녀 자료가 PDF에 안 보여요',due:'1월 15일 이후',d:'이 PDF엔 한 사람 자료만 있어요. 미성년 자녀는 홈택스에서 부모가 [자료 제공 동의 → 미성년 자녀 조회]로 신청하면 같이 나와요. 성인 가족은 가족이 직접 자료 제공에 동의해 줘야 해요.'});
+  // 4대보험
+  const soc=hi+em+np;if(soc>0)rows.push({n:'건강·고용보험·국민연금',a:soc,st:['au','자동 반영'],tx:`낸 금액 전액이 소득공제돼요(건강 ${mw(hi)} · 고용 ${mw(em)} · 국민연금 ${mw(np)}). 회사 급여 자료로 자동 들어가니 확인만 하면 돼요.`,eff:0});
+  // 다른 항목
+  P.people.forEach(p=>Object.keys(p.items).forEach(k=>{if(['other','yellowUmbrella','venture','fund'].includes(k)&&!rows.some(r=>r.n===p.items[k].label))rows.push({n:p.items[k].label,a:p.items[k].total||0,st:['ck','조건 확인'],tx:'이 진단에서는 금액만 보여 드려요. 공제 조건은 회사 안내나 홈택스에서 확인하세요.',eff:0})}));
+  todo.push({s:70,t:'1월 20일 뒤에 간소화 PDF 다시 받기',due:'2027년 1월 20일~',d:'1월 15일에 처음 열린 자료는 병원·카드사가 고치거나 늦게 올린 것이 1월 20일쯤 더해져서 확정돼요. 회사에 낼 때는 20일 이후 내려받은 PDF를 쓰세요.'});
+  if(year&&year!==2026)todo.push({s:99,t:`이 PDF는 ${year}년 귀속 자료예요`,due:'',d:`진단 숫자는 2026년 귀속(2027년 1~2월 정산) 기준으로 계산했어요. ${year<2026?'지난해 자료로 미리 연습해 본 결과로 보세요. 2026년 귀속 자료는 2027년 1월 15일부터 받을 수 있어요.':''}`});
+  // 세금 효과
+  const rate=rateOf(Math.max(0,base0-dedSum)),save=(dedSum*rate+credSum)*1.1;
+  return{rows,todo:todo.sort((a,b)=>b.s-a.s).slice(0,4),miss:miss.sort((a,b)=>b.s-a.s).slice(0,3),save,dedSum,credSum,rate,C,people:P.people.length,
+    q:{gross:Math.round(G/1e4),card:Math.round((C?C.cg:0)/1e4),debit:Math.round((C?C.dg+C.mk:0)/1e4),transit:Math.round((C?C.tr:0)/1e4),insur:Math.round(ins/1e4),pension:Math.round((ps+irp)/1e4),rent:Math.round(mr/1e4),kids20:kids},
+    amt:{card:C?C.use:0,med,sil,ins,hs,rl,ps:ps+irp,mr,don}}}
+
+// ---- 3. 화면
+function render(){if(!DATA)return;const sal=(+S.sal||0)*1e4,G=Math.max(0,sal-2.4e6),kids=+S.kids||0;
+  const R=diag(DATA,G,kids,S.house,DATA.year);LAST=R;
+  const n=R.rows.filter(r=>r.st[0]!=='au'&&r.n!=='실손보험금 받은 돈').length;
+  let h=`<div class="dg-card dg-res">`+(DEMO?`<span class="yp-demo-tag">예시 자료로 본 결과예요 (가짜 숫자)</span>`:'')+`
+  <div class="dg-head"><small>간소화 PDF 진단 결과${DATA.year?' · '+DATA.year+'년 귀속 자료':''}</small><b>공제 항목 ${n}개를 찾았어요. 이 자료로 세금이 약 <em>${mw(R.save)}</em> 줄어요</b>
+  <p>총급여 약 ${mw(G)}(연봉에서 비과세 식대 월 20만원 뺌)로 계산했어요. 소득공제 ${mw(R.dedSum)} × 세율 ${Math.round(R.rate*100)}% + 세액공제 ${mw(R.credSum)}, 지방소득세 포함이에요. 실제 환급액은 매달 뗀 세금에 따라 달라요.</p></div>
+  <h3>항목별 진단</h3><table class="yp-tb"><thead><tr><th>항목</th><th style="text-align:right">간소화 금액</th></tr></thead><tbody>`+
+  R.rows.map(r=>`<tr><td><b>${esc(r.n)}</b><span class="yp-bd ${r.st[0]}">${r.st[1]}</span><small>${r.tx}</small></td><td class="n">${mw(r.a)}</td></tr>`).join('')+`</tbody></table>
+  <h3>회사에 내기 전 할 일</h3><ol class="dg-todo">`+R.todo.map((t,i)=>`<li><input type="checkbox" id="yp-t${i}" aria-label="${esc(t.t)} 완료"><label class="tt" for="yp-t${i}" style="font-weight:400"><b>${i+1}. ${t.t}</b>${t.due?`<em class="dg-due">${t.due}</em>`:''}<span>${t.d}</span></label></li>`).join('')+`</ol>`;
+  if(R.miss.length)h+=`<h3>간소화에 안 나와서 따로 챙길 것</h3><div class="dg-warn">`+R.miss.map(w=>`<div><b>${w.t}</b>${w.d}</div>`).join('')+`</div>`;
+  const yq=new URLSearchParams(Object.assign({paid:0,people:1+kids,kids9:0,birth:0},R.q)).toString();
+  h+=`<h3>숫자로 더 정확히 보기</h3><div class="dg-links"><a href="/year-end-tax/?${yq}"><b>연말정산 환급 계산기 →</b><span>PDF 금액이 미리 들어가 있어요. 급여명세서의 소득세만 넣으면 환급액이 나와요</span></a>`+
+  (R.C?`<a href="/card-deduction/?${new URLSearchParams({gross:R.q.gross,card:R.q.card,debit:R.q.debit})}"><b>신용카드 소득공제 계산기 →</b><span>체크카드로 바꿨으면 얼마 더 받았을지</span></a>`:'')+
+  `<a href="/year-end-check/"><b>연말정산 내 경우 진단 →</b><span>가족·이직·월세까지 질문 8개로</span></a></div>`;
+  const A=R.amt,f=x=>Math.round(x/1e4).toLocaleString('ko-KR')+'만원';
+  const ai=`저는 2026년 귀속 연말정산을 앞둔 한국 직장인이에요. 연봉(세전)은 약 ${(+S.sal||0).toLocaleString('ko-KR')}만원, 자녀 ${kids?kids+'명':'없음'}, ${({hh:'무주택 세대주',sp:'무주택 세대주의 배우자',mem:'무주택 세대원',own:'집 있음'})[S.house]}이에요.
+홈택스 간소화 자료를 보니 카드·현금영수증 ${f(A.card)}, 의료비 ${f(A.med)}(실손보험금 수령 ${f(A.sil)}), 보장성 보험료 ${f(A.ins)}${A.hs?`, 주택청약 ${f(A.hs)}`:''}${A.rl?`, 전세대출 원리금 상환 ${f(A.rl)}`:''}${A.ps?`, 연금저축·IRP ${f(A.ps)}`:''}${A.mr?`, 월세 ${f(A.mr)}`:''}${A.don?`, 기부금 ${f(A.don)}`:''}이 나왔어요.
+
+2026년 귀속 한국 연말정산 기준으로 아래를 정리해 주세요.
+1. 이 자료에서 공제가 실제로 붙지 않거나 한도에 걸리는 항목이 있나요?
+2. 간소화에 안 나와서 제가 따로 챙겨야 할 서류는 무엇인가요?
+3. 회사에 내기 전 꼭 확인할 실수(중복 공제, 실손보험금 빼기 등)를 알려 주세요.
+확실하지 않은 내용은 확실하지 않다고 말해 주시고, 국세청 기준으로 확인할 곳도 알려 주세요.`;
+  h+=`<div class="dg-ai"><h3>🤖 AI에게 더 물어보기</h3><p>PDF에서 읽은 금액(만원 단위)만 넣어 질문을 만들어 두었어요. 이름·주민번호·카드사·병원 이름은 들어가지 않아요.</p>
+  <textarea id="yp-ai-t" readonly>${esc(ai)}</textarea><button type="button" id="yp-ai-c">질문 복사하기</button><span class="msg" id="yp-ai-m" role="status"></span>
+  <small>캘코는 AI를 부르지 않고 질문 문장만 만들어 드려요. AI 답도 틀릴 수 있으니 숫자는 홈택스와 회사 정산 결과로 확인하세요.</small></div>
+  <div class="dg-act"><button type="button" id="yp-again">다른 PDF 넣기</button><button type="button" id="yp-clear">결과 지우기</button></div>
+  <p class="dg-why">계산 기준: 2026년 귀속 소득세법·조세특례제한법 (${'2026-12-13'} 확인). 부양가족 기본공제·자녀 세액공제·매달 뗀 세금은 PDF에 없어서 넣지 않았어요. 회사 정산 결과가 최종이에요.</p></div>`;
+  const res=$('yp-res');res.innerHTML=h;res.hidden=false;
+  res.querySelectorAll('.dg-todo input').forEach(c=>c.addEventListener('change',()=>c.closest('li').classList.toggle('done',c.checked)));
+  $('yp-ai-c').addEventListener('click',async()=>{const t=$('yp-ai-t');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(_){t.focus();t.select();try{ok=document.execCommand('copy')}catch(_){}}
+    $('yp-ai-m').textContent=ok?'복사했어요. AI 채팅창에 붙여 넣으세요.':'질문을 길게 눌러 직접 복사해 주세요.';if(window.gtag)gtag('event','diag_ai_copy',{diag:'year-end-pdf'})});
+  $('yp-again').addEventListener('click',()=>{$('yp-file').value='';$('yp-file').click()});
+  $('yp-clear').addEventListener('click',()=>{DATA=null;LAST=null;res.innerHTML='';res.hidden=true;$('yp-file').value='';st('');window.scrollTo({top:0,behavior:'smooth'})})}
+
+function st(t,err){const e=$('yp-st');e.textContent=t;e.className='yp-st'+(err?' err':'')}
+let lib=null,pending=null;
+async function loadLib(){if(lib)return lib;const m=await import('/assets/pdfjs/pdf.min.mjs');m.GlobalWorkerOptions.workerSrc='/assets/pdfjs/pdf.worker.min.mjs';lib=m;return m}
+async function readFile(file,pw){
+  st('PDF를 읽는 중이에요… (내 기기 안에서만 읽어요)');$('yp-pwb').hidden=true;
+  try{const L=await loadLib();const buf=new Uint8Array(await file.arrayBuffer());
+    const doc=await L.getDocument(pw?{data:buf,password:pw}:{data:buf}).promise;const pages=[];
+    for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();pages.push(CalqoYS.itemsToLines(tc.items))}
+    doc.destroy();const P=CalqoYS.parse(pages);
+    if(!P.people.length||!P.people.some(p=>Object.keys(p.items).length)){st('간소화 PDF가 아닌 것 같아요. 홈택스 [연말정산 간소화 → 한 번에 내려받기]로 받은 PDF를 넣어 주세요. 사진을 찍어 만든 PDF는 못 읽어요.',true);return}
+    DATA=P;DEMO=false;pending=null;st(`다 읽었어요. ${doc.numPages}쪽에서 항목을 찾았어요.`);render();
+    if(window.gtag)gtag('event','diag_done',{diag:'year-end-pdf'});
+    const y=$('yp-res').getBoundingClientRect().top+scrollY-76;window.scrollTo({top:y,behavior:'smooth'})}
+  catch(e){if(e&&e.name==='PasswordException'){pending=file;$('yp-pwb').hidden=false;st(pw?'비밀번호가 맞지 않아요. 다시 넣어 주세요.':'비밀번호가 걸린 PDF예요. 내려받을 때 정한 비밀번호를 넣어 주세요(이 화면 안에서만 써요).',!!pw);$('yp-pw').focus()}
+    else st('PDF를 읽지 못했어요. 홈택스에서 다시 내려받아 넣어 보세요.',true)}}
+function bindPick(){
+  document.querySelectorAll('.yp-opts button').forEach(b=>{b.setAttribute('aria-pressed',S[b.dataset.f]===b.dataset.v);
+    b.addEventListener('click',()=>{S[b.dataset.f]=b.dataset.v;document.querySelectorAll(`.yp-opts button[data-f="${b.dataset.f}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));render()})});
+  const sal=$('yp-sal');sal.value=S.sal;const sv=()=>{S.sal=sal.value;const v=Math.round(+sal.value||0);$('yp-sal-v').textContent=sal.value!==''?(v>=1e4?Math.floor(v/1e4)+'억'+(v%1e4?' '+(v%1e4).toLocaleString('ko-KR')+'만':'')+'원':v.toLocaleString('ko-KR')+'만원')+' · 성과급 포함 세전':'';render()};
+  sal.addEventListener('input',sv);sv();
+  const fi=$('yp-file'),dr=$('yp-drop');
+  fi.addEventListener('change',()=>{if(fi.files[0])readFile(fi.files[0])});
+  ['dragenter','dragover'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('on')}));
+  ['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('on')}));
+  dr.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readFile(f)});
+  $('yp-pwgo').addEventListener('click',()=>{if(pending)readFile(pending,$('yp-pw').value)});
+  $('yp-pw').addEventListener('keydown',e=>{if(e.key==='Enter'&&pending){e.preventDefault();readFile(pending,$('yp-pw').value)}});
+  $('yp-demo').addEventListener('click',()=>{DATA=DEMO_DATA;DEMO=true;st('예시 자료(가짜 숫자)로 보여 드려요. 내 PDF를 넣으면 내 숫자로 바뀌어요.');render();
+    const y=$('yp-res').getBoundingClientRect().top+scrollY-76;window.scrollTo({top:y,behavior:'smooth'})})}
+// 예시 자료 — 실제 사람 자료가 아닌 꾸며 낸 숫자예요
+const DEMO_DATA={year:2026,warnings:[],people:[{no:1,items:{
+  health:{label:'건강보험료',total:1984000},employ:{label:'고용보험료',total:369000},pension:{label:'국민연금',total:2088000},
+  insurance:{label:'보장성 보험',total:1260000},medical:{label:'의료비',total:1730000,glasses:0,postnatal:0},silson:{label:'실손보험금 받은 돈',total:380000},
+  credit:{label:'신용카드',total:10350000,split:{general:9900000,market:0,transit:450000,culture:0,total:10350000}},
+  debit:{label:'체크·직불',total:5420000,split:{general:5240000,market:180000,transit:0,culture:0,total:5420000}},
+  cash:{label:'현금영수증',total:1210000,split:{general:1120000,market:0,transit:0,culture:90000,rent:0,total:1210000}},
+  houseSave:{label:'주택청약',total:2400000}}}]};
+bindPick();
+})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
+</body>
+</html>
