@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>국회 정족수 계산기 · 탄핵소추 개헌 과반 몇 명 | 캘코</title>
+<meta name="description" content="재적 300명이면 과반은 151명, 3분의 2는 200명. 대통령·대법원장 탄핵소추, 개헌, 거부권 재의결, 패스트트랙에 몇 명이 필요한지 계산해요.">
+<link rel="canonical" href="https://calqo.kr/assembly-vote/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="국회 정족수 계산기 · 탄핵소추 개헌 과반 몇 명 | 캘코">
+<meta property="og:description" content="재적 300명이면 과반은 151명, 3분의 2는 200명. 대통령·대법원장 탄핵소추, 개헌, 거부권 재의결, 패스트트랙에 몇 명이 필요한지 계산해요.">
+<meta property="og:url" content="https://calqo.kr/assembly-vote/">
+<meta property="og:image" content="https://calqo.kr/assets/og/assembly-vote.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="국회 정족수 계산기 · 탄핵소추 개헌 과반 몇 명 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="국회 정족수 계산기 · 탄핵소추 개헌 과반 몇 명 | 캘코">
+<meta name="twitter:description" content="재적 300명이면 과반은 151명, 3분의 2는 200명. 대통령·대법원장 탄핵소추, 개헌, 거부권 재의결, 패스트트랙에 몇 명이 필요한지 계산해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/assembly-vote.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life" class=on aria-current=page>생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#life">생활·날짜</a></div>
+    <h1>국회 정족수 계산기 (탄핵·개헌·과반)</h1>
+    <p class="lead">재적 의원 수만 넣으면 대통령·대법원장 탄핵소추, 헌법 개정, 거부권 재의결, 패스트트랙, 필리버스터 종결에 몇 명이 필요한지 바로 계산해요. 찬성 표를 넣으면 통과인지, 몇 표 차이인지도 알려 줘요.</p>
+    <span class="tag">헌법·국회법 기준 · 재적 300명 예시</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <label for="seats">재적 의원 수<input id="seats" type="number" inputmode="numeric" min="1" max="400" step="1" value="300"><span class="hint">정원은 300명이에요. 빈자리가 있으면 그만큼 빼서 넣어 주세요.</span></label>
+      <label for="kind">무엇을 표결하나요?<select id="kind"><option value="imp-other" selected>탄핵소추 — 대법원장·법관·장관·헌법재판관 등</option><option value="imp-pres">탄핵소추 — 대통령</option><option value="const">헌법 개정안</option><option value="veto">거부권 법률안 재의결</option><option value="general">일반 법률안·예산안·임명동의안</option><option value="martial">계엄 해제 요구</option><option value="dismiss">국무총리·국무위원 해임건의</option><option value="expel">국회의원 제명</option><option value="fast">신속처리안건(패스트트랙) 지정</option><option value="fili">무제한토론(필리버스터) 끝내기</option><option value="speaker">국회의장 선출</option><option value="probe">국정조사 요구</option><option value="extra">임시회 소집 요구</option><option value="quorum">본회의 열기 (의사정족수)</option></select></label>
+      <label for="att">출석(재석) 의원 수<input id="att" type="number" inputmode="numeric" min="0" max="400" step="1" value="180"><span class="hint">표결에 실제로 들어온 인원이에요. 모르면 비워 두세요.</span></label>
+      <label for="yes">찬성 표 수<input id="yes" type="number" inputmode="numeric" min="0" max="400" step="1" value="169"><span class="hint">예시: 12월 10일 대법원장 탄핵소추 표결 찬성 169표. 넣으면 통과인지 알려 줘요.</span></label>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>필요한 인원 <small id="o-kind"></small></h2>
+      <div class="total"><span id="o-tlabel">통과에 필요한 찬성</span><b id="o-need"></b></div>
+      <div class="lines">
+        <div class="line"><span>발의·요구</span><b id="o-prop"></b></div>
+        <div class="line"><span>의결 기준</span><b id="o-rule"></b></div>
+        <div class="line"><span>내 숫자로 보면</span><b id="o-res"></b></div>
+      </div>
+      <p class="hint" id="o-note" style="margin:10px 0 0"></p>
+      <p style="margin:18px 0 4px;font-weight:700">재적 <span id="o-n"></span>명일 때 표결별 필요한 찬성</p>
+      <div class="lines" id="o-all"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>재적 300명 기준 한눈에 보기</h2>
+    <p>국회의원 정원은 300명(지역구 254명 + 비례대표 46명)이에요. 빈자리가 없을 때 필요한 인원은 이렇게 돼요.</p>
+    <ul><li><b>탄핵소추 — 대법원장·법관·장관·헌법재판관 등</b>: <b>151명</b> (재적 과반수 찬성) · 발의·요구 100명 (재적 3분의 1 이상)</li><li><b>탄핵소추 — 대통령</b>: <b>200명</b> (재적 3분의 2 이상 찬성) · 발의·요구 151명 (재적 과반수)</li><li><b>헌법 개정안</b>: <b>200명</b> (재적 3분의 2 이상 찬성) · 발의·요구 151명 (재적 과반수 (또는 대통령))</li><li><b>거부권 법률안 재의결</b>: 출석 151명 이상, 그중 최소 <b>101명</b> 찬성 (재적 과반 출석 + 출석 3분의 2 이상 찬성)</li><li><b>일반 법률안·예산안·임명동의안</b>: 출석 151명 이상, 그중 최소 <b>76명</b> 찬성 (재적 과반 출석 + 출석 과반수 찬성)</li><li><b>계엄 해제 요구</b>: <b>151명</b> (재적 과반수 찬성)</li><li><b>국무총리·국무위원 해임건의</b>: <b>151명</b> (재적 과반수 찬성) · 발의·요구 100명 (재적 3분의 1 이상)</li><li><b>국회의원 제명</b>: <b>200명</b> (재적 3분의 2 이상 찬성)</li><li><b>신속처리안건(패스트트랙) 지정</b>: <b>180명</b> (재적 5분의 3 이상 찬성) · 발의·요구 151명 (재적 과반수 서명)</li><li><b>무제한토론(필리버스터) 끝내기</b>: <b>180명</b> (재적 5분의 3 이상 찬성) · 발의·요구 100명 (재적 3분의 1 이상 서명)</li><li><b>국회의장 선출</b>: <b>151명</b> (재적 과반수 득표)</li><li><b>국정조사 요구</b>: <b>75명</b> (재적 4분의 1 이상 요구)</li><li><b>임시회 소집 요구</b>: <b>75명</b> (재적 4분의 1 이상 요구)</li><li><b>본회의 열기 (의사정족수)</b>: <b>60명</b> (재적 5분의 1 이상 출석)</li></ul>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>과반·3분의 2, 재적이 줄면 이렇게 바뀌어요</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>재적</th><th>과반수</th><th>3분의 1 이상</th><th>5분의 3 이상</th><th>3분의 2 이상</th></tr></thead>
+      <tbody><tr><td>300명</td><td>151명</td><td>100명</td><td>180명</td><td>200명</td></tr><tr><td>299명</td><td>150명</td><td>100명</td><td>180명</td><td>200명</td></tr><tr><td>298명</td><td>150명</td><td>100명</td><td>179명</td><td>199명</td></tr><tr><td>295명</td><td>148명</td><td>99명</td><td>177명</td><td>197명</td></tr><tr><td>290명</td><td>146명</td><td>97명</td><td>174명</td><td>194명</td></tr></tbody>
+    </table></div>
+    <p class="hint">과반수는 '절반보다 많은 수', ○분의 ○ 이상은 '그 수와 같거나 많은 수'라서 소수점은 올려요. 300명의 3분의 2는 정확히 200명이라 200명이면 통과, 299명의 3분의 2는 199.3명이라 200명이 필요해요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>헷갈리는 말 정리</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>재적:</b> 지금 의원직에 있는 전체 인원이에요. 정원 300명에서 사퇴·당선무효 등으로 생긴 빈자리를 빼요.</li>
+      <li><b>출석·재석:</b> 그 자리에 들어와 표결한 인원이에요. 일반 법률안은 이 숫자의 과반만 넘으면 돼요.</li>
+      <li><b>과반수:</b> 절반을 넘는 수예요. 절반과 같으면(가부동수) 부결이에요.</li>
+      <li><b>탄핵·개헌은 '재적' 기준:</b> 표결에 안 들어온 의원도 찬성이 아니니, 사실상 반대표와 같은 효과가 나요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>탄핵은 국회에서 끝나지 않아요</h2></summary><div class="sec-b">
+    <ol>
+      <li><b>국회 발의</b> — 대통령은 재적 과반, 그 밖의 공무원은 재적 3분의 1 이상</li>
+      <li><b>국회 의결</b> — 대통령은 재적 3분의 2 이상, 그 밖은 재적 과반 찬성. 소추의결서가 전달되면 바로 직무 정지</li>
+      <li><b>헌법재판소 심판</b> — 재판관 9명 중 <b>6명 이상</b>이 찬성해야 파면 (헌법 제113조)</li>
+    </ol>
+    </div></details>
+    <details class="sec"><summary><h2>개헌은 국민투표까지 가요</h2></summary><div class="sec-b">
+    <ol>
+      <li><b>발의</b> — 국회 재적 과반 또는 대통령</li>
+      <li><b>공고</b> — 대통령이 20일 이상 공고</li>
+      <li><b>국회 의결</b> — 공고 뒤 60일 안에, 재적 3분의 2 이상 찬성 (300명이면 200명)</li>
+      <li><b>국민투표</b> — 국회 의결 뒤 30일 안에, 국회의원 선거권자 과반이 투표하고 투표자 과반이 찬성하면 확정</li>
+    </ol>
+    <p class="hint">근거: 대한민국 헌법 제47·49·53·63·64·65·77·113·128~130조, 국회법 제15·73·85조의2·106조의2, 국정감사 및 조사에 관한 법률 제3조. 이 계산기는 조문에 적힌 기준만 계산해요. 실제 표결의 효력·해석은 국회와 헌법재판소 판단을 따라요.</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>국회의원 300명이면 과반은 150명이에요, 151명이에요?</summary><p>151명이에요. 과반수는 &#x27;절반보다 많은 수&#x27;라서 300명의 절반 150명은 과반이 아니에요. 다만 빈자리가 생겨 재적이 299명이면 과반은 150명이 돼요. 기사마다 숫자가 다른 건 그날 재적 수가 달라서예요.</p></details><details><summary>재적, 재석, 출석은 뭐가 달라요?</summary><p>&lt;b&gt;재적&lt;/b&gt;은 그때 의원직에 있는 전체 인원(정원 300명에서 빈자리를 뺀 수)이에요. &lt;b&gt;출석·재석&lt;/b&gt;은 그 자리에서 실제로 표결에 참여한 인원이에요. 탄핵소추·개헌은 &#x27;재적&#x27; 기준이라 표결에 안 들어온 의원도 사실상 반대와 같은 효과가 나요.</p></details><details><summary>대통령 탄핵과 대법원장 탄핵은 왜 기준이 달라요?</summary><p>헌법 제65조가 대통령만 따로 정해 두었어요. 대통령은 재적 과반이 발의하고 3분의 2 이상(300명이면 200명)이 찬성해야 하고, 대법원장·장관·법관 등은 3분의 1 이상이 발의하고 과반(300명이면 151명)이 찬성하면 돼요.</p></details><details><summary>국회에서 탄핵소추가 되면 바로 물러나나요?</summary><p>아니요. 국회 의결 즉시 직무만 멈추고, 파면 여부는 헌법재판소가 정해요. 재판관 9명 중 6명 이상이 찬성해야 파면돼요.</p></details><details><summary>개헌은 국회만 통과하면 끝나요?</summary><p>아니요. 국회에서 재적 3분의 2 이상(300명이면 200명)이 찬성한 뒤 30일 안에 국민투표를 해서, 국회의원 선거권자 과반이 투표하고 투표한 사람 과반이 찬성해야 확정돼요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "국회의원 300명이면 과반은 150명이에요, 151명이에요?", "acceptedAnswer": {"@type": "Answer", "text": "151명이에요. 과반수는 '절반보다 많은 수'라서 300명의 절반 150명은 과반이 아니에요. 다만 빈자리가 생겨 재적이 299명이면 과반은 150명이 돼요. 기사마다 숫자가 다른 건 그날 재적 수가 달라서예요."}}, {"@type": "Question", "name": "재적, 재석, 출석은 뭐가 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "<b>재적</b>은 그때 의원직에 있는 전체 인원(정원 300명에서 빈자리를 뺀 수)이에요. <b>출석·재석</b>은 그 자리에서 실제로 표결에 참여한 인원이에요. 탄핵소추·개헌은 '재적' 기준이라 표결에 안 들어온 의원도 사실상 반대와 같은 효과가 나요."}}, {"@type": "Question", "name": "대통령 탄핵과 대법원장 탄핵은 왜 기준이 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "헌법 제65조가 대통령만 따로 정해 두었어요. 대통령은 재적 과반이 발의하고 3분의 2 이상(300명이면 200명)이 찬성해야 하고, 대법원장·장관·법관 등은 3분의 1 이상이 발의하고 과반(300명이면 151명)이 찬성하면 돼요."}}, {"@type": "Question", "name": "국회에서 탄핵소추가 되면 바로 물러나나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 국회 의결 즉시 직무만 멈추고, 파면 여부는 헌법재판소가 정해요. 재판관 9명 중 6명 이상이 찬성해야 파면돼요."}}, {"@type": "Question", "name": "개헌은 국회만 통과하면 끝나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 국회에서 재적 3분의 2 이상(300명이면 200명)이 찬성한 뒤 30일 안에 국민투표를 해서, 국회의원 선거권자 과반이 투표하고 투표한 사람 과반이 찬성해야 확정돼요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-13</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/age/" data-k="만 나이 계산기 생년월일로 만 나이·띠, 2027년 출생연도별 나이표 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>만 나이 계산기</strong><span>생년월일로 만 나이·띠, 2027년 출생연도별 나이표</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/holiday-planner/" data-k="연차 꿀조합 계산기 (2027 연휴 플래너) 2027 공휴일·대체공휴일에 연차를 어디에 붙이면 가장 길게 쉬는지 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>연차 꿀조합 계산기 (2027 연휴 플래너)</strong><span>2027 공휴일·대체공휴일에 연차를 어디에 붙이면 가장 길게 쉬는지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/birth-support/" data-k="출산·육아 지원금 계산기 (2027 아이맞이지원금) 생일·몇째·지역으로 13세까지 받는 출산·육아 지원금, 12월 31일생과 1월 1일생 비교 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>출산·육아 지원금 계산기 (2027 아이맞이지원금)</strong><span>생일·몇째·지역으로 13세까지 받는 출산·육아 지원금, 12월 31일생과 1월 1일생 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const T=[["imp-other", "탄핵소추 — 대법원장·법관·장관·헌법재판관 등", ["gte", 1, 3, "재적 3분의 1 이상"], ["over", 0, 0, "재적 과반수 찬성"], "헌법 제65조 제2항", "국무총리·국무위원·행정 각부의 장·헌법재판소 재판관·법관·중앙선거관리위원회 위원·감사원장·감사위원 등"], ["imp-pres", "탄핵소추 — 대통령", ["over", 0, 0, "재적 과반수"], ["gte", 2, 3, "재적 3분의 2 이상 찬성"], "헌법 제65조 제2항", "국회 의결 뒤 헌법재판소 심판, 재판관 6명 이상 찬성이면 파면"], ["const", "헌법 개정안", ["over", 0, 0, "재적 과반수 (또는 대통령)"], ["gte", 2, 3, "재적 3분의 2 이상 찬성"], "헌법 제128~130조", "국회 의결 뒤 30일 안에 국민투표 — 선거권자 과반 투표, 투표자 과반 찬성"], ["veto", "거부권 법률안 재의결", null, ["veto", 0, 0, "재적 과반 출석 + 출석 3분의 2 이상 찬성"], "헌법 제53조 제4항", "대통령이 돌려보낸 법률안을 다시 의결하면 법률로 확정"], ["general", "일반 법률안·예산안·임명동의안", null, ["gen", 0, 0, "재적 과반 출석 + 출석 과반수 찬성"], "헌법 제49조", "찬성과 반대가 같으면 부결. 국무총리·대법원장 임명동의도 이 기준"], ["martial", "계엄 해제 요구", null, ["over", 0, 0, "재적 과반수 찬성"], "헌법 제77조 제5항", "국회가 요구하면 대통령은 계엄을 해제해야 해요"], ["dismiss", "국무총리·국무위원 해임건의", ["gte", 1, 3, "재적 3분의 1 이상"], ["over", 0, 0, "재적 과반수 찬성"], "헌법 제63조", "건의라서 대통령이 꼭 따라야 하는 건 아니에요"], ["expel", "국회의원 제명", null, ["gte", 2, 3, "재적 3분의 2 이상 찬성"], "헌법 제64조 제3항", ""], ["fast", "신속처리안건(패스트트랙) 지정", ["over", 0, 0, "재적 과반수 서명"], ["gte", 3, 5, "재적 5분의 3 이상 찬성"], "국회법 제85조의2", ""], ["fili", "무제한토론(필리버스터) 끝내기", ["gte", 1, 3, "재적 3분의 1 이상 서명"], ["gte", 3, 5, "재적 5분의 3 이상 찬성"], "국회법 제106조의2", "무제한토론 시작 요구도 재적 3분의 1 이상"], ["speaker", "국회의장 선출", null, ["over", 0, 0, "재적 과반수 득표"], "국회법 제15조", ""], ["probe", "국정조사 요구", null, ["gte", 1, 4, "재적 4분의 1 이상 요구"], "국정감사 및 조사에 관한 법률 제3조", ""], ["extra", "임시회 소집 요구", null, ["gte", 1, 4, "재적 4분의 1 이상 요구"], "헌법 제47조", "대통령도 요구할 수 있어요"], ["quorum", "본회의 열기 (의사정족수)", null, ["gte", 1, 5, "재적 5분의 1 이상 출석"], "국회법 제73조", ""]];
+const over=n=>Math.floor(n/2)+1, gte=(n,p,q)=>Math.ceil(n*p/q-1e-9);
+function need(r,n,a){if(!r)return null;const k=r[0];if(k==='over')return over(n);if(k==='gte')return gte(n,r[1],r[2]);const A=(a&&a>=over(n))?a:over(n);return k==='gen'?over(A):gte(A,2,3)}
+function cell(r,n){if(!r)return '—';const v=need(r,n,0);return (r[0]==='gen'||r[0]==='veto')?'출석 '+over(n)+'명↑, 최소 '+v+'명':v+'명'}
+function calc(){
+  const n=Math.max(1,Math.round(+$('seats').value||300)), t=T.find(x=>x[0]===$('kind').value)||T[0];
+  const aRaw=$('att').value, yRaw=$('yes').value, a=aRaw===''?0:Math.round(+aRaw), y=yRaw===''?null:Math.round(+yRaw);
+  const r=t[3], v=need(r,n,a), att=(r[0]==='gen'||r[0]==='veto');
+  $('o-kind').textContent=t[1]; $('o-n').textContent=n;
+  $('o-need').textContent=v+'명'+(att&&!a?' (최소 출석 기준)':'');
+  $('o-prop').textContent=t[2]?need(t[2],n,0)+'명 · '+t[2][3]:'따로 없음';
+  $('o-rule').textContent=r[3]+(att?' → 출석 '+over(n)+'명 이상 필요':'');
+  let res='찬성 표를 넣으면 알려 줘요';
+  if(att&&a&&a<over(n)) res='출석 '+a+'명은 재적 과반('+over(n)+'명)이 안 돼 표결 자체가 안 돼요';
+  else if(y!==null){ if(a&&y>a) res='찬성 표가 출석보다 많아요. 숫자를 확인해 주세요'; else res=y>v?'통과 — 기준보다 '+(y-v)+'표 많아요':y===v?'통과 — 딱 기준만큼이에요':'부결 — '+(v-y)+'표 모자라요'}
+  $('o-res').textContent=res;
+  $('o-note').textContent=(t[5]?t[5]+' · ':'')+'근거: '+t[4];
+  $('o-all').innerHTML=T.map(x=>'<div class="line"><span>'+x[1]+'</span><b>'+cell(x[3],n)+'</b></div>').join('');
+}
+['seats','kind','att','yes'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{$('seats').value=300;$('kind').value='imp-other';$('att').value=180;$('yes').value=169;calc()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||document.getElementById('ks')||document.getElementById('copy'))return;
+const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
+const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
+row.insertBefore(b,row.firstChild);
+// v59: 카카오 공유 SDK — 결과 숫자 제목·미리보기 이미지·'결과 보기' 버튼이 있는 카드로 보내요. SDK가 안 되면 예전 방식(공유 창·문구 복사)
+const KEY='f7f7f69141f9b1b7929ec2a96611e8b6';
+const kready=()=>{try{return!!(window.Kakao&&Kakao.isInitialized()&&Kakao.Share)}catch(_){return false}};
+(function(){if(window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}return}
+  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  sc.integrity='sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka';sc.crossOrigin='anonymous';sc.async=true;
+  sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}};document.head.appendChild(sc)})();
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
+function data(){const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const tot=[...slip.querySelectorAll('.total')].filter(vis).map(t=>[txt(t.querySelector('span')),txt(t.querySelector('b'))]);
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4).map(x=>{const a=x.children[0],v=x.querySelector('b');return a&&v?[txt(a),txt(v)]:null}).filter(Boolean);
+  return{h,mode:s?txt(s):'',tot,st:st?txt(st):'',ln}}
+function plain(d,u){const NL=String.fromCharCode(10),L=['[캘코 '+d.h+']'+(d.mode?' '+d.mode:'')];
+  d.tot.forEach(([a,v])=>L.push(a+': '+v));if(d.st)L.push(d.st);if(d.ln.length){L.push('');d.ln.forEach(([a,v])=>L.push('- '+a+': '+v))}
+  return L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u}
+const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',6000)};
+async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
+function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
+  const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
+  const desc=cut(d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:d.h),48);
+  const link={mobileWebUrl:u,webUrl:u};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
+    buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
+b.addEventListener('click',async()=>{const u=url();try{history.replaceState(null,'',u)}catch(_){}
+  const d=data(),m=plain(d,u);
+  if(kready()){try{card(d,u);
+      if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';
+        const c=msg.querySelector('button');c.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';c.addEventListener('click',()=>copy(m))}
+      return}catch(e){console.error(e)}}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+  copy(m)});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
+</body>
+</html>
