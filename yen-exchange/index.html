@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엔화 환전 계산기 · 10만엔 얼마, 100엔 환율 | 캘코</title>
+<meta name="description" content="100엔 822원, 19년 만에 최저. 10만엔 바꾸면 얼마인지, 은행 앱·창구·트래블카드·카드 결제별 차이와 기다리면 얼마인지 계산해요.">
+<link rel="canonical" href="https://calqo.kr/yen-exchange/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="엔화 환전 계산기 · 10만엔 얼마, 100엔 환율 | 캘코">
+<meta property="og:description" content="100엔 822원, 19년 만에 최저. 10만엔 바꾸면 얼마인지, 은행 앱·창구·트래블카드·카드 결제별 차이와 기다리면 얼마인지 계산해요.">
+<meta property="og:url" content="https://calqo.kr/yen-exchange/">
+<meta property="og:image" content="https://calqo.kr/assets/og/yen-exchange.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="엔화 환전 계산기 · 10만엔 얼마, 100엔 환율 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="엔화 환전 계산기 · 10만엔 얼마, 100엔 환율 | 캘코">
+<meta name="twitter:description" content="100엔 822원, 19년 만에 최저. 10만엔 바꾸면 얼마인지, 은행 앱·창구·트래블카드·카드 결제별 차이와 기다리면 얼마인지 계산해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/yen-exchange.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#loan">대출·금융</a></div>
+    <h1>엔화 환전 계산기 (100엔 환율)</h1>
+    <p class="lead">바꿀 엔화(또는 원화)와 오늘 환율만 넣으면 은행 앱·창구·트래블카드·신용카드 결제별로 원화가 얼마인지, 연초보다 얼마 아끼는지, 남은 엔화를 되팔면 얼마가 사라지는지 계산해요.</p>
+    <span class="tag">100엔 822.22원 · 12월 14일 오후 3시 30분 기준</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <label for="mode">무엇을 넣을까요?<select id="mode"><option value="yen" selected>바꿀 엔화 (엔)</option><option value="won">쓸 원화 (원)</option></select></label>
+      <label for="amt">금액<input id="amt" type="number" inputmode="numeric" min="0" step="1000" value="100000"><span class="hint" id="amt-h">일본 여행 3~4일 경비로 많이 바꾸는 10만엔이 예시예요.</span></label>
+      <label for="rate">오늘 환율 (100엔당 원)<input id="rate" type="number" inputmode="decimal" min="100" max="3000" step="0.01" value="822.22"><span class="hint">12월 14일 오후 3시 30분 서울외환시장 822.22원이에요. 은행 앱의 '매매기준율'을 넣으면 가장 정확해요.</span></label>
+      <div class="row2">
+        <label for="pref">내 환율 우대 (%)<input id="pref" type="number" inputmode="numeric" min="0" max="100" step="5" value="90"></label>
+        <label for="spread">현찰 수수료 (%)<input id="spread" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="1.75"></label>
+      </div>
+      <span class="hint">은행 앱은 보통 우대 90%, 창구는 50~80%예요. 현찰 수수료(스프레드)는 엔화 1.75%가 흔해요.</span>
+      <div class="row2">
+        <label for="future">기다리면 환율 (원)<input id="future" type="number" inputmode="decimal" min="100" max="3000" step="1" value="800"></label>
+        <label for="left">여행 뒤 남을 엔화<input id="left" type="number" inputmode="numeric" min="0" step="1000" value="10000"></label>
+      </div>
+      <span class="hint">기다리면 환율: 나중에 바꿀 때 예상하는 100엔당 원. 남을 엔화: 다시 원화로 바꿀 지폐 금액이에요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>환전 결과 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-tlabel">내 우대로 바꾸면</span><b id="o-total"></b></div>
+      <div class="status" id="o-status"></div>
+      <p style="margin:14px 0 4px;font-weight:700">방법별로 보면</p>
+      <div class="lines" id="o-ways"></div>
+      <p style="margin:18px 0 4px;font-weight:700">환율이 달랐다면</p>
+      <div class="lines" id="o-hist"></div>
+      <p style="margin:18px 0 4px;font-weight:700">남은 엔화 · 엔테크</p>
+      <div class="lines">
+        <div class="line"><span>남은 엔화 되팔면 받는 돈</span><b id="o-left"></b></div>
+        <div class="line"><span>남은 엔화 사고팔며 사라진 돈</span><b id="o-lost"></b></div>
+        <div class="line"><span>엔테크 본전 환율</span><b id="o-be"></b></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0">신용카드는 전신환 약 1% + 국제브랜드 1% + 해외서비스 0.25%로 계산했어요. 카드·은행마다 조금씩 달라요.</p>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>10만엔이면 지금 얼마? 방법별 한눈에</h2>
+    <p>12월 14일 오후 3시 30분 100엔당 <b>822.22원</b> 기준이에요. 같은 10만엔이라도 어떻게 바꾸느냐에 따라 <b>822,220원~840,823원</b>, 최대 <b>18,603원</b> 차이가 나요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th style="white-space:nowrap">엔화</th><th>기준율</th><th>앱 90%</th><th>창구 50%</th><th>우대 없음</th><th>신용카드</th></tr></thead>
+      <tbody><tr><td style="white-space:nowrap">1만엔</td><td>82,222</td><td>82,366</td><td>82,941</td><td>83,661</td><td>84,082</td></tr><tr><td style="white-space:nowrap">3만엔</td><td>246,666</td><td>247,098</td><td>248,824</td><td>250,983</td><td>252,247</td></tr><tr><td style="white-space:nowrap">5만엔</td><td>411,110</td><td>411,829</td><td>414,707</td><td>418,304</td><td>420,411</td></tr><tr><td style="white-space:nowrap">10만엔</td><td>822,220</td><td>823,659</td><td>829,414</td><td>836,609</td><td>840,823</td></tr><tr><td style="white-space:nowrap">20만엔</td><td>1,644,440</td><td>1,647,318</td><td>1,658,829</td><td>1,673,218</td><td>1,681,645</td></tr><tr><td style="white-space:nowrap">30만엔</td><td>2,466,660</td><td>2,470,977</td><td>2,488,243</td><td>2,509,827</td><td>2,522,468</td></tr></tbody>
+    </table></div>
+    <p class="hint">단위: 원. 현찰 수수료 1.75% 기준. 기준율 = 우대 100%(트래블카드·외화통장 충전). 신용카드는 해외결제 수수료 면제 카드가 아니면 보통 이 정도 더 나가요. 트래블카드는 충전할 때 기준율 그대로지만, 일본 현지 ATM에서 뽑으면 ATM 이용료가 따로 붙을 수 있어요.</p>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>연초보다 얼마 아끼나 — 10만엔 기준</h2></summary><div class="sec-b">
+    <p>원·엔 환율은 12월 들어 장중 810원대까지 내려가 <b>2007년 12월 이후 19년 만에 가장 낮은 수준</b>이 됐어요. 연초(918.61원)보다 10만엔당 <b>96,390원</b> 싸졌어요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>환율</th><th>100엔당</th><th>10만엔</th><th>지금보다</th></tr></thead>
+      <tbody><tr><td>100엔 = 1,000원일 때</td><td>1,000.00원</td><td>1,000,000원</td><td>+177,780원</td></tr><tr><td>2026년 연초</td><td>918.61원</td><td>918,610원</td><td>+96,390원</td></tr><tr><td>지금 (12월 14일 오후 3시 30분)</td><td>822.22원</td><td>822,220원</td><td>—</td></tr><tr><td>800원까지 내려가면</td><td>800.00원</td><td>800,000원</td><td>-22,220원</td></tr><tr><td>850원으로 다시 오르면</td><td>850.00원</td><td>850,000원</td><td>+27,780원</td></tr></tbody>
+    </table></div>
+    </div></details>
+    <details class="sec"><summary><h2>엔저, 누가 이득이고 누가 손해일까?</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>이득 — 일본 여행 가는 사람:</b> 숙박·식비·쇼핑을 원화로 계산하면 연초보다 10% 넘게 싸져요. 10만엔 쓰는 여행이면 약 96,390원를 아끼는 셈이에요.</li>
+      <li><b>이득 — 일본 직구·일본 물건 사는 사람:</b> 엔화 가격이 그대로면 원화로 내는 돈이 줄어요.</li>
+      <li><b>손해 — 엔화를 비싸게 사 둔 사람:</b> 연초 918원에 100만엔을 사 뒀다면 지금 원화 가치는 약 963,900원 줄었어요. 엔화 예금·엔화 ETF도 같아요.</li>
+      <li><b>손해 — 일본과 경쟁하는 수출 기업:</b> 자동차·철강·기계처럼 일본 제품과 같이 파는 물건은 일본 쪽 가격이 싸져서 경쟁이 더 어려워져요.</li>
+      <li><b>손해 — 일본인 손님을 받는 관광업:</b> 일본인이 한국에 오면 같은 엔화로 쓸 수 있는 원화가 줄어요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>엔테크, 수수료 때문에 이만큼 올라야 본전</h2></summary><div class="sec-b">
+    <p>엔화를 사고팔 때 수수료가 <b>두 번</b> 붙어요. 그래서 산 값보다 기준 환율이 더 올라야 본전이에요. 지금 환율(822.22원)에 샀다고 하면:</p>
+    <div class="tbl"><table>
+      <thead><tr><th>우대</th><th>살 때 100엔당</th><th>바로 팔면 100엔당</th><th>본전 기준 환율</th><th>10만엔 사고팔면 사라지는 돈</th></tr></thead>
+      <tbody><tr><td>우대 0%</td><td>836.61원</td><td>807.83원</td><td><b>851.51원</b></td><td>28,778원</td></tr><tr><td>우대 50%</td><td>829.41원</td><td>815.03원</td><td><b>836.74원</b></td><td>14,389원</td></tr><tr><td>우대 90%</td><td>823.66원</td><td>820.78원</td><td><b>825.10원</b></td><td>2,878원</td></tr><tr><td>우대 100%</td><td>822.22원</td><td>822.22원</td><td><b>822.22원</b></td><td>0원</td></tr></tbody>
+    </table></div>
+    <p class="hint">개인이 엔화를 사고팔아 생긴 환차익에는 세금이 없어요. 엔화 예금 이자에는 15.4% 이자소득세가 붙어요. 엔화는 몇 년째 내려왔고 더 내려갈 수도 있어서 원금 손실 위험이 있어요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>환전 전에 꼭 챙길 것</h2></summary><div class="sec-b">
+    <ol>
+      <li><b>은행 앱으로 미리 신청</b> — 앱에서 신청하고 지점이나 공항에서 받으면 우대 90%를 받기 쉬워요. 공항 창구에서 그냥 바꾸면 우대가 거의 없어요.</li>
+      <li><b>원화결제(DCC) 차단</b> — 카드사 앱에서 '해외 원화결제 차단'을 켜 두세요. 현지에서 원화로 결제하면 3~8%가 더 붙어요.</li>
+      <li><b>현금은 필요한 만큼만</b> — 일본도 카드 되는 곳이 많아졌지만 작은 식당·신사·버스는 현금만 받는 곳이 있어요. 남은 엔화를 되팔면 수수료로 또 잃어요.</li>
+      <li><b>동전은 현지에서 다 쓰기</b> — 은행은 외화 동전을 안 받거나 반값만 쳐주는 곳이 많아요.</li>
+      <li><b>나눠서 바꾸기</b> — 언제가 바닥인지는 아무도 몰라요. 절반은 지금, 절반은 출발 전에 바꾸면 한쪽으로 크게 손해 볼 위험이 줄어요.</li>
+    </ol>
+    </div></details>
+    <details class="sec"><summary><h2>12월 18일 일본은행 금리 결정</h2></summary><div class="sec-b">
+    <p>일본은행(BOJ)이 12월 18일 기준금리를 결정해요. 금리를 올리면 엔화 값이 오를 수 있지만(100엔당 원화 환율 상승), 일본 경기와 미국 금리 때문에 엔화 약세가 당분간 이어질 거라는 전망도 함께 나와요. 결정 뒤 하루 이틀은 환율이 크게 움직일 수 있으니, 큰돈을 바꿀 거라면 발표 뒤 흐름을 보고 나눠 바꾸는 게 안전해요.</p>
+    <p class="hint">숫자 출처: 12월 14일 오후 3시 30분 서울외환시장 원·엔 재정환율 822.22원(뉴스1·파이낸셜뉴스 보도), 2026년 연초 918.61원, 2007년 12월 이후 최저(연합뉴스 등). 현찰 스프레드 1.75%와 카드 해외결제 수수료(국제브랜드 1~1.1%, 해외서비스 0.18~0.3%, 전신환 약 1%)는 은행·카드사 안내 기준 예시예요. 실제 금액은 환전하는 순간 은행 화면의 적용 환율을 따르세요.</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>10만엔 환전하면 지금 원화로 얼마예요?</summary><p>12월 14일 오후 3시 30분 원·엔 환율 100엔당 822.22원 기준으로 &lt;b&gt;약 822,220원&lt;/b&gt;이에요. 은행 앱에서 우대 90%를 받으면 823,659원, 우대 없이 바꾸면 836,609원, 일반 신용카드로 현지에서 결제하면 수수료까지 약 840,823원이 나가요.</p></details><details><summary>환율 우대 90%면 환율을 90% 깎아 주는 거예요?</summary><p>아니요. 은행이 기준 환율에 얹는 수수료(현찰 스프레드, 엔화는 보통 1.75%) 중 90%를 빼 준다는 뜻이에요. 그래서 우대 90%면 기준보다 0.175%만 더 내요. 10만엔이면 우대 90%와 100%의 차이는 1,439원 정도예요.</p></details><details><summary>지금 바꿀까요, 더 내려갈 때까지 기다릴까요?</summary><p>아무도 정확히 몰라요. 10만엔 기준으로 환율이 10원 움직이면 1만원이 달라져요. 여행 날짜가 정해졌다면 지금 절반, 출발 2~3주 전에 나머지 절반처럼 나눠 바꾸면 한쪽으로 크게 손해 볼 위험이 줄어요. 12월 18일 일본은행 금리 결정 뒤 환율이 크게 움직일 수 있어요.</p></details><details><summary>여행 끝나고 남은 엔화는 어떻게 해요?</summary><p>다시 원화로 바꾸면 &#x27;현찰 팔 때&#x27; 환율이 적용돼 살 때보다 낮게 쳐줘요. 우대 없이 사고팔면 양쪽 수수료가 합쳐져 10만엔당 약 28,778원가 사라져요. 동전은 은행이 안 받거나 반값만 쳐주는 곳이 많아서, 동전은 현지에서 다 쓰고 오는 게 좋아요. 다음 일본 여행이 있다면 그대로 두는 것도 방법이에요.</p></details><details><summary>일본에서 카드 결제할 때 &#x27;원화로 결제할까요?&#x27; 나오면요?</summary><p>&lt;b&gt;엔화(현지 통화)로 결제&lt;/b&gt;를 고르세요. 원화로 결제(DCC)하면 가맹점 쪽 환율과 수수료가 한 번 더 붙어 보통 3~8% 더 비싸져요. 카드사 앱에서 &#x27;해외 원화결제 차단&#x27;을 미리 신청해 두면 실수로 누르는 걸 막을 수 있어요.</p></details><details><summary>엔화를 싸게 사 두면 돈을 버나요?</summary><p>환율이 오르면 이익이지만, 사고팔 때 수수료가 두 번 붙어서 그만큼은 먼저 올라야 본전이에요. 지금 우대 90%로 사면 기준 환율이 약 825원 넘게 올라야 본전이고, 우대가 없으면 약 852원이에요. 엔화는 몇 년째 내려왔고 더 내려갈 수도 있어서 원금 손실 위험이 있어요. 개인의 환차익에는 세금이 없지만 엔화 예금 이자에는 15.4% 이자소득세가 붙어요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "10만엔 환전하면 지금 원화로 얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "12월 14일 오후 3시 30분 원·엔 환율 100엔당 822.22원 기준으로 <b>약 822,220원</b>이에요. 은행 앱에서 우대 90%를 받으면 823,659원, 우대 없이 바꾸면 836,609원, 일반 신용카드로 현지에서 결제하면 수수료까지 약 840,823원이 나가요."}}, {"@type": "Question", "name": "환율 우대 90%면 환율을 90% 깎아 주는 거예요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 은행이 기준 환율에 얹는 수수료(현찰 스프레드, 엔화는 보통 1.75%) 중 90%를 빼 준다는 뜻이에요. 그래서 우대 90%면 기준보다 0.175%만 더 내요. 10만엔이면 우대 90%와 100%의 차이는 1,439원 정도예요."}}, {"@type": "Question", "name": "지금 바꿀까요, 더 내려갈 때까지 기다릴까요?", "acceptedAnswer": {"@type": "Answer", "text": "아무도 정확히 몰라요. 10만엔 기준으로 환율이 10원 움직이면 1만원이 달라져요. 여행 날짜가 정해졌다면 지금 절반, 출발 2~3주 전에 나머지 절반처럼 나눠 바꾸면 한쪽으로 크게 손해 볼 위험이 줄어요. 12월 18일 일본은행 금리 결정 뒤 환율이 크게 움직일 수 있어요."}}, {"@type": "Question", "name": "여행 끝나고 남은 엔화는 어떻게 해요?", "acceptedAnswer": {"@type": "Answer", "text": "다시 원화로 바꾸면 '현찰 팔 때' 환율이 적용돼 살 때보다 낮게 쳐줘요. 우대 없이 사고팔면 양쪽 수수료가 합쳐져 10만엔당 약 28,778원가 사라져요. 동전은 은행이 안 받거나 반값만 쳐주는 곳이 많아서, 동전은 현지에서 다 쓰고 오는 게 좋아요. 다음 일본 여행이 있다면 그대로 두는 것도 방법이에요."}}, {"@type": "Question", "name": "일본에서 카드 결제할 때 '원화로 결제할까요?' 나오면요?", "acceptedAnswer": {"@type": "Answer", "text": "<b>엔화(현지 통화)로 결제</b>를 고르세요. 원화로 결제(DCC)하면 가맹점 쪽 환율과 수수료가 한 번 더 붙어 보통 3~8% 더 비싸져요. 카드사 앱에서 '해외 원화결제 차단'을 미리 신청해 두면 실수로 누르는 걸 막을 수 있어요."}}, {"@type": "Question", "name": "엔화를 싸게 사 두면 돈을 버나요?", "acceptedAnswer": {"@type": "Answer", "text": "환율이 오르면 이익이지만, 사고팔 때 수수료가 두 번 붙어서 그만큼은 먼저 올라야 본전이에요. 지금 우대 90%로 사면 기준 환율이 약 825원 넘게 올라야 본전이고, 우대가 없으면 약 852원이에요. 엔화는 몇 년째 내려왔고 더 내려갈 수도 있어서 원금 손실 위험이 있어요. 개인의 환차익에는 세금이 없지만 엔화 예금 이자에는 15.4% 이자소득세가 붙어요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-14</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/deposit-compare/" data-k="은행별 예금 이자 비교 1억 넣으면 1년 뒤 얼마? 은행마다 세후 이자와 중간에 깰 때 손해를 한 번에 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>은행별 예금 이자 비교</strong><span>1억 넣으면 1년 뒤 얼마? 은행마다 세후 이자와 중간에 깰 때 손해를 한 번에 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/us-stock-tax/" data-k="해외주식 양도세 계산기 (연말 절세) 250만원 공제·22%, 손실 종목 같이 팔면 세금이 얼마 줄어드는지, 환율 손익까지 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>해외주식 양도세 계산기 (연말 절세)</strong><span>250만원 공제·22%, 손실 종목 같이 팔면 세금이 얼마 줄어드는지, 환율 손익까지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/savings/" data-k="예·적금 이자 계산기 세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>예·적금 이자 계산기</strong><span>세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+const W=[['기준율 그대로','우대 100% · 트래블카드',b=>b],['은행 앱 우대 90%','앱 신청 · 지점 수령',null],['은행 지점 우대 50%','창구 방문',null],['우대 없음','공항 창구 등',null],['일반 신용카드 결제','수수료 약 2.3%',b=>b*1.01*1.0125]];
+const PR=[100,90,50,0];
+const yen=n=>Math.round(n).toLocaleString('ko-KR')+'엔';
+function calc(){
+  const mode=$('mode').value, amt=Math.max(0,+$('amt').value||0), base=+$('rate').value||822.22;
+  const pref=Math.min(100,Math.max(0,+$('pref').value||0)), sp=Math.max(0,+$('spread').value||0)/100;
+  const fut=+$('future').value||base, left=Math.max(0,+$('left').value||0);
+  const buy=(b,p)=>b*(1+sp*(1-p/100)), sell=(b,p)=>b*(1-sp*(1-p/100));
+  const fn=[b=>b,b=>buy(b,90),b=>buy(b,50),b=>buy(b,0),b=>b*1.01*1.0125];
+  const my=buy(base,pref);
+  // 엔 모드: 원화 금액 / 원 모드: 받는 엔화
+  const val=(r)=>mode==='yen'?amt*r/100:amt/(r/100);
+  const fmt=(v)=>mode==='yen'?won(v):yen(v);
+  $('amt-h').textContent=mode==='yen'?'일본 여행 3~4일 경비로 많이 바꾸는 10만엔이 예시예요.':'예: 80만원을 넣으면 몇 엔을 받는지 보여 줘요.';
+  $('o-sub').textContent='100엔당 '+base.toLocaleString('ko-KR',{maximumFractionDigits:2})+'원';
+  $('o-tlabel').textContent='내 우대 '+pref+'%로 '+(mode==='yen'?yen(amt)+' 바꾸면':won(amt)+'으로 받는 엔화');
+  $('o-total').textContent=fmt(val(my));
+  const sm=t=>'<small style="display:block;color:var(--ink3,#6b7280);font-weight:400">'+t+'</small>';
+  const vs=fn.map(f=>val(f(base)));
+  $('o-ways').innerHTML=W.map((w,i)=>'<div class="line"><span>'+w[0]+sm(w[1])+'</span><b>'+fmt(vs[i])+'</b></div>').join('');
+  const wst=mode==='yen'?vs[4]-vs[0]:vs[0]-vs[4], gap0=mode==='yen'?vs[3]-vs[1]:vs[1]-vs[3];
+  $('o-status').textContent=mode==='yen'
+    ?'가장 싼 방법과 비싼 방법(신용카드) 차이 '+won(wst)+'. 우대 없이 바꾸는 대신 은행 앱 우대 90%만 받아도 '+won(gap0)+' 아껴요.'
+    :'같은 돈으로 기준율 그대로면 신용카드 결제보다 '+yen(wst)+' 더 받아요. 우대 90%면 우대 없음보다 '+yen(gap0)+' 더 받아요.';
+  const d=(lab,r)=>{const v=val(buy(r,pref)), now=val(my), g=mode==='yen'?v-now:now-v;
+    const note=Math.abs(g)<0.5?'지금과 같아요':mode==='yen'?(g>0?'지금이 '+won(g)+' 싸요':'그때가 '+won(-g)+' 싸요'):(g>0?'지금이 '+yen(g)+' 더 받아요':'그때가 '+yen(-g)+' 더 받아요');
+    return '<div class="line"><span>'+lab+sm(note)+'</span><b>'+fmt(v)+'</b></div>'};
+  $('o-hist').innerHTML=d('연초 918.61원이었다면',918.61)+d('100엔 1,000원 시절이었다면',1000)+d('기다려서 '+fut.toLocaleString('ko-KR')+'원에 바꾸면',fut);
+  const back=left*sell(base,pref)/100, cost=left*my/100;
+  $('o-left').textContent=yen(left)+' → '+won(back);
+  $('o-lost').textContent=won(cost-back);
+  $('o-be').textContent=(my/(1-sp*(1-pref/100))).toLocaleString('ko-KR',{maximumFractionDigits:2})+'원 넘어야 이익';
+}
+['mode','amt','rate','pref','spread','future','left'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{$('mode').value='yen';$('amt').value=100000;$('rate').value=822.22;$('pref').value=90;$('spread').value=1.75;$('future').value=800;$('left').value=10000;calc()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||document.getElementById('ks')||document.getElementById('copy'))return;
+const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
+const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
+row.insertBefore(b,row.firstChild);
+// v59: 카카오 공유 SDK — 결과 숫자 제목·미리보기 이미지·'결과 보기' 버튼이 있는 카드로 보내요. SDK가 안 되면 예전 방식(공유 창·문구 복사)
+const KEY='f7f7f69141f9b1b7929ec2a96611e8b6';
+const kready=()=>{try{return!!(window.Kakao&&Kakao.isInitialized()&&Kakao.Share)}catch(_){return false}};
+(function(){if(window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}return}
+  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  sc.integrity='sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka';sc.crossOrigin='anonymous';sc.async=true;
+  sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}};document.head.appendChild(sc)})();
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
+function data(){const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const tot=[...slip.querySelectorAll('.total')].filter(vis).map(t=>[txt(t.querySelector('span')),txt(t.querySelector('b'))]);
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4).map(x=>{const a=x.children[0],v=x.querySelector('b');return a&&v?[txt(a),txt(v)]:null}).filter(Boolean);
+  return{h,mode:s?txt(s):'',tot,st:st?txt(st):'',ln}}
+function plain(d,u){const NL=String.fromCharCode(10),L=['[캘코 '+d.h+']'+(d.mode?' '+d.mode:'')];
+  d.tot.forEach(([a,v])=>L.push(a+': '+v));if(d.st)L.push(d.st);if(d.ln.length){L.push('');d.ln.forEach(([a,v])=>L.push('- '+a+': '+v))}
+  return L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u}
+const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',6000)};
+async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
+function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
+  const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
+  const desc=cut(d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:d.h),48);
+  const link={mobileWebUrl:u,webUrl:u};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
+    buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
+b.addEventListener('click',async()=>{const u=url();try{history.replaceState(null,'',u)}catch(_){}
+  const d=data(),m=plain(d,u);
+  if(kready()){try{card(d,u);
+      if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';
+        const c=msg.querySelector('button');c.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';c.addEventListener('click',()=>copy(m))}
+      return}catch(e){console.error(e)}}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+  copy(m)});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
+</body>
+</html>
