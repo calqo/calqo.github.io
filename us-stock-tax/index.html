@@ -41,7 +41,7 @@
   <header>
     <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#tax">연말정산·절세</a></div>
     <h1>해외주식 양도세 계산기 (연말 절세)</h1>
-    <p class="lead">올해 판 해외주식 이익과 물린 종목의 손실을 넣으면 그냥 둘 때와 손실 종목도 같이 팔 때 세금을 비교해요. 250만원 공제, 22% 세율, 환율 손익까지 계산하고 2026년으로 잡히는 마지막 매도일도 알려 드려요.</p>
+    <p class="lead">올해 판 해외주식 이익과 물린 종목의 손실을 넣으면 그냥 둘 때와 손실 종목도 같이 팔 때 세금을 비교해요. 250만원 공제를 채우려면 몇 주 팔지, 환율 손익은 얼마인지도 계산하고 2026년으로 잡히는 마지막 매도일도 알려 드려요.</p>
     <span class="tag">2026년 귀속 · 250만원 공제 · 22% · 2026년 11월 22일 기준</span>
   </header>
   <div class="grid">
@@ -50,8 +50,25 @@
       <div><div class="hint" style="margin-bottom:6px">무엇을 계산할까요?</div>
       <div class="seg" role="group" aria-label="계산 종류">
         <button type="button" data-m="y" aria-pressed="true">올해 세금 · 연말 손실 정리</button>
+        <button type="button" data-m="s" aria-pressed="false">250만원 공제, 몇 주 팔까?</button>
         <button type="button" data-m="f" aria-pressed="false">종목 하나, 환율까지</button>
       </div></div>
+      <div data-s style="display:contents" hidden>
+      <label for="sg">올해 이미 판 해외주식 손익 (만원)<input id="sg" type="number" inputmode="decimal" step="any" value="0"><span class="hint">모든 증권사 합계, 손해면 −로. 올해 안 팔았으면 0</span></label>
+      <label for="p1">팔 종목의 평가손익 (만원)<input id="p1" type="number" inputmode="decimal" step="any" value="600"><span class="hint">증권사 앱 잔고에 나오는 원화 금액</span></label>
+      <div class="row2">
+        <label for="n1">보유 수량 (주)<input id="n1" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+        <label for="a1">평가금액 (만원)<input id="a1" type="number" inputmode="decimal" min="0" step="any" value="1800"><span class="hint">지금 원화 가치</span></label>
+      </div>
+      <details><summary>종목이 하나 더 있다면</summary>
+        <div style="display:grid;gap:12px;margin-top:10px"><label for="p2">둘째 종목의 평가손익 (만원)<input id="p2" type="number" inputmode="decimal" step="any" value="0"><span class="hint">이익이 난 종목만</span></label>
+        <div class="row2"><label for="n2">둘째 종목 수량 (주)<input id="n2" type="number" inputmode="decimal" min="0" step="any" value="0"></label><label for="a2">둘째 종목 평가금액 (만원)<input id="a2" type="number" inputmode="decimal" min="0" step="any" value="0"></label></div></div>
+      </details>
+      <div class="row2">
+        <label for="mg">환율 여유분 (만원)<input id="mg" type="number" inputmode="decimal" min="0" step="any" value="10"><span class="hint">250만원을 안 넘게 남겨 둘 금액</span></label>
+        <label for="sf">매매 수수료율 (%)<input id="sf" type="number" inputmode="decimal" min="0" step="any" value="0.25"><span class="hint">팔 때·살 때 각각</span></label>
+      </div>
+      </div>
       <div data-y style="display:contents">
       <label for="gain">올해 이미 판 해외주식 손익 (만원)<input id="gain" type="number" inputmode="decimal" step="any" value="1000"><span class="hint">결제 끝난 매도분의 이익−손실 합계, 손해면 −로</span></label>
       <div class="row2">
@@ -89,6 +106,16 @@
         <div class="line"><span>남은 250만원 공제<em>세금 없이 더 확정할 수 있는 이익</em></span><b id="o-room"></b></div>
         <div class="line"><span>올해로 잡히는 마지막 매도<em>미국 현지 체결일, 증권사 공지 확인</em></span><b id="o-last"></b></div>
         <div class="line"><span>신고·납부<em>홈택스 또는 증권사 신고 대행</em></span><b>2027년 5월 1일~31일</b></div>
+      </div>
+      <div class="lines" data-s hidden>
+        <div class="line"><span>첫째 종목<em id="o-s1n"></em></span><b id="o-s1"></b></div>
+        <div class="line"><span>둘째 종목<em id="o-s2n"></em></span><b id="o-s2"></b></div>
+        <div class="line"><span>확정되는 이익<em id="o-sgn"></em></span><b id="o-sg"></b></div>
+        <div class="line"><span>올해 낼 세금<em>이미 판 손익까지 합쳐서</em></span><b id="o-st"></b></div>
+        <div class="line"><span>나중에 줄어드는 세금<em>다시 샀을 때, 확정한 이익의 22%</em></span><b id="o-ss"></b></div>
+        <div class="line"><span>팔고 다시 사는 수수료<em id="o-sfn"></em></span><b id="o-sf"></b></div>
+        <div class="line"><span>수수료 빼고 아끼는 돈</span><b id="o-sn"></b></div>
+        <div class="line"><span>올해로 잡히는 마지막 매도<em>미국 현지 체결일, 증권사 공지 확인</em></span><b id="o-sl"></b></div>
       </div>
       <div class="lines" data-f hidden>
         <div class="line"><span>원화 기준 수익률<em>수수료 포함</em></span><b id="o-krr"></b></div>
@@ -142,6 +169,20 @@
     <details class="sec"><summary><h2>이익이 250만원보다 적다면</h2></summary><div class="sec-b">
     <p>올해 순이익이 250만원보다 적으면 남은 공제가 그냥 사라져요. 수익 난 종목을 남은 공제만큼 팔았다가 다시 사면, 세금 없이 이익을 확정하고 사는 가격(취득가)이 올라가 나중에 팔 때 세금이 줄어요. 계산기의 '남은 250만원 공제'가 그 금액이에요.</p>
     </div></details>
+    <details class="sec"><summary><h2 id="how-many">250만원 공제 채우려면 몇 주 팔아야 할까</h2></summary><div class="sec-b">
+    <p>증권사 앱 잔고에 나오는 <b>원화 평가손익 ÷ 보유 수량</b>이 1주당 이익이에요. 목표 이익을 이 금액으로 나누고 소수점을 버리면 팔 주식 수가 나와요. 환율 때문에 250만원을 넘지 않게 <b>240만원</b>을 목표로 잡은 예시예요.</p>
+    <div class="tbl"><table style="min-width:0;font-size:14px">
+      <thead><tr><th>1주당 이익</th><th>팔 수량</th><th>확정되는 이익</th><th>나중에 줄어드는 세금</th></tr></thead>
+      <tbody><tr><td>5만원</td><td><b>48주</b></td><td>240만원</td><td>52.8만원</td></tr><tr><td>10만원</td><td><b>24주</b></td><td>240만원</td><td>52.8만원</td></tr><tr><td>25만원</td><td><b>9주</b></td><td>225만원</td><td>49.5만원</td></tr><tr><td>30만원</td><td><b>8주</b></td><td>240만원</td><td>52.8만원</td></tr><tr><td>50만원</td><td><b>4주</b></td><td>200만원</td><td>44만원</td></tr><tr><td>100만원</td><td><b>2주</b></td><td>200만원</td><td>44만원</td></tr></tbody>
+    </table></div>
+    <ul>
+      <li><b>이미 판 이익부터 빼요:</b> 250만원 공제는 모든 증권사를 합쳐 1년에 한 번이에요. 올해 확정된 이익이 100만원이면 남은 공제는 150만원이에요.</li>
+      <li><b>여러 번 나눠 샀다면:</b> 증권사마다 세금 계산 방식(먼저 산 것부터 판 것으로 보는 선입선출, 평균 가격으로 보는 이동평균)이 달라요. 앱의 평가손익과 세금 계산용 이익이 다를 수 있으니 '예상 양도세' 화면으로 한 번 더 확인하세요.</li>
+      <li><b>다시 살 때:</b> 판 돈을 달러로 두고 다시 사면 환전 비용이 안 들어요. 팔고 사는 사이 가격은 움직일 수 있어요.</li>
+      <li><b>효과가 없는 경우:</b> 앞으로도 매년 이익이 250만원을 안 넘을 것 같다면 나중에 낼 세금도 없어서, 수수료만 들 수 있어요.</li>
+    </ul>
+    <p><a href="/us-stock-tax/?m=s">내 종목으로 몇 주 팔지 계산하기</a></p>
+    </div></details>
     <details class="sec"><summary><h2>RIA(국내시장복귀계좌)를 쓴다면</h2></summary><div class="sec-b">
     <p>2026년에만 있는 제도예요. 2025년 12월 23일 이전부터 가진 해외주식을 RIA 계좌로 옮겨 팔고, 그 돈을 국내 주식·국내 주식형 펀드·예수금으로 1년 이상 두면 양도세를 깎아 줘요.</p>
     <ul>
@@ -161,9 +202,9 @@
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>해외주식 양도세는 얼마부터 내나요?</summary><p>1년 동안 해외주식으로 번 돈(이익−손실)이 250만원을 넘으면, 넘는 부분에 22%(양도소득세 20% + 지방소득세 2%)를 내요. 이익이 1,000만원이면 750만원의 22%인 165만원이에요.</p></details><details><summary>12월 31일에 팔면 2026년 거래로 잡히나요?</summary><p>아니요. 세금은 체결일이 아니라 결제일 기준이에요. 미국 주식은 국내 결제가 체결 후 2영업일쯤 걸려서, 2026년에는 미국 현지 12월 29일(화)까지 체결돼야 올해로 잡혀요. 증권사가 12월에 공지하는 &#x27;연내 결제 마지막 거래일&#x27;을 꼭 확인하세요.</p></details><details><summary>손실 난 종목을 팔고 바로 다시 사도 되나요?</summary><p>국내 세법에는 미국의 워시세일 같은 재매수 제한 규정이 없어서, 팔아서 손실을 확정한 뒤 다시 사는 경우가 많아요. 다만 수수료·환전 비용이 들고, 다시 사는 사이 가격과 환율이 움직일 수 있어요.</p></details><details><summary>남는 손실은 내년으로 넘길 수 있나요?</summary><p>넘길 수 없어요. 해외주식 손실은 그해 이익하고만 합칠 수 있어서, 세금을 0원으로 만드는 데 필요한 만큼만 확정하면 충분해요. 계산기의 &#x27;세금 0원이 되는 손실&#x27;이 그 금액이에요.</p></details><details><summary>환율이 올라도 세금이 늘어나나요?</summary><p>네. 살 때와 팔 때 각각 결제일 환율로 원화로 바꿔 계산해서, 주가가 그대로여도 환율이 오르면 이익(환차익)이 생기고 세금도 붙어요. 반대로 환율이 내리면 손실이 커져요.</p></details><details><summary>국내 증시에 상장된 미국 ETF도 이 계산기로 되나요?</summary><p>아니요. 국내 상장 해외 ETF는 팔 때 이익에 배당소득세 15.4%가 붙고, 250만원 공제나 손익통산이 없어요. 이 계산기는 미국 증시 등 해외에 직접 상장된 주식·ETF용이에요.</p></details><details><summary>신고는 증권사가 해 주나요?</summary><p>해외주식 양도세는 직접 신고가 원칙이에요. 2027년 5월 1일~31일에 홈택스로 신고·납부하고, 많은 증권사가 봄에 무료 신고 대행 신청을 받아요. 이익이 250만원 이하라 낼 세금이 0원이면 가산세도 없어요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "해외주식 양도세는 얼마부터 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 동안 해외주식으로 번 돈(이익−손실)이 250만원을 넘으면, 넘는 부분에 22%(양도소득세 20% + 지방소득세 2%)를 내요. 이익이 1,000만원이면 750만원의 22%인 165만원이에요."}}, {"@type": "Question", "name": "12월 31일에 팔면 2026년 거래로 잡히나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 세금은 체결일이 아니라 결제일 기준이에요. 미국 주식은 국내 결제가 체결 후 2영업일쯤 걸려서, 2026년에는 미국 현지 12월 29일(화)까지 체결돼야 올해로 잡혀요. 증권사가 12월에 공지하는 '연내 결제 마지막 거래일'을 꼭 확인하세요."}}, {"@type": "Question", "name": "손실 난 종목을 팔고 바로 다시 사도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "국내 세법에는 미국의 워시세일 같은 재매수 제한 규정이 없어서, 팔아서 손실을 확정한 뒤 다시 사는 경우가 많아요. 다만 수수료·환전 비용이 들고, 다시 사는 사이 가격과 환율이 움직일 수 있어요."}}, {"@type": "Question", "name": "남는 손실은 내년으로 넘길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "넘길 수 없어요. 해외주식 손실은 그해 이익하고만 합칠 수 있어서, 세금을 0원으로 만드는 데 필요한 만큼만 확정하면 충분해요. 계산기의 '세금 0원이 되는 손실'이 그 금액이에요."}}, {"@type": "Question", "name": "환율이 올라도 세금이 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 살 때와 팔 때 각각 결제일 환율로 원화로 바꿔 계산해서, 주가가 그대로여도 환율이 오르면 이익(환차익)이 생기고 세금도 붙어요. 반대로 환율이 내리면 손실이 커져요."}}, {"@type": "Question", "name": "국내 증시에 상장된 미국 ETF도 이 계산기로 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 국내 상장 해외 ETF는 팔 때 이익에 배당소득세 15.4%가 붙고, 250만원 공제나 손익통산이 없어요. 이 계산기는 미국 증시 등 해외에 직접 상장된 주식·ETF용이에요."}}, {"@type": "Question", "name": "신고는 증권사가 해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "해외주식 양도세는 직접 신고가 원칙이에요. 2027년 5월 1일~31일에 홈택스로 신고·납부하고, 많은 증권사가 봄에 무료 신고 대행 신청을 받아요. 이익이 250만원 이하라 낼 세금이 0원이면 가산세도 없어요."}}]}</script>
-    <p class="hint">최종 업데이트: 2026-11-29</p>
+    <div class="faq"><details><summary>해외주식 양도세는 얼마부터 내나요?</summary><p>1년 동안 해외주식으로 번 돈(이익−손실)이 250만원을 넘으면, 넘는 부분에 22%(양도소득세 20% + 지방소득세 2%)를 내요. 이익이 1,000만원이면 750만원의 22%인 165만원이에요.</p></details><details><summary>12월 31일에 팔면 2026년 거래로 잡히나요?</summary><p>아니요. 세금은 체결일이 아니라 결제일 기준이에요. 미국 주식은 국내 결제가 체결 후 2영업일쯤 걸려서, 2026년에는 미국 현지 12월 29일(화)까지 체결돼야 올해로 잡혀요. 증권사가 12월에 공지하는 &#x27;연내 결제 마지막 거래일&#x27;을 꼭 확인하세요.</p></details><details><summary>손실 난 종목을 팔고 바로 다시 사도 되나요?</summary><p>국내 세법에는 미국의 워시세일 같은 재매수 제한 규정이 없어서, 팔아서 손실을 확정한 뒤 다시 사는 경우가 많아요. 다만 수수료·환전 비용이 들고, 다시 사는 사이 가격과 환율이 움직일 수 있어요.</p></details><details><summary>250만원 공제를 채우려면 몇 주 팔아야 하나요?</summary><p>원화 평가손익을 보유 수량으로 나누면 1주당 이익이에요. 목표 이익 240만원(250만원에서 환율 여유 10만원을 뺀 금액)을 1주당 이익으로 나누고 소수점을 버리면 돼요. 20주에서 600만원 이익이면 1주당 30만원이라 8주예요. 계산기의 &#x27;250만원 공제, 몇 주 팔까?&#x27;에서 바로 계산할 수 있어요.</p></details><details><summary>남는 손실은 내년으로 넘길 수 있나요?</summary><p>넘길 수 없어요. 해외주식 손실은 그해 이익하고만 합칠 수 있어서, 세금을 0원으로 만드는 데 필요한 만큼만 확정하면 충분해요. 계산기의 &#x27;세금 0원이 되는 손실&#x27;이 그 금액이에요.</p></details><details><summary>환율이 올라도 세금이 늘어나나요?</summary><p>네. 살 때와 팔 때 각각 결제일 환율로 원화로 바꿔 계산해서, 주가가 그대로여도 환율이 오르면 이익(환차익)이 생기고 세금도 붙어요. 반대로 환율이 내리면 손실이 커져요.</p></details><details><summary>국내 증시에 상장된 미국 ETF도 이 계산기로 되나요?</summary><p>아니요. 국내 상장 해외 ETF는 팔 때 이익에 배당소득세 15.4%가 붙고, 250만원 공제나 손익통산이 없어요. 이 계산기는 미국 증시 등 해외에 직접 상장된 주식·ETF용이에요.</p></details><details><summary>신고는 증권사가 해 주나요?</summary><p>해외주식 양도세는 직접 신고가 원칙이에요. 2027년 5월 1일~31일에 홈택스로 신고·납부하고, 많은 증권사가 봄에 무료 신고 대행 신청을 받아요. 이익이 250만원 이하라 낼 세금이 0원이면 가산세도 없어요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "해외주식 양도세는 얼마부터 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 동안 해외주식으로 번 돈(이익−손실)이 250만원을 넘으면, 넘는 부분에 22%(양도소득세 20% + 지방소득세 2%)를 내요. 이익이 1,000만원이면 750만원의 22%인 165만원이에요."}}, {"@type": "Question", "name": "12월 31일에 팔면 2026년 거래로 잡히나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 세금은 체결일이 아니라 결제일 기준이에요. 미국 주식은 국내 결제가 체결 후 2영업일쯤 걸려서, 2026년에는 미국 현지 12월 29일(화)까지 체결돼야 올해로 잡혀요. 증권사가 12월에 공지하는 '연내 결제 마지막 거래일'을 꼭 확인하세요."}}, {"@type": "Question", "name": "손실 난 종목을 팔고 바로 다시 사도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "국내 세법에는 미국의 워시세일 같은 재매수 제한 규정이 없어서, 팔아서 손실을 확정한 뒤 다시 사는 경우가 많아요. 다만 수수료·환전 비용이 들고, 다시 사는 사이 가격과 환율이 움직일 수 있어요."}}, {"@type": "Question", "name": "250만원 공제를 채우려면 몇 주 팔아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "원화 평가손익을 보유 수량으로 나누면 1주당 이익이에요. 목표 이익 240만원(250만원에서 환율 여유 10만원을 뺀 금액)을 1주당 이익으로 나누고 소수점을 버리면 돼요. 20주에서 600만원 이익이면 1주당 30만원이라 8주예요. 계산기의 '250만원 공제, 몇 주 팔까?'에서 바로 계산할 수 있어요."}}, {"@type": "Question", "name": "남는 손실은 내년으로 넘길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "넘길 수 없어요. 해외주식 손실은 그해 이익하고만 합칠 수 있어서, 세금을 0원으로 만드는 데 필요한 만큼만 확정하면 충분해요. 계산기의 '세금 0원이 되는 손실'이 그 금액이에요."}}, {"@type": "Question", "name": "환율이 올라도 세금이 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 살 때와 팔 때 각각 결제일 환율로 원화로 바꿔 계산해서, 주가가 그대로여도 환율이 오르면 이익(환차익)이 생기고 세금도 붙어요. 반대로 환율이 내리면 손실이 커져요."}}, {"@type": "Question", "name": "국내 증시에 상장된 미국 ETF도 이 계산기로 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 국내 상장 해외 ETF는 팔 때 이익에 배당소득세 15.4%가 붙고, 250만원 공제나 손익통산이 없어요. 이 계산기는 미국 증시 등 해외에 직접 상장된 주식·ETF용이에요."}}, {"@type": "Question", "name": "신고는 증권사가 해 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "해외주식 양도세는 직접 신고가 원칙이에요. 2027년 5월 1일~31일에 홈택스로 신고·납부하고, 많은 증권사가 봄에 무료 신고 대행 신청을 받아요. 이익이 250만원 이하라 낼 세금이 0원이면 가산세도 없어요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-14</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/loss-recovery/" data-k="주식 손실 회복 계산기 −30%면 몇 % 올라야 본전? 회복 기간과 물타기 후 필요한 상승률 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주식 손실 회복 계산기</strong><span>−30%면 몇 % 올라야 본전? 회복 기간과 물타기 후 필요한 상승률 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/average-price/" data-k="평단가 계산기 (물타기) 추가 매수 후 평균 단가와 목표 평단 수량 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>평단가 계산기 (물타기)</strong><span>추가 매수 후 평균 단가와 목표 평단 수량 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/pension-tax-credit/" data-k="연금저축·IRP 세액공제 계산기 연말까지 얼마 더 넣으면 얼마 돌려받는지 16.5%·13.2%로 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>연금저축·IRP 세액공제 계산기</strong><span>연말까지 얼마 더 넣으면 얼마 돌려받는지 16.5%·13.2%로 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -198,6 +239,32 @@ function calcY(){
   else{s=`이익 ${man(g0)}에서 250만원을 빼고 22%를 매겨 ${man(t0)}을 내요. 손해 보고 있는 종목이 있다면 '팔면 확정될 손실'에 넣어 보세요.`;st.className='status warn'}
   st.textContent=s+` 올해로 잡으려면 미국 현지 12월 29일(화), 한국 시간 12월 30일(수) 새벽 6시까지 팔아야 해요.`;
 }
+function calcS(){
+  const B=2.5e6,G=NV('sg')*1e4,mg=PV('mg')*1e4,fr=PV('sf')/100,st=$('o-status'),room=Math.max(0,B-G-mg);
+  const S=[1,2].map(k=>({k,p:NV('p'+k)*1e4,n:PV('n'+k),a:PV('a'+k)*1e4,q:0}));
+  const ok=S.filter(s=>s.p>0&&s.n>0);
+  // 이익률이 높은 종목부터: 같은 이익을 더 적은 매매 금액으로 확정해 수수료가 덜 들어요
+  let left=room;[...ok].sort((x,y)=>(y.a?y.p/y.a:0)-(x.a?x.p/x.a:0)).forEach(s=>{s.q=Math.min(Math.floor(s.n+1e-9),Math.floor(left*s.n/s.p+1e-9));left-=s.q*s.p/s.n});
+  const gain=S.reduce((x,s)=>x+(s.q?s.q*s.p/s.n:0),0),amt=S.reduce((x,s)=>x+(s.q?s.q*s.a/s.n:0),0),cnt=S[0].q+S[1].q;
+  const noA=S.some(s=>s.q&&!s.a),fee=amt*fr*2,now=tax(G+gain-B),save=tax(gain);
+  $('o-sub').textContent='세금 0원으로';
+  $('o-tl').textContent='올해 세금 없이 팔 수 있는 수량';
+  $('o-top').textContent=cnt?(S[0].q&&S[1].q?nf(S[0].q)+'주 + '+nf(S[1].q)+'주':nf(cnt)+'주'):'0주';
+  S.forEach(s=>{const on=s.p>0&&s.n>0;$('o-s'+s.k).textContent=on?nf(s.q)+'주':'—';$('o-s'+s.k+'n').textContent=on?'1주당 이익 '+man(s.p/s.n):(s.p<0?'손실 종목은 계산에서 빠져요':'넣지 않았어요')});
+  $('o-sg').textContent=man(gain);$('o-sgn').textContent='목표 '+man(room)+'까지';
+  $('o-st').textContent=man(now);$('o-ss').textContent=cnt?man(save):'—';
+  $('o-sf').textContent=!cnt||noA?'—':man(fee);$('o-sfn').textContent=noA?'평가금액을 넣어 주세요':cnt?'매매 금액 '+man(amt)+' × 2번':'';
+  $('o-sn').textContent=!cnt||noA?'—':sgn(save-fee);
+  $('o-sl').textContent='12/29(화) · '+dday();
+  let s,w=false;
+  if(G>=B){w=true;s=`올해 이익이 이미 ${man(G)}이라 250만원 공제를 다 썼어요. 더 팔면 이익에 22%가 붙어요. 손해 보고 있는 종목이 있다면 '올해 세금 · 연말 손실 정리'를 눌러 보세요.`}
+  else if(!room){w=true;s='남은 공제가 환율 여유분보다 적어서 더 팔지 않는 게 안전해요.'}
+  else if(!ok.length){w=true;s='이익이 난 종목의 평가손익과 수량을 넣어 주세요.'}
+  else if(!cnt){w=true;const m=Math.min(...ok.map(x=>x.p/x.n));s=ok.every(x=>x.n<1)?'1주보다 적게 가지고 있으면 주 단위로 계산할 수 없어요.':`1주만 팔아도 이익이 ${man(m)}이라 목표 ${man(room)}을 넘어요. 1주 단위로는 맞출 수 없어요.`}
+  else{s=`${S[0].q&&S[1].q?'첫째 종목 '+nf(S[0].q)+'주, 둘째 종목 '+nf(S[1].q)+'주':(S[0].q?'':'둘째 종목 ')+nf(cnt)+'주'}를 팔면 이익 ${man(gain)}이 세금 없이 확정돼요. 바로 같은 수량을 다시 사면 사는 가격(취득가)이 올라가 나중에 낼 세금이 ${man(save)} 줄어요.`;if(!noA&&save<fee){w=true;s+=' 다만 수수료가 더 커서 이 방법은 손해예요.'}}
+  if(new Date()>DL)s+=' 올해 마감은 지났어요.';else if(cnt)s+=' 미국 현지 12월 29일(화), 한국 시간 12월 30일(수) 새벽 6시까지 팔아야 올해로 잡혀요.';
+  st.className='status '+(w?'warn':'ok');st.textContent=s;
+}
 function calcF(){
   const bp=PV('bp'),q=PV('q'),bfx=PV('bfx'),cp=PV('cp'),cfx=PV('cfx'),fr=PV('fee')/100,st=$('o-status');
   if(!bp||!q||!bfx||!cp||!cfx){st.className='status warn';st.textContent='가격·수량·환율을 모두 넣어 주세요.';$('o-top').textContent='—';return}
@@ -214,13 +281,13 @@ function calcF(){
   s+=pl<0?` 올해 이익 난 해외주식이 있다면, 이 손실 ${man(-pl)}을 같이 확정해 세금을 줄일 수 있어요.`:` 올해 다른 매매가 없다면 250만원을 빼고 22%, ${man(tx)}을 내요.`;
   st.className='status '+(pl<0?'warn':'ok');st.textContent=s;
 }
-function calc(){mode==='y'?calcY():calcF()}
-const hints={y:'예시: 올해 수익 난 종목을 팔아 이익 1,000만원이 확정됐고, 들고 있는 종목 중 400만원 손해 보고 있는 경우예요.',f:'예시: 환율 1,470원일 때 150달러에 20주를 샀는데, 지금 120달러에 환율이 1,335원인 경우예요.'};
-function show(){document.querySelectorAll('[data-y]').forEach(x=>x.hidden=mode!=='y');document.querySelectorAll('[data-f]').forEach(x=>x.hidden=mode!=='f');$('ex-hint').textContent=hints[mode]}
+function calc(){({y:calcY,s:calcS,f:calcF})[mode]()}
+const hints={s:'예시: 올해 해외주식을 안 팔았고, 20주를 가진 종목에서 600만원 이익을 보고 있는 경우예요.',y:'예시: 올해 수익 난 종목을 팔아 이익 1,000만원이 확정됐고, 들고 있는 종목 중 400만원 손해 보고 있는 경우예요.',f:'예시: 환율 1,470원일 때 150달러에 20주를 샀는데, 지금 120달러에 환율이 1,335원인 경우예요.'};
+function show(){document.querySelectorAll('[data-y]').forEach(x=>x.hidden=mode!=='y');document.querySelectorAll('[data-s]').forEach(x=>x.hidden=mode!=='s');document.querySelectorAll('[data-f]').forEach(x=>x.hidden=mode!=='f');$('ex-hint').textContent=hints[mode]}
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));show();calc()}));
 document.querySelectorAll('form input,form select').forEach(el=>{el.addEventListener('input',calc);el.addEventListener('change',calc)});
-$('reset').addEventListener('click',()=>{const d={gain:1000,more:0,loss:400,ria:0,bp:150,q:20,bfx:1470,cp:120,cfx:1335,fee:0.25};for(const k in d)$(k).value=d[k];calc()});
-if(new URLSearchParams(location.search).get('m')==='f'){mode='f';document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==='f'))}
+$('reset').addEventListener('click',()=>{const d={gain:1000,more:0,loss:400,ria:0,bp:150,q:20,bfx:1470,cp:120,cfx:1335,fee:0.25,sg:0,p1:600,n1:20,a1:1800,p2:0,n2:0,a2:0,mg:10,sf:0.25};for(const k in d)$(k).value=d[k];calc()});
+{const m=new URLSearchParams(location.search).get('m');if(m==='f'||m==='s'){mode=m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}
 show();calc();
 </script>
 <script>
