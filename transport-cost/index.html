@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car" class=on aria-current=page>자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car" class=on aria-current=page>자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -96,8 +96,8 @@
     <h2>교통비 계산 방법</h2>
     <p>편도 거리 하나로 택시, 대리운전, 지하철·시내버스, 광역버스, GTX, 내 차 비용을 나란히 계산해요. 택시는 <b>서울 중형택시 요금표</b>(기본요금 + 131m당 거리요금 + 정체 시간 30초당 시간요금)로, 지하철·시내버스는 <b>수도권 통합 거리비례 요금</b>으로, 내 차는 <b>거리 ÷ 연비 × 기름값</b>으로 계산해요. 대리운전은 법으로 정한 요금표가 없어서 앱 견적을 그대로 넣도록 했어요.</p>
     <p>'한 달 출퇴근'을 고르면 같은 거리를 출근일마다 왕복한다고 보고, 대중교통은 <b>K-패스·모두의카드 환급</b>까지 뺀 실제 부담액으로 비교해요.</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>서울 택시 요금표</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>서울 택시 요금표</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>시간대</th><th>기본요금 (1.6km)</th><th>거리요금</th><th>시간요금</th></tr></thead>
       <tbody>
@@ -108,7 +108,7 @@
     </table></div>
     <p>시간요금은 시속 15.72km보다 느리게 갈 때 붙어요. 서울 밖으로 나가면 시계외 할증 20%가 더해져요. 서울시 중형택시 요금(2023년 2월 1일 시행) 기준이에요.</p>
     </div></details>
-    <details class="sec"><summary><h2>지하철·버스·GTX 요금</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>지하철·버스·GTX 요금</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>교통수단</th><th>카드 요금 (성인)</th></tr></thead>
       <tbody>
@@ -124,7 +124,7 @@
     </table></div>
     <p>지하철과 시내버스를 갈아타면 전체 이동 거리로 한 번만 계산해요(10km까지 기본요금, 넘으면 5km마다 100원). 지하철 기본요금은 2025년 6월 28일부터 1,550원이에요. GTX-A는 지금 운정중앙~서울역, 수서~동탄 두 구간으로 나뉘어 운행하고, 서울역~수서 연결은 2027년 상반기로 미뤄졌어요. GTX 요금은 개통 때 발표 기준이니 타기 전 앱에서 한 번 확인해 주세요.</p>
     </div></details>
-    <details class="sec"><summary><h2>K-패스·모두의카드 환급</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>K-패스·모두의카드 환급</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>수도권 기준</th><th>K-패스 환급률</th><th>모두의카드 일반형</th><th>플러스형 (GTX·광역버스 포함)</th></tr></thead>
       <tbody>
@@ -148,14 +148,14 @@
     </table></div>
     <p>표는 '소득공제 금액'이에요. 실제 줄어드는 세금은 여기에 내 세율(보통 6~24%)을 곱한 만큼이라, 1년 100만원을 신용카드로 쓰는 직장인(세율 15%)이면 세금이 약 4만원 늘어요. 카드 사용액이 총급여의 25%를 넘어야 공제가 시작되는 건 그대로예요. 대신 정부는 대중교통 지원을 <b>K-패스·모두의카드 환급</b> 쪽으로 옮긴다고 밝혔으니, 2027년부터는 환급을 꼭 챙기는 게 더 중요해요. 지금 하는 2026년 귀속 연말정산은 예전처럼 40%로 계산돼요. → <a href="/year-end-tax/#from-2027">2027년부터 바뀌는 연말정산 정리</a></p>
     </div></details>
-    <details class="sec"><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
     <ul>
       <li><b>회식 뒤 귀가:</b> 밤 11시~새벽 2시 택시는 40% 할증이라 대리운전보다 비싸지기도 해요. '차 두고 택시 + 다음 날 차 가지러'도 같이 비교해 보세요.</li>
       <li><b>여럿이 같은 방향:</b> 인원을 넣으면 택시는 나눠 내고, 대중교통은 사람 수만큼 곱해서 비교해요.</li>
       <li><b>출퇴근:</b> 내 차 비용에는 보험료·자동차세·정비비가 빠져 있어요. 자동차세는 <a href="/car-tax/">자동차세 계산기</a>로 따로 확인하세요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>주의할 점</h2></summary><div class="sec-b">
     <ul>
       <li>택시 요금은 서울 중형택시 기준이에요. 경기 택시는 심야할증(23~04시 30%)과 기본거리가 지역마다 달라요.</li>
       <li>실제 택시 요금은 경로와 신호 대기 시간에 따라 달라져요. 정체 시간을 조금씩 바꿔 보면 범위를 알 수 있어요.</li>
@@ -165,8 +165,9 @@
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>서울 택시 심야할증은 몇 시부터인가요?</summary><p>밤 10~11시와 새벽 2~4시는 20%, 밤 11시~새벽 2시는 40%가 붙어요. 기본요금도 4,800원에서 5,800원, 6,700원으로 올라요.</p></details><details><summary>대리운전 요금은 정해져 있나요?</summary><p>법으로 정한 요금표가 없어서 업체와 앱마다 달라요. 앱에서 받은 견적을 넣으면 택시와 바로 비교할 수 있어요.</p></details><details><summary>K-패스와 모두의카드 중 뭘 골라야 하나요?</summary><p>고를 필요 없이 매달 가장 많이 돌려받는 방식이 자동으로 적용돼요. 수도권 일반 성인은 한 달 대중교통비가 6만 2천원(GTX·광역버스를 타면 10만원)을 넘으면 넘는 금액을 모두 돌려받아요.</p></details><details><summary>기후동행카드 30일권은 아직 쓸 수 있나요?</summary><p>30일권은 2026년 9월 말에 끝나고 모두의카드 결합형 기후동행패스로 바뀌었어요. 1일권부터 7일권까지 단기권은 남아 있어요.</p></details></div>
+    <div class="faq"><details open><summary>서울 택시 심야할증은 몇 시부터인가요?</summary><p>밤 10~11시와 새벽 2~4시는 20%, 밤 11시~새벽 2시는 40%가 붙어요. 기본요금도 4,800원에서 5,800원, 6,700원으로 올라요.</p></details><details open><summary>대리운전 요금은 정해져 있나요?</summary><p>법으로 정한 요금표가 없어서 업체와 앱마다 달라요. 앱에서 받은 견적을 넣으면 택시와 바로 비교할 수 있어요.</p></details><details open><summary>K-패스와 모두의카드 중 뭘 골라야 하나요?</summary><p>고를 필요 없이 매달 가장 많이 돌려받는 방식이 자동으로 적용돼요. 수도권 일반 성인은 한 달 대중교통비가 6만 2천원(GTX·광역버스를 타면 10만원)을 넘으면 넘는 금액을 모두 돌려받아요.</p></details><details open><summary>기후동행카드 30일권은 아직 쓸 수 있나요?</summary><p>30일권은 2026년 9월 말에 끝나고 모두의카드 결합형 기후동행패스로 바뀌었어요. 1일권부터 7일권까지 단기권은 남아 있어요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "서울 택시 심야할증은 몇 시부터인가요?", "acceptedAnswer": {"@type": "Answer", "text": "밤 10~11시와 새벽 2~4시는 20%, 밤 11시~새벽 2시는 40%가 붙어요. 기본요금도 4,800원에서 5,800원, 6,700원으로 올라요."}}, {"@type": "Question", "name": "대리운전 요금은 정해져 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "법으로 정한 요금표가 없어서 업체와 앱마다 달라요. 앱에서 받은 견적을 넣으면 택시와 바로 비교할 수 있어요."}}, {"@type": "Question", "name": "K-패스와 모두의카드 중 뭘 골라야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "고를 필요 없이 매달 가장 많이 돌려받는 방식이 자동으로 적용돼요. 수도권 일반 성인은 한 달 대중교통비가 6만 2천원(GTX·광역버스를 타면 10만원)을 넘으면 넘는 금액을 모두 돌려받아요."}}, {"@type": "Question", "name": "기후동행카드 30일권은 아직 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "30일권은 2026년 9월 말에 끝나고 모두의카드 결합형 기후동행패스로 바뀌었어요. 1일권부터 7일권까지 단기권은 남아 있어요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a> · <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷(한국석유공사)</a></p>
     <p class="hint">최종 업데이트: 2026-12-07</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/traffic-fine/" data-k="교통 과태료·벌점 계산기 (과속·주정차·음주) 과속·주정차 과태료와 범칙금, 음주운전 처벌, 벌점 누적 면허정지·취소까지 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>교통 과태료·벌점 계산기 (과속·주정차·음주)</strong><span>과속·주정차 과태료와 범칙금, 음주운전 처벌, 벌점 누적 면허정지·취소까지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-tax/" data-k="자동차세 계산기 (연납·차령 경감) 1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차세 계산기 (연납·차령 경감)</strong><span>1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-acquisition-tax/" data-k="자동차 취득세 계산기 신차·중고차 취득세와 경차·전기차·다자녀 감면 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차 취득세 계산기</strong><span>신차·중고차 취득세와 경차·전기차·다자녀 감면 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -433,8 +434,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

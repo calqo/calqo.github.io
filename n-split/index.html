@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life" class=on aria-current=page>생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life" class=on aria-current=page>생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -94,8 +94,8 @@
     <h2>이렇게 나눠요</h2>
     <p>먼저 사람마다 <b>원래 몫</b>을 구해요. 술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 술을 마신 사람끼리만 나눠요. 그래서 술을 안 마신 사람은 처음부터 덜 내요.</p>
     <p>그다음 '정한 금액 냄'인 사람(쏘는 선배, 회비, 법인카드)은 그 금액만, '주인공 0원'인 사람은 0원으로 두고, 남은 돈을 N빵하는 사람들이 <b>원래 몫 비율대로</b> 나눠요. 받을 돈은 고른 단위로 올리고, 그래서 남는 돈은 결과에 따로 보여 드려요.</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>요즘 정산에서 예민한 것들</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>요즘 정산에서 예민한 것들</h2></summary><div class="sec-b">
     <ul>
       <li><b>술 안 마신 사람:</b> 똑같이 나누면 '술값까지 내는 건 억울하다'는 말이 나오기 쉬워요. 이 계산기는 술값을 마신 사람끼리만 나눠서, 안 마신 사람이 얼마 덜 내는지 숫자로 보여 줘요.</li>
       <li><b>쏘는 선배·팀장님:</b> '10만원은 내가 낼게'처럼 금액을 정해 주면, 그 금액을 빼고 나머지끼리 나누는 게 깔끔해요. 정한 금액이 원래 몫보다 많으면 다른 사람 몫이 그만큼 줄어요.</li>
@@ -103,14 +103,14 @@
       <li><b>늦게 온 사람·1차만 간 사람:</b> 차수마다 인원이 다르면 <a href="/dutch-pay/">차수별 술값 N빵 계산기</a>로 나누는 게 정확해요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>카톡으로 보내는 법</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>카톡으로 보내는 법</h2></summary><div class="sec-b">
     <ul>
       <li><b>휴대폰:</b> '카톡으로 정산 보내기'를 누르면 공유 창이 떠요. 카카오톡과 단톡방을 고르면 사람별 금액과 링크가 같이 가요.</li>
       <li><b>컴퓨터:</b> 같은 버튼을 누르면 문구가 복사돼요. 카톡 창에 붙여 넣기(Ctrl+V) 하면 돼요.</li>
       <li><b>받은 사람:</b> 링크를 열면 같은 결과가 열려요. 자기 이름 옆 금액을 확인하고, 계좌로 보내거나 송금 앱의 정산 요청에 응하면 끝이에요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>주의할 점</h2></summary><div class="sec-b">
     <ul>
       <li>정한 금액의 합이 총 결제 금액보다 많으면 N빵하는 사람은 0원이 되고, 더 낸 금액은 결과에 따로 보여 드려요.</li>
       <li>술을 아무도 안 마셨으면 술값도 모두 똑같이 나눠요.</li>
@@ -119,8 +119,9 @@
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>술 안 마신 사람은 얼마 덜 내요?</summary><p>술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 마신 사람끼리만 나눠요. 예시(36만원 중 술값 12만원, 6명 중 5명 마심)에서 술 안 마신 사람의 원래 몫은 4만원, 마신 사람은 6만 4천원이에요.</p></details><details><summary>선배가 10만원 내고 나머지는 N빵하고 싶어요.</summary><p>선배 줄의 내는 방식을 &#x27;정한 금액 냄&#x27;으로 바꾸고 10만원을 넣으면, 전체에서 10만원을 빼고 남은 돈을 나머지 사람끼리 나눠요. 술 안 마신 사람은 이때도 덜 내요.</p></details><details><summary>생일인 친구는 안 내게 하고 싶어요.</summary><p>그 사람 줄을 &#x27;주인공 0원&#x27;으로 바꾸면 0원이 되고, 그 사람 몫은 N빵하는 사람들이 원래 몫 비율대로 나눠 내요.</p></details><details><summary>카톡으로 보내면 친구들도 같은 결과를 볼 수 있나요?</summary><p>네. &#x27;카톡으로 정산 보내기&#x27;를 누르면 사람별 금액 문구와 링크가 같이 가요. 링크를 열면 같은 입력값으로 계산된 결과가 바로 보여서, 각자 자기 이름 옆 금액만 보내면 돼요. 계좌번호는 링크에 들어가지 않아요.</p></details><details><summary>1차·2차를 나눠서 계산하고 싶어요.</summary><p>차수마다 인원이 다르면 &lt;a href=&quot;/dutch-pay/&quot;&gt;술값 N빵 계산기(차수별)&lt;/a&gt;가 편해요. 1차만 간 사람과 끝까지 간 사람을 나눠 계산해요.</p></details></div>
+    <div class="faq"><details open><summary>술 안 마신 사람은 얼마 덜 내요?</summary><p>술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 마신 사람끼리만 나눠요. 예시(36만원 중 술값 12만원, 6명 중 5명 마심)에서 술 안 마신 사람의 원래 몫은 4만원, 마신 사람은 6만 4천원이에요.</p></details><details open><summary>선배가 10만원 내고 나머지는 N빵하고 싶어요.</summary><p>선배 줄의 내는 방식을 &#x27;정한 금액 냄&#x27;으로 바꾸고 10만원을 넣으면, 전체에서 10만원을 빼고 남은 돈을 나머지 사람끼리 나눠요. 술 안 마신 사람은 이때도 덜 내요.</p></details><details open><summary>생일인 친구는 안 내게 하고 싶어요.</summary><p>그 사람 줄을 &#x27;주인공 0원&#x27;으로 바꾸면 0원이 되고, 그 사람 몫은 N빵하는 사람들이 원래 몫 비율대로 나눠 내요.</p></details><details open><summary>카톡으로 보내면 친구들도 같은 결과를 볼 수 있나요?</summary><p>네. &#x27;카톡으로 정산 보내기&#x27;를 누르면 사람별 금액 문구와 링크가 같이 가요. 링크를 열면 같은 입력값으로 계산된 결과가 바로 보여서, 각자 자기 이름 옆 금액만 보내면 돼요. 계좌번호는 링크에 들어가지 않아요.</p></details><details open><summary>1차·2차를 나눠서 계산하고 싶어요.</summary><p>차수마다 인원이 다르면 &lt;a href=&quot;/dutch-pay/&quot;&gt;술값 N빵 계산기(차수별)&lt;/a&gt;가 편해요. 1차만 간 사람과 끝까지 간 사람을 나눠 계산해요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "술 안 마신 사람은 얼마 덜 내요?", "acceptedAnswer": {"@type": "Answer", "text": "술값을 뺀 음식·안주값은 모두 똑같이 나누고, 술값은 마신 사람끼리만 나눠요. 예시(36만원 중 술값 12만원, 6명 중 5명 마심)에서 술 안 마신 사람의 원래 몫은 4만원, 마신 사람은 6만 4천원이에요."}}, {"@type": "Question", "name": "선배가 10만원 내고 나머지는 N빵하고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "선배 줄의 내는 방식을 '정한 금액 냄'으로 바꾸고 10만원을 넣으면, 전체에서 10만원을 빼고 남은 돈을 나머지 사람끼리 나눠요. 술 안 마신 사람은 이때도 덜 내요."}}, {"@type": "Question", "name": "생일인 친구는 안 내게 하고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "그 사람 줄을 '주인공 0원'으로 바꾸면 0원이 되고, 그 사람 몫은 N빵하는 사람들이 원래 몫 비율대로 나눠 내요."}}, {"@type": "Question", "name": "카톡으로 보내면 친구들도 같은 결과를 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '카톡으로 정산 보내기'를 누르면 사람별 금액 문구와 링크가 같이 가요. 링크를 열면 같은 입력값으로 계산된 결과가 바로 보여서, 각자 자기 이름 옆 금액만 보내면 돼요. 계좌번호는 링크에 들어가지 않아요."}}, {"@type": "Question", "name": "1차·2차를 나눠서 계산하고 싶어요.", "acceptedAnswer": {"@type": "Answer", "text": "차수마다 인원이 다르면 <a href=\"/dutch-pay/\">술값 N빵 계산기(차수별)</a>가 편해요. 1차만 간 사람과 끝까지 간 사람을 나눠 계산해요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a> · <a href="https://www.mois.go.kr/" target="_blank" rel="noopener">행정안전부</a></p>
     <p class="hint">최종 업데이트: 2026-12-07</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/dutch-pay/" data-k="술값 N빵 계산기 (회식·송년회 차수별 정산) 1·2·3차 금액과 인원, 술 안 마신 사람, 보태 준 돈까지 넣어 사람마다 낼 돈 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>술값 N빵 계산기 (회식·송년회 차수별 정산)</strong><span>1·2·3차 금액과 인원, 술 안 마신 사람, 보태 준 돈까지 넣어 사람마다 낼 돈 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/go-home/" data-k="술 마신 날 귀가 계산기 (택시비·대리비 미리 보기) 집까지 거리로 지금 시각 할증 넣은 택시비, 대리운전, 차 두고 택시 비교와 택시 바가지 체크 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>술 마신 날 귀가 계산기 (택시비·대리비 미리 보기)</strong><span>집까지 거리로 지금 시각 할증 넣은 택시비, 대리운전, 차 두고 택시 비교와 택시 바가지 체크</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/wedding/" data-k="축의금 · 결혼 비용 계산기 관계·참석 인원·식대로 적정 축의금, 하객 수로 결혼식 비용과 축의금 수입 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>축의금 · 결혼 비용 계산기</strong><span>관계·참석 인원·식대로 적정 축의금, 하객 수로 결혼식 비용과 축의금 수입 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -396,8 +397,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

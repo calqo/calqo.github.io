@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -161,8 +161,8 @@
     <h2>이렇게 계산해요</h2>
     <p>같은 날 기준금리가 올라도 <b>내 이자가 오르는 달은 대출마다 달라요.</b> 변동금리 대출은 정해진 변경일(주담대는 보통 6개월마다, 신용대출·마이너스통장은 6개월이나 1년마다)이 와야 그때의 지표금리로 다시 계산되기 때문이에요. 대출을 여러 개 갖고 있으면 몇 달에 한 번씩 계단처럼 상환액이 올라가요.</p>
     <p>이 계산기는 대출마다 <b>다음 금리 바뀌는 달</b>에 '지금 금리 + 시나리오'(혼합형·주기형은 '지금 새로 받는 평균 금리 + 시나리오')로 금리를 바꾸고, 앞으로 3년 동안 매달 갚는 돈을 다시 계산해요. 원리금균등은 바뀌는 달에 남은 원금·남은 기간으로 월 상환액을 새로 정해요(은행 방식).</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>예시: 대출 3개, 언제 얼마 오를까</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>예시: 대출 3개, 언제 얼마 오를까</h2></summary><div class="sec-b">
     <p>주담대 4억원(변동 4.60%, 28년 남음, 3개월 뒤 변경), 신용대출 5,000만원(5.80%, 5개월 뒤 연장), 마이너스통장 3,000만원 사용(6.50%, 8개월 뒤 연장)을 가진 부부가 금리가 0.25%p씩 오른다고 볼 때예요. 지금 한 달 <b>2,523,500원</b>에서 8개월 뒤 <b>2,598,878원</b>이 돼요.</p>
     <div class="tbl"><table>
       <thead><tr><th>언제</th><th>대출</th><th>금리</th><th>그 대출 월 상환액</th><th>한 달 합계</th></tr></thead>
@@ -170,13 +170,13 @@
     </table></div>
     <p class="hint">부부 연소득 9,000만원이면 세전 월소득 7,500,000원의 33.6% → 34.7%를 대출에 쓰는 셈이에요.</p>
     </div></details>
-    <details class="sec"><summary><h2>금리가 더 오르면? 시나리오별</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>금리가 더 오르면? 시나리오별</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>바뀌는 달에 붙는 폭</th><th>지금 한 달</th><th>8개월 뒤 한 달</th><th>늘어나는 돈</th><th>앞으로 1년 더 내는 이자</th></tr></thead>
       <tbody><tr><td>+0.25%p</td><td>2,523,500원</td><td>2,598,878원</td><td><b>+75,379원</b></td><td>843,642원</td></tr><tr><td>+0.50%p</td><td>2,523,500원</td><td>2,675,056원</td><td><b>+151,556원</b></td><td>1,687,527원</td></tr><tr><td>+0.75%p</td><td>2,523,500원</td><td>2,752,017원</td><td><b>+228,517원</b></td><td>2,531,640원</td></tr><tr><td>+1.00%p</td><td>2,523,500원</td><td>2,829,746원</td><td><b>+306,247원</b></td><td>3,375,966원</td></tr></tbody>
     </table></div>
     </div></details>
-    <details class="sec"><summary><h2>대출 종류별 금리가 바뀌는 주기</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>대출 종류별 금리가 바뀌는 주기</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>대출</th><th>보통 바뀌는 때</th><th>따라가는 지표</th></tr></thead>
       <tbody>
@@ -190,7 +190,7 @@
     </table></div>
     <p class="hint">상품·은행마다 달라요. 내 대출의 정확한 변경일은 은행 앱 대출 상세 화면이나 대출 약정서에서 확인해 주세요.</p>
     </div></details>
-    <details class="sec"><summary><h2>지금 금리는 어느 정도? (2026년 10월 새로 받은 대출 평균)</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>지금 금리는 어느 정도? (2026년 10월 새로 받은 대출 평균)</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>대출</th><th>평균 금리</th></tr></thead>
       <tbody>
@@ -203,7 +203,7 @@
     </table></div>
     <p>평균은 평균일 뿐이에요. 11월 17일 기준 5대 은행 6개월 변동형 주담대 금리 상단은 연 6.51%, 5년 고정형 상단은 6.40%까지 올라서, 같은 주담대라도 사람마다 2%p 넘게 차이 나요. 그래서 이 계산기는 평균 대신 <b>내 금리</b>를 넣게 했어요. 변동금리의 기준인 코픽스(신규취급액)는 2026년 10월 3.62%였고, 다음 발표는 12월 15일 전후예요.</p>
     </div></details>
-    <details class="sec"><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>이럴 땐 이렇게</h2></summary><div class="sec-b">
     <ul>
       <li><b>혼합형 고정 기간이 곧 끝나요:</b> 금리 방식을 '혼합형'으로 두고 고정 끝나는 달을 넣어 보세요. 예전에 3%대로 받았다면 한 번에 1%p 넘게 오를 수 있어요. <a href="/prepayment-fee/">중도상환수수료 계산기</a>로 갈아타기 비용도 같이 보세요.</li>
       <li><b>여윳돈이 생겼어요:</b> 바뀐 뒤 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 결과의 '먼저 갚으면 좋은 순서'를 확인하세요.</li>
@@ -211,7 +211,7 @@
       <li><b>새로 대출을 받아야 해요:</b> 월 상환액이 늘면 DSR 한도가 줄어요. <a href="/mortgage-limit/">주담대 한도 계산기</a>의 '기존 대출 원리금'에 늘어난 금액을 넣어 보세요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>주의할 점</h2></summary><div class="sec-b">
     <ul>
       <li>바뀐 뒤 금리는 '지금 금리 + 시나리오'로 단순하게 가정했어요. 실제로는 바뀌는 날의 지표금리와 내 가산금리·우대금리로 정해져요. 은행 앱에 예상 금리가 나오면 '바뀐 뒤 금리' 칸에 넣어 주세요.</li>
       <li>한 번 바뀐 금리는 3년 동안 그대로라고 봤어요. 금리가 계속 오르면 다음 변경 때 또 오를 수 있어요.</li>
@@ -220,14 +220,15 @@
     </ul>
     <p class="hint">기준: 한국은행 '2026년 10월 금융기관 가중평균금리'(2026. 11. 25., 예금은행 신규취급액), 은행연합회 코픽스 공시(2026. 11. 16.), 한국은행 기준금리 3.25%(2026. 11. 26.), 5대 은행 주담대 금리(2026. 11. 17. 보도).</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>금리 방식</dt><dd>변동형은 금리가 수시로 바뀌고, 혼합형은 처음 5년 이상 고정 뒤 변동, 주기형은 5년 이상마다 금리가 바뀌어요. 금리가 오래 고정될수록 스트레스 금리가 작게 붙어요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>내 대출 금리가 언제 바뀌는지 어디서 봐요?</summary><p>은행 앱의 대출 상세 화면에서 &#x27;금리 변경 주기&#x27;나 &#x27;다음 금리 변경일&#x27;을 볼 수 있어요. 대출 약정서(여신거래 약정서)에도 기준금리 종류(코픽스·금융채 6개월 등)와 변경 주기가 적혀 있어요. 신용대출·마이너스통장은 보통 1년 만기 연장 때 금리를 다시 정해요.</p></details><details><summary>기준금리가 오르면 내 대출은 바로 오르나요?</summary><p>아니요. 변동금리 대출은 정해진 변경일이 와야 그때의 지표금리(코픽스·금융채 금리 등)로 다시 계산돼요. 그래서 같은 날 금리가 올라도 사람마다 이자가 오르는 달이 달라요. 이 계산기는 대출마다 바뀌는 달을 따로 넣어서 &#x27;언제부터 얼마&#x27; 오르는지 보여 드려요.</p></details><details><summary>혼합형은 고정 기간이 끝나면 금리가 얼마가 돼요?</summary><p>보통 고정 기간(주로 5년)이 끝나면 그때의 변동금리로 바뀌어요. 이 계산기는 별도로 넣지 않으면 &#x27;지금 새로 받는 변동형 주담대 평균 금리(2026년 10월 연 4.90%) + 시나리오&#x27;로 계산해요. 예전에 3%대로 받은 혼합형이라면 고정이 끝나는 달에 월 상환액이 크게 뛸 수 있어요.</p></details><details><summary>금리가 바뀌면 월 상환액은 어떻게 다시 계산돼요?</summary><p>원리금균등은 금리가 바뀌는 달에 남은 원금과 남은 기간으로 월 상환액을 새로 계산해요. 원금균등은 매달 갚는 원금은 그대로이고 이자만 바뀌어요. 이자만 내는 대출(신용대출·마이너스통장·전세대출 등)은 잔액 × 금리 ÷ 12가 매달 이자예요.</p></details><details><summary>어떤 빚부터 갚는 게 이득이에요?</summary><p>보통 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 다만 대출받은 지 3년이 안 된 대출은 중도상환수수료가 붙을 수 있어서, 수수료를 뺀 뒤에도 이득인지 확인해야 해요. 마이너스통장은 쓴 금액에만 이자가 붙어서 갚으면 바로 이자가 줄어요.</p></details><details><summary>DSR이랑 이 계산기의 &#x27;소득 대비&#x27;는 같은 건가요?</summary><p>비슷하지만 달라요. 은행 DSR은 마이너스통장을 한도 전체로, 신용대출을 정해진 기간으로 나눠 원금까지 계산해요. 이 계산기는 실제로 매달 나가는 돈을 세전 월소득과 비교한 단순 비율이라, 은행 DSR보다 낮게 나올 수 있어요.</p></details></div>
+    <div class="faq"><details open><summary>내 대출 금리가 언제 바뀌는지 어디서 봐요?</summary><p>은행 앱의 대출 상세 화면에서 &#x27;금리 변경 주기&#x27;나 &#x27;다음 금리 변경일&#x27;을 볼 수 있어요. 대출 약정서(여신거래 약정서)에도 기준금리 종류(코픽스·금융채 6개월 등)와 변경 주기가 적혀 있어요. 신용대출·마이너스통장은 보통 1년 만기 연장 때 금리를 다시 정해요.</p></details><details open><summary>기준금리가 오르면 내 대출은 바로 오르나요?</summary><p>아니요. 변동금리 대출은 정해진 변경일이 와야 그때의 지표금리(코픽스·금융채 금리 등)로 다시 계산돼요. 그래서 같은 날 금리가 올라도 사람마다 이자가 오르는 달이 달라요. 이 계산기는 대출마다 바뀌는 달을 따로 넣어서 &#x27;언제부터 얼마&#x27; 오르는지 보여 드려요.</p></details><details open><summary>혼합형은 고정 기간이 끝나면 금리가 얼마가 돼요?</summary><p>보통 고정 기간(주로 5년)이 끝나면 그때의 변동금리로 바뀌어요. 이 계산기는 별도로 넣지 않으면 &#x27;지금 새로 받는 변동형 주담대 평균 금리(2026년 10월 연 4.90%) + 시나리오&#x27;로 계산해요. 예전에 3%대로 받은 혼합형이라면 고정이 끝나는 달에 월 상환액이 크게 뛸 수 있어요.</p></details><details open><summary>금리가 바뀌면 월 상환액은 어떻게 다시 계산돼요?</summary><p>원리금균등은 금리가 바뀌는 달에 남은 원금과 남은 기간으로 월 상환액을 새로 계산해요. 원금균등은 매달 갚는 원금은 그대로이고 이자만 바뀌어요. 이자만 내는 대출(신용대출·마이너스통장·전세대출 등)은 잔액 × 금리 ÷ 12가 매달 이자예요.</p></details><details open><summary>어떤 빚부터 갚는 게 이득이에요?</summary><p>보통 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 다만 대출받은 지 3년이 안 된 대출은 중도상환수수료가 붙을 수 있어서, 수수료를 뺀 뒤에도 이득인지 확인해야 해요. 마이너스통장은 쓴 금액에만 이자가 붙어서 갚으면 바로 이자가 줄어요.</p></details><details open><summary>DSR이랑 이 계산기의 &#x27;소득 대비&#x27;는 같은 건가요?</summary><p>비슷하지만 달라요. 은행 DSR은 마이너스통장을 한도 전체로, 신용대출을 정해진 기간으로 나눠 원금까지 계산해요. 이 계산기는 실제로 매달 나가는 돈을 세전 월소득과 비교한 단순 비율이라, 은행 DSR보다 낮게 나올 수 있어요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "내 대출 금리가 언제 바뀌는지 어디서 봐요?", "acceptedAnswer": {"@type": "Answer", "text": "은행 앱의 대출 상세 화면에서 '금리 변경 주기'나 '다음 금리 변경일'을 볼 수 있어요. 대출 약정서(여신거래 약정서)에도 기준금리 종류(코픽스·금융채 6개월 등)와 변경 주기가 적혀 있어요. 신용대출·마이너스통장은 보통 1년 만기 연장 때 금리를 다시 정해요."}}, {"@type": "Question", "name": "기준금리가 오르면 내 대출은 바로 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 변동금리 대출은 정해진 변경일이 와야 그때의 지표금리(코픽스·금융채 금리 등)로 다시 계산돼요. 그래서 같은 날 금리가 올라도 사람마다 이자가 오르는 달이 달라요. 이 계산기는 대출마다 바뀌는 달을 따로 넣어서 '언제부터 얼마' 오르는지 보여 드려요."}}, {"@type": "Question", "name": "혼합형은 고정 기간이 끝나면 금리가 얼마가 돼요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 고정 기간(주로 5년)이 끝나면 그때의 변동금리로 바뀌어요. 이 계산기는 별도로 넣지 않으면 '지금 새로 받는 변동형 주담대 평균 금리(2026년 10월 연 4.90%) + 시나리오'로 계산해요. 예전에 3%대로 받은 혼합형이라면 고정이 끝나는 달에 월 상환액이 크게 뛸 수 있어요."}}, {"@type": "Question", "name": "금리가 바뀌면 월 상환액은 어떻게 다시 계산돼요?", "acceptedAnswer": {"@type": "Answer", "text": "원리금균등은 금리가 바뀌는 달에 남은 원금과 남은 기간으로 월 상환액을 새로 계산해요. 원금균등은 매달 갚는 원금은 그대로이고 이자만 바뀌어요. 이자만 내는 대출(신용대출·마이너스통장·전세대출 등)은 잔액 × 금리 ÷ 12가 매달 이자예요."}}, {"@type": "Question", "name": "어떤 빚부터 갚는 게 이득이에요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 금리가 가장 높은 빚부터 갚는 게 이자를 가장 많이 줄여요. 다만 대출받은 지 3년이 안 된 대출은 중도상환수수료가 붙을 수 있어서, 수수료를 뺀 뒤에도 이득인지 확인해야 해요. 마이너스통장은 쓴 금액에만 이자가 붙어서 갚으면 바로 이자가 줄어요."}}, {"@type": "Question", "name": "DSR이랑 이 계산기의 '소득 대비'는 같은 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "비슷하지만 달라요. 은행 DSR은 마이너스통장을 한도 전체로, 신용대출을 정해진 기간으로 나눠 원금까지 계산해요. 이 계산기는 실제로 매달 나가는 돈을 세전 월소득과 비교한 단순 비율이라, 은행 DSR보다 낮게 나올 수 있어요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.bok.or.kr/" target="_blank" rel="noopener">한국은행</a> · <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a></p>
     <p class="hint">최종 업데이트: 2026-11-29</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/loan-interest/" data-k="대출 이자 계산기 원리금균등·원금균등·만기일시 상환 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시 상환 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/prepayment-fee/" data-k="중도상환수수료 계산기 대출을 미리 갚을 때 내는 수수료 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>중도상환수수료 계산기</strong><span>대출을 미리 갚을 때 내는 수수료 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/mortgage-limit/" data-k="주담대 한도 계산기 (DSR·LTV) 스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주담대 한도 계산기 (DSR·LTV)</strong><span>스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -510,8 +511,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

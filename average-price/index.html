@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -92,17 +92,17 @@
   <article>
     <h2>평단가 계산 방법</h2>
     <p>평균 단가는 <b>지금까지 산 금액의 합 ÷ 가진 수량의 합</b>이에요. 예를 들어 6만원에 10주(60만원), 4만원에 10주(40만원)를 샀다면 100만원 ÷ 20주 = 5만원이 새 평단가예요.</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>물타기와 불타기</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>물타기와 불타기</h2></summary><div class="sec-b">
     <ul>
       <li><b>물타기:</b> 산 가격보다 내려갔을 때 더 사서 평단가를 낮추는 것이에요. 평단가는 내려가지만 그만큼 들어간 돈이 늘어나요.</li>
       <li><b>불타기:</b> 산 가격보다 올랐을 때 더 사서 수량을 늘리는 것이에요. 평단가는 올라가요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>목표 평단가 역산 공식</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>목표 평단가 역산 공식</h2></summary><div class="sec-b">
     <p>지금 수량을 Q, 평단가를 A, 추가로 살 가격을 P, 목표 평단가를 T라고 하면 더 사야 할 수량은 <b>Q × (A − T) ÷ (T − P)</b>예요. 추가로 살 가격이 목표 평단가보다 낮아야 계산이 돼요.</p>
     </div></details>
-    <details class="sec"><summary><h2>꼭 알아 두세요</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>꼭 알아 두세요</h2></summary><div class="sec-b">
     <ul>
       <li>평단가가 낮아져도 손실이 줄어드는 건 아니에요. 같은 가격에서 평가 손익은 그대로이고, 투자한 금액만 커져요.</li>
       <li>증권사 수수료와 세금은 빼고 계산했어요. 해외주식은 환율에 따라 원화 기준 평단가가 달라질 수 있어요.</li>
@@ -110,14 +110,15 @@
     </ul>
     <p>시장 흐름이 궁금하면 <a href="/market/">오늘의 시장</a>에서 지수와 환율을 함께 확인해 보세요.</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>본전까지 필요한 상승률</dt><dd>현재가가 평단가까지 오르려면 필요한 상승률이에요.</dd></div><div><dt>평단가 변화</dt><dd>추가로 산 뒤 평균 매수 단가가 얼마나 바뀌는지 보여 줘요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>해외주식도 계산할 수 있나요?</summary><p>네. 달러 가격을 그대로 넣으면 달러 기준 평단가가 나와요. 원화 기준 평단가는 환율에 따라 달라져요.</p></details><details><summary>일부를 팔면 평단가가 바뀌나요?</summary><p>국내 증권사 대부분이 쓰는 이동평균법에서는 일부를 팔아도 남은 주식의 평단가는 그대로예요.</p></details><details><summary>수수료와 세금도 포함되나요?</summary><p>포함하지 않았어요. 증권사 수수료와 세금은 따로 확인해 주세요.</p></details></div>
+    <div class="faq"><details open><summary>해외주식도 계산할 수 있나요?</summary><p>네. 달러 가격을 그대로 넣으면 달러 기준 평단가가 나와요. 원화 기준 평단가는 환율에 따라 달라져요.</p></details><details open><summary>일부를 팔면 평단가가 바뀌나요?</summary><p>국내 증권사 대부분이 쓰는 이동평균법에서는 일부를 팔아도 남은 주식의 평단가는 그대로예요.</p></details><details open><summary>수수료와 세금도 포함되나요?</summary><p>포함하지 않았어요. 증권사 수수료와 세금은 따로 확인해 주세요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "해외주식도 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 달러 가격을 그대로 넣으면 달러 기준 평단가가 나와요. 원화 기준 평단가는 환율에 따라 달라져요."}}, {"@type": "Question", "name": "일부를 팔면 평단가가 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "국내 증권사 대부분이 쓰는 이동평균법에서는 일부를 팔아도 남은 주식의 평단가는 그대로예요."}}, {"@type": "Question", "name": "수수료와 세금도 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "포함하지 않았어요. 증권사 수수료와 세금은 따로 확인해 주세요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가 공개시스템</a> · <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a></p>
     <p class="hint">최종 업데이트: 2026-11-29</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/loss-recovery/" data-k="주식 손실 회복 계산기 −30%면 몇 % 올라야 본전? 회복 기간과 물타기 후 필요한 상승률 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주식 손실 회복 계산기</strong><span>−30%면 몇 % 올라야 본전? 회복 기간과 물타기 후 필요한 상승률 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/us-stock-tax/" data-k="해외주식 양도세 계산기 (연말 절세) 250만원 공제·22%, 손실 종목 같이 팔면 세금이 얼마 줄어드는지, 환율 손익까지 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>해외주식 양도세 계산기 (연말 절세)</strong><span>250만원 공제·22%, 손실 종목 같이 팔면 세금이 얼마 줄어드는지, 환율 손익까지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/savings/" data-k="예·적금 이자 계산기 세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>예·적금 이자 계산기</strong><span>세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -359,8 +360,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

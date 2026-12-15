@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay" class=on aria-current=page>급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay" class=on aria-current=page>급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -71,8 +71,8 @@
   <article>
     <h2>주휴수당이란?</h2>
     <p>일주일에 정해진 근무일을 모두 나온 근로자에게 쉬는 날 하루치 임금을 추가로 주는 제도예요. 근로기준법에 따라 주 15시간 이상 일하면 받을 수 있고, 5인 미만 사업장도 똑같이 적용돼요.</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>계산 방법</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>계산 방법</h2></summary><div class="sec-b">
     <ul>
       <li>주휴시간 = 주 근무시간 ÷ 40 × 8 (주 40시간 이상이면 8시간으로 고정)</li>
       <li>주휴수당 = 주휴시간 × 시급</li>
@@ -80,7 +80,7 @@
     </ul>
     <p>4.345주는 1년 365일을 7일과 12개월로 나눈 값이에요. 주 40시간 근무자의 월 환산시간이 209시간이 되는 이유도 이 계산 때문이에요.</p>
     </div></details>
-    <details class="sec"><summary><h2>2027년 최저임금 한눈에 보기</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>2027년 최저임금 한눈에 보기</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>구분</th><th>2026년</th><th>2027년</th><th>차이</th></tr></thead>
       <tbody>
@@ -90,7 +90,7 @@
       </tbody>
     </table></div>
     </div></details>
-    <details class="sec"><summary><h2>주의할 점</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>주의할 점</h2></summary><div class="sec-b">
     <ul>
       <li>지각이나 조퇴는 결근이 아니라서, 그것만으로 주휴수당이 사라지지는 않아요.</li>
       <li>위 금액은 세금과 4대보험을 빼기 전 금액이에요.</li>
@@ -98,14 +98,15 @@
     </ul>
     <p class="hint">기준: 고용노동부 고시 2027년 적용 최저임금(시간급 10,700원).</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>주휴수당</dt><dd>주 15시간 이상 일하고 정해진 근무일에 모두 나오면 받는, 쉬는 날 하루치 임금이에요.</dd></div><div><dt>주휴시간</dt><dd>주휴수당을 계산하는 시간이에요. 주 근무시간 ÷ 40 × 8이고, 최대 8시간이에요.</dd></div><div><dt>월 환산시간</dt><dd>한 달 급여를 계산할 때 쓰는 시간이에요. (주 근무시간 + 주휴시간) × 4.345주로 구해요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>주 15시간 미만으로 일하면 주휴수당이 없나요?</summary><p>네, 4주 평균 주 15시간 미만으로 일하면 주휴수당을 받을 수 없어요.</p></details><details><summary>5인 미만 사업장도 주휴수당을 줘야 하나요?</summary><p>네. 주휴수당은 5인 미만 사업장에도 똑같이 적용돼요.</p></details><details><summary>한 번 결근하면 주휴수당이 없어지나요?</summary><p>그 주의 주휴수당만 받을 수 없어요. 지각이나 조퇴는 결근이 아니라서 그것만으로 사라지지는 않아요.</p></details></div>
+    <div class="faq"><details open><summary>주 15시간 미만으로 일하면 주휴수당이 없나요?</summary><p>네, 4주 평균 주 15시간 미만으로 일하면 주휴수당을 받을 수 없어요.</p></details><details open><summary>5인 미만 사업장도 주휴수당을 줘야 하나요?</summary><p>네. 주휴수당은 5인 미만 사업장에도 똑같이 적용돼요.</p></details><details open><summary>한 번 결근하면 주휴수당이 없어지나요?</summary><p>그 주의 주휴수당만 받을 수 없어요. 지각이나 조퇴는 결근이 아니라서 그것만으로 사라지지는 않아요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "주 15시간 미만으로 일하면 주휴수당이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 4주 평균 주 15시간 미만으로 일하면 주휴수당을 받을 수 없어요."}}, {"@type": "Question", "name": "5인 미만 사업장도 주휴수당을 줘야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 주휴수당은 5인 미만 사업장에도 똑같이 적용돼요."}}, {"@type": "Question", "name": "한 번 결근하면 주휴수당이 없어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "그 주의 주휴수당만 받을 수 없어요. 지각이나 조퇴는 결근이 아니라서 그것만으로 사라지지는 않아요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a> · <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a></p>
     <p class="hint">최종 업데이트: 2026-11-29</p>
   </article>
   <a class="hub-link" href="/2027/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:20px 0 4px;text-decoration:none;color:var(--ink)"><span><b style="color:var(--accent)">2027 달라지는 돈 총정리</b> · 최저임금, 4대보험, 공휴일, 나이 한눈에</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/salary/" data-k="연봉 실수령액 계산기 (2027 반영) 2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 실수령액 계산기 (2027 반영)</strong><span>2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/salary-rank/" data-k="내 연봉 상위 몇 % 계산기 국세청 통계로 내 연봉이 직장인 중 상위 몇 %, 100명 중 몇 번째인지 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>내 연봉 상위 몇 % 계산기</strong><span>국세청 통계로 내 연봉이 직장인 중 상위 몇 %, 100명 중 몇 번째인지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/raise/" data-k="연봉 인상률 계산기 인상 후 월 실수령액이 실제로 얼마나 느는지 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 인상률 계산기</strong><span>인상 후 월 실수령액이 실제로 얼마나 느는지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -341,8 +342,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home" class=on aria-current=page>부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home" class=on aria-current=page>부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -91,8 +91,8 @@
       <li><b>장기보유특별공제:</b> 3년 이상 가졌으면 차익을 깎아 줘요.</li>
       <li><b>기본공제 250만원</b>을 빼고 세율을 곱한 뒤, 지방소득세 10%를 더해요.</li>
     </ol>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>장기보유특별공제율</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>장기보유특별공제율</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>보유기간</th><th>일반 (다주택 등)</th><th>1세대 1주택 · 2년 이상 거주</th></tr></thead>
       <tbody>
@@ -104,7 +104,7 @@
     </table></div>
     <p>1세대 1주택 공제는 보유기간 연 4%와 거주기간 연 4%를 따로 계산해서 더해요. 거주가 2년 미만이면 일반 공제율(연 2%)을 써요.</p>
     </div></details>
-    <details class="sec"><summary><h2>주택 양도세율</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>주택 양도세율</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>구분</th><th>세율</th></tr></thead>
       <tbody>
@@ -116,10 +116,10 @@
       </tbody>
     </table></div>
     </div></details>
-    <details class="sec"><summary><h2>다주택 중과가 다시 시작됐어요</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>다주택 중과가 다시 시작됐어요</h2></summary><div class="sec-b">
     <p>2022년부터 미뤄 왔던 다주택자 양도세 중과 유예가 <b>2026년 5월 9일로 끝났어요.</b> 그래서 5월 10일 이후 조정대상지역(서울 전역과 경기 12곳 등)의 집을 파는 2주택 이상 보유자는 중과세율이 적용되고 장기보유특별공제도 받지 못해요. 5월 9일 전에 계약하고 계약금을 받은 경우는 정해진 잔금 기한까지 중과를 빼 주는 경과 규정이 있어요.</p>
     </div></details>
-    <details class="sec"><summary><h2>2027년부터 이렇게 바뀌어요 (12월 2일 국회 통과)</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>2027년부터 이렇게 바뀌어요 (12월 2일 국회 통과)</h2></summary><div class="sec-b">
     <ul>
       <li><b>1세대 1주택 장기보유특별공제:</b> 2027년 양도분까지는 지금과 같아요. 2028년에는 보유 연 2%·거주 연 6%, 2029년부터는 <b>거주 기간만 연 8%</b>로 계산해요.</li>
       <li><b>공제 한도:</b> 2028년 20억원, 2029년부터 10억원이 생겨요.</li>
@@ -129,14 +129,15 @@
     <p class="hint">출처: 2026년 12월 2일 국회 본회의 통과 소득세법 개정안(이투데이·국세신문 2026.12.3 보도)</p>
     <p class="hint">분양권·입주권, 상속받은 집, 임대사업자 주택, 오피스텔, 고가 겸용주택은 계산 방법이 달라요. 비조정지역 주택이나 지방 저가주택 등은 다주택이라도 중과에서 빠질 수 있어요. 실제 신고 전에는 홈택스 양도소득세 모의계산이나 세무사로 꼭 확인해 주세요.</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>지방소득세</dt><dd>소득세의 10%를 지방자치단체에 함께 내는 세금이에요.</dd></div><div><dt>양도차익</dt><dd>판 가격에서 산 가격과 필요경비를 뺀 이익이에요. 세금은 이 이익에만 붙어요.</dd></div><div><dt>필요경비</dt><dd>집을 사고팔면서 쓴 돈 중 비용으로 인정되는 금액이에요. 취득세, 중개보수, 법무사 비용, 샷시·확장 같은 공사비가 들어가요. 도배·장판 같은 수리비는 빠져요.</dd></div><div><dt>장기보유특별공제</dt><dd>오래 가진 부동산의 양도차익을 깎아 줘요. 3년 이상 보유하면 일반은 연 2%(최대 30%), 2년 이상 산 1세대 1주택은 보유·거주 각각 연 4%(최대 80%)예요.</dd></div><div><dt>양도소득 기본공제</dt><dd>양도소득금액에서 1년에 1인당 250만원을 빼 줘요. 같은 해에 여러 번 팔면 한 번만 적용돼요.</dd></div><div><dt>양도세 과세표준</dt><dd>양도차익에서 장기보유특별공제와 기본공제 250만원을 뺀 금액이에요. 여기에 양도세율을 곱해요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>1세대 1주택이면 무조건 양도세가 없나요?</summary><p>2년 이상 보유하고(살 때 조정대상지역이었다면 2년 거주까지) 판 가격이 12억원 이하여야 전액 비과세예요. 12억원을 넘으면 넘는 부분 비율만큼만 세금을 내요.</p></details><details><summary>일시적 2주택은 어떻게 계산하나요?</summary><p>기존 집을 산 지 1년이 지나서 새 집을 사고, 새 집을 산 날부터 3년 안에 기존 집을 팔면 1세대 1주택처럼 비과세를 받을 수 있어요. 이 경우 &#x27;일시적 2주택&#x27;을 고르면 돼요.</p></details><details><summary>양도세는 언제 신고하나요?</summary><p>잔금을 받은 날(양도일)이 속한 달의 말일부터 2개월 안에 예정신고하고 내요. 1세대 1주택으로 전액 비과세면 신고하지 않아도 돼요.</p></details><details><summary>인테리어 비용도 필요경비로 빼 주나요?</summary><p>샷시 교체, 발코니 확장, 보일러 교체처럼 집의 가치를 높이는 공사비는 빼 줘요. 도배, 장판, 페인트처럼 원래 상태를 유지하는 수리비는 빼 주지 않아요. 영수증이나 계좌이체 내역을 꼭 남겨 두세요.</p></details></div>
+    <div class="faq"><details open><summary>1세대 1주택이면 무조건 양도세가 없나요?</summary><p>2년 이상 보유하고(살 때 조정대상지역이었다면 2년 거주까지) 판 가격이 12억원 이하여야 전액 비과세예요. 12억원을 넘으면 넘는 부분 비율만큼만 세금을 내요.</p></details><details open><summary>일시적 2주택은 어떻게 계산하나요?</summary><p>기존 집을 산 지 1년이 지나서 새 집을 사고, 새 집을 산 날부터 3년 안에 기존 집을 팔면 1세대 1주택처럼 비과세를 받을 수 있어요. 이 경우 &#x27;일시적 2주택&#x27;을 고르면 돼요.</p></details><details open><summary>양도세는 언제 신고하나요?</summary><p>잔금을 받은 날(양도일)이 속한 달의 말일부터 2개월 안에 예정신고하고 내요. 1세대 1주택으로 전액 비과세면 신고하지 않아도 돼요.</p></details><details open><summary>인테리어 비용도 필요경비로 빼 주나요?</summary><p>샷시 교체, 발코니 확장, 보일러 교체처럼 집의 가치를 높이는 공사비는 빼 줘요. 도배, 장판, 페인트처럼 원래 상태를 유지하는 수리비는 빼 주지 않아요. 영수증이나 계좌이체 내역을 꼭 남겨 두세요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1세대 1주택이면 무조건 양도세가 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "2년 이상 보유하고(살 때 조정대상지역이었다면 2년 거주까지) 판 가격이 12억원 이하여야 전액 비과세예요. 12억원을 넘으면 넘는 부분 비율만큼만 세금을 내요."}}, {"@type": "Question", "name": "일시적 2주택은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기존 집을 산 지 1년이 지나서 새 집을 사고, 새 집을 산 날부터 3년 안에 기존 집을 팔면 1세대 1주택처럼 비과세를 받을 수 있어요. 이 경우 '일시적 2주택'을 고르면 돼요."}}, {"@type": "Question", "name": "양도세는 언제 신고하나요?", "acceptedAnswer": {"@type": "Answer", "text": "잔금을 받은 날(양도일)이 속한 달의 말일부터 2개월 안에 예정신고하고 내요. 1세대 1주택으로 전액 비과세면 신고하지 않아도 돼요."}}, {"@type": "Question", "name": "인테리어 비용도 필요경비로 빼 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "샷시 교체, 발코니 확장, 보일러 교체처럼 집의 가치를 높이는 공사비는 빼 줘요. 도배, 장판, 페인트처럼 원래 상태를 유지하는 수리비는 빼 주지 않아요. 영수증이나 계좌이체 내역을 꼭 남겨 두세요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a> · <a href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> · <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a></p>
     <p class="hint">최종 업데이트: 2026-12-04</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/home-budget/" data-k="집 살 때 필요한 돈 계산기 주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 살 때 필요한 돈 계산기</strong><span>주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/apt-9-11/" data-k="9억·10억·11억 아파트 대출·현금 계산기 서울 10억 아파트 대출 얼마·현금 얼마? 한 달 갚을 돈으로 살 수 있는 집값까지 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>9억·10억·11억 아파트 대출·현금 계산기</strong><span>서울 10억 아파트 대출 얼마·현금 얼마? 한 달 갚을 돈으로 살 수 있는 집값까지</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/buy-or-wait/" data-k="집 지금 살까 기다릴까 계산기 기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 떨어져야 기다린 게 이득인지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 지금 살까 기다릴까 계산기</strong><span>기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 떨어져야 기다린 게 이득인지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -403,8 +404,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

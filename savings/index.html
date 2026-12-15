@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan" class=on aria-current=page>대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -105,15 +105,15 @@
   <article>
     <h2>목표 금액, 매달 얼마씩 넣어야 할까?</h2>
     <p>위에서 <b>목표 금액 모으기</b>를 누르고 모으고 싶은 금액과 기간을 넣으면, 적금 이자(세후)까지 계산해서 매달 넣어야 할 돈을 거꾸로 알려 드려요. 예를 들어 연 3.5% 단리 적금(일반과세)으로 1년 뒤 1천만원을 만들려면 매달 <b>약 82만원</b>이면 돼요. 이자 없이 모을 때(83만3,334원)보다 매달 1만3천원 정도 덜 넣어도 되는 셈이에요.</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>기준금리가 오르면 예금 이자는 얼마나 늘까?</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>기준금리가 오르면 예금 이자는 얼마나 늘까?</h2></summary><div class="sec-b">
     <p>한국은행이 2026년 11월 26일 기준금리를 <b>연 3.25%</b>로 올리면서 예·적금 금리도 오르고 있어요. 2026년 10월 은행 예·적금 평균 금리는 연 3.62%였어요. 1천만원을 1년 단리 예금(일반과세)에 맡기면 연 3.62%일 때 세후 이자 306,260원, 0.25%p 오른 3.87%면 327,410원으로 <b>21,150원</b> 더 받아요. 위 결과의 <b>"금리가 오르면 이자는?"</b> 표에서 내 금액으로 바로 비교해 보세요.</p>
     <p>금리가 오르는 중이라면 기간이 긴 예금에 바로 묶기보다, 짧은 예금으로 나눠 두었다가 만기 때 더 높은 금리로 갈아타는 방법도 있어요. 반대로 금리가 곧 내려갈 것 같다면 지금 금리로 길게 묶어 두는 게 유리해요.</p>
     </div></details>
-    <details class="sec"><summary><h2>적금 이자가 생각보다 적은 이유</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>적금 이자가 생각보다 적은 이유</h2></summary><div class="sec-b">
     <p>연 4% 적금에 매달 100만원씩 1년을 넣어도, 이자는 1,200만원의 4%인 48만원이 아니라 약 26만원이에요. 첫 달에 넣은 돈은 12개월 동안 이자가 붙지만, 마지막 달에 넣은 돈은 1개월만 붙기 때문이에요. 그래서 적금의 실제 수익률은 <b>표시 금리의 절반 정도</b>예요. 위 결과의 "실제 체감 수익률"이 바로 이 값이에요.</p>
     </div></details>
-    <details class="sec"><summary><h2>계산 방법</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>계산 방법</h2></summary><div class="sec-b">
     <ul>
       <li><b>예금 단리:</b> 원금 × 연 이율 × 개월 수 ÷ 12</li>
       <li><b>예금 월복리:</b> 원금 × (1 + 연 이율 ÷ 12)<sup>개월 수</sup> − 원금</li>
@@ -122,7 +122,7 @@
       <li><b>목표 금액 역산:</b> 목표 금액 ÷ (개월 수 + 1원을 매달 넣었을 때 붙는 세후 이자)로 구하고, 10원 단위로 올려서 만기 수령액이 목표 이상이 되게 맞춰요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>이자에 붙는 세금 정리</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>이자에 붙는 세금 정리</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>구분</th><th>세율</th><th>누가</th></tr></thead>
       <tbody>
@@ -136,14 +136,15 @@
     <p>어느 은행이 이자를 더 주는지 궁금하면 <a href="/deposit-compare/">은행별 예금 이자 비교</a>에서 내 금액으로 바로 볼 수 있어요.</p>
     <p class="hint">세금은 10원 단위 이하를 버리고 계산했어요. 실제 이자는 은행의 일수 계산 방식(일 단위 이자, 중도해지 등)에 따라 조금 다를 수 있어요. 세율과 비과세 대상은 2026년 11월 기준이에요.</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>세전 이자</dt><dd>세금을 떼기 전 이자예요.</dd></div><div><dt>이자 세금</dt><dd>이자에 붙는 세금이에요. 일반과세는 소득세 14%와 지방소득세 1.4%를 합친 15.4%예요.</dd></div><div><dt>세후 이자</dt><dd>이자에서 세금을 떼고 실제로 받는 이자예요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>적금 이자가 생각보다 적은 이유는 뭔가요?</summary><p>매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요.</p></details><details><summary>단리와 월복리는 얼마나 차이 나나요?</summary><p>기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요.</p></details><details><summary>기준금리가 오르면 이미 든 예금 금리도 오르나요?</summary><p>아니요. 이미 가입한 정기예금·적금은 가입할 때 금리가 만기까지 그대로예요. 금리 인상은 새로 가입하는 상품부터 적용돼요. 만기가 얼마 안 남았다면 그대로 두고, 많이 남았다면 중도해지 이율과 새 금리를 비교해 보세요.</p></details><details><summary>세금을 덜 내는 예적금도 있나요?</summary><p>농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요.</p></details><details><summary>1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?</summary><p>연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 &#x27;목표 금액&#x27; 버튼을 눌러 내 조건으로 계산해 보세요.</p></details></div>
+    <div class="faq"><details open><summary>적금 이자가 생각보다 적은 이유는 뭔가요?</summary><p>매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요.</p></details><details open><summary>단리와 월복리는 얼마나 차이 나나요?</summary><p>기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요.</p></details><details open><summary>기준금리가 오르면 이미 든 예금 금리도 오르나요?</summary><p>아니요. 이미 가입한 정기예금·적금은 가입할 때 금리가 만기까지 그대로예요. 금리 인상은 새로 가입하는 상품부터 적용돼요. 만기가 얼마 안 남았다면 그대로 두고, 많이 남았다면 중도해지 이율과 새 금리를 비교해 보세요.</p></details><details open><summary>세금을 덜 내는 예적금도 있나요?</summary><p>농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요.</p></details><details open><summary>1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?</summary><p>연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 &#x27;목표 금액&#x27; 버튼을 눌러 내 조건으로 계산해 보세요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "적금 이자가 생각보다 적은 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 넣는 돈마다 이자가 붙는 기간이 달라서예요. 첫 달 돈은 12개월, 마지막 달 돈은 1개월만 이자가 붙어서 실제 수익률은 표시 금리의 절반 정도예요."}}, {"@type": "Question", "name": "단리와 월복리는 얼마나 차이 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "기간이 짧고 금리가 낮으면 차이가 작아요. 위에서 방식을 바꿔 가며 같은 조건으로 비교해 보세요."}}, {"@type": "Question", "name": "기준금리가 오르면 이미 든 예금 금리도 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이미 가입한 정기예금·적금은 가입할 때 금리가 만기까지 그대로예요. 금리 인상은 새로 가입하는 상품부터 적용돼요. 만기가 얼마 안 남았다면 그대로 두고, 많이 남았다면 중도해지 이율과 새 금리를 비교해 보세요."}}, {"@type": "Question", "name": "세금을 덜 내는 예적금도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "농협·수협·신협·새마을금고 조합원 예탁금은 1인 3천만원까지 1.4%만 내요. 비과세종합저축처럼 세금이 없는 상품도 있어요."}}, {"@type": "Question", "name": "1년에 1천만원 모으려면 매달 얼마 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "연 3.5% 단리 적금, 일반과세 15.4% 기준으로 매달 약 82만원이에요. 이자 없이 모으면 83만3,334원이니 이자 덕분에 매달 1만3천원 정도 덜 넣어도 돼요. 위에서 '목표 금액' 버튼을 눌러 내 조건으로 계산해 보세요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener">금융상품한눈에</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a></p>
     <p class="hint">최종 업데이트: 2026-11-29</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/deposit-compare/" data-k="은행별 예금 이자 비교 1억 넣으면 1년 뒤 얼마? 은행마다 세후 이자와 중간에 깰 때 손해를 한 번에 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>은행별 예금 이자 비교</strong><span>1억 넣으면 1년 뒤 얼마? 은행마다 세후 이자와 중간에 깰 때 손해를 한 번에 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/loan-interest/" data-k="대출 이자 계산기 원리금균등·원금균등·만기일시 상환 비교 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 이자 계산기</strong><span>원리금균등·원금균등·만기일시 상환 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/average-price/" data-k="평단가 계산기 (물타기) 추가 매수 후 평균 단가와 목표 평단 수량 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>평단가 계산기 (물타기)</strong><span>추가 매수 후 평균 단가와 목표 평단 수량 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -401,8 +402,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

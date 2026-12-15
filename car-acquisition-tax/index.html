@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car" class=on aria-current=page>자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car" class=on aria-current=page>자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -96,8 +96,8 @@
       </tbody>
     </table></div>
     <p>예전에는 취득세 2%와 등록세 5%를 따로 냈지만, 지금은 취득세 하나로 합쳐져서 승용차는 7%예요. 신차는 <b>부가세를 뺀 차량 가격</b>, 중고차는 <b>실제 산 가격과 시가표준액 중 높은 금액</b>에 세율을 곱해요.</p>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>받을 수 있는 감면</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>받을 수 있는 감면</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>대상</th><th>감면</th><th>기한</th></tr></thead>
       <tbody>
@@ -113,7 +113,7 @@
       <li>정부가 2027년부터 전기·수소차 감면 한도를 70만원으로 줄이는 지방세 개정안을 냈어요. 2027년 한도는 확정 후 반영할게요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>취득세 말고 더 드는 돈</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>취득세 말고 더 드는 돈</h2></summary><div class="sec-b">
     <ul>
       <li><b>공채 매입:</b> 등록할 때 도시철도채권이나 지역개발채권을 사야 해요. 바로 되팔면 할인된 금액만 부담하는데, 지역·배기량마다 달라요.</li>
       <li><b>번호판·인지대·등록 대행 수수료:</b> 보통 수만원 정도 들어요.</li>
@@ -121,14 +121,15 @@
     </ul>
     <p class="hint">장애인·국가유공자 감면, 법인 차량, 수입차 통관 가격 등 특수한 경우는 반영하지 않았어요. 정확한 세액은 등록하는 시·군·구청이나 위택스에서 확인해 주세요. 과세표준은 천원 미만, 세액은 10원 미만을 버렸어요.</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>취득세 과세표준</dt><dd>취득세를 매기는 기준 금액이에요. 신차는 부가세를 뺀 차량 가격, 중고차는 실제 산 가격과 시가표준액 중 높은 금액이에요.</dd></div><div><dt>시가표준액</dt><dd>지방자치단체가 차종·연식별로 정한 차량의 기준 가격이에요. 위택스의 '시가표준액 조회'에서 볼 수 있어요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>자동차 취득세는 언제 내나요?</summary><p>차를 산 날부터 60일 안에 내야 하고, 보통 자동차를 등록할 때 함께 내요. 신차는 대리점이 등록을 대행하면서 차값과 함께 받는 경우가 많아요.</p></details><details><summary>등록할 때 사는 공채는 무엇인가요?</summary><p>차를 등록할 때 도시철도채권이나 지역개발채권을 사야 해요. 대부분 바로 되팔고 할인된 금액만 부담하는데, 지역과 배기량마다 달라서 이 계산기에는 넣지 않았어요. 경차 등은 면제돼요.</p></details><details><summary>전기차 취득세 감면은 2027년에도 받을 수 있나요?</summary><p>2026년 12월 31일까지 등록하면 140만원까지 감면돼요. 정부가 2027년부터 한도를 70만원으로 줄이는 개정안을 냈고, 최종 한도는 확정 후 반영할게요.</p></details></div>
+    <div class="faq"><details open><summary>자동차 취득세는 언제 내나요?</summary><p>차를 산 날부터 60일 안에 내야 하고, 보통 자동차를 등록할 때 함께 내요. 신차는 대리점이 등록을 대행하면서 차값과 함께 받는 경우가 많아요.</p></details><details open><summary>등록할 때 사는 공채는 무엇인가요?</summary><p>차를 등록할 때 도시철도채권이나 지역개발채권을 사야 해요. 대부분 바로 되팔고 할인된 금액만 부담하는데, 지역과 배기량마다 달라서 이 계산기에는 넣지 않았어요. 경차 등은 면제돼요.</p></details><details open><summary>전기차 취득세 감면은 2027년에도 받을 수 있나요?</summary><p>2026년 12월 31일까지 등록하면 140만원까지 감면돼요. 정부가 2027년부터 한도를 70만원으로 줄이는 개정안을 냈고, 최종 한도는 확정 후 반영할게요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자동차 취득세는 언제 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "차를 산 날부터 60일 안에 내야 하고, 보통 자동차를 등록할 때 함께 내요. 신차는 대리점이 등록을 대행하면서 차값과 함께 받는 경우가 많아요."}}, {"@type": "Question", "name": "등록할 때 사는 공채는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "차를 등록할 때 도시철도채권이나 지역개발채권을 사야 해요. 대부분 바로 되팔고 할인된 금액만 부담하는데, 지역과 배기량마다 달라서 이 계산기에는 넣지 않았어요. 경차 등은 면제돼요."}}, {"@type": "Question", "name": "전기차 취득세 감면은 2027년에도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 31일까지 등록하면 140만원까지 감면돼요. 정부가 2027년부터 한도를 70만원으로 줄이는 개정안을 냈고, 최종 한도는 확정 후 반영할게요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스</a> · <a href="https://www.police.go.kr/" target="_blank" rel="noopener">경찰청</a> · <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a></p>
     <p class="hint">최종 업데이트: 2026-12-04</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/car-buy/" data-k="자동차 사는 방법 비교 계산기 (현금·할부·리스·렌트) 현금·할부·리스·장기렌트로 샀을 때 놓친 예금 이자와 남는 차 값까지 합친 실제 비용 비교 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차 사는 방법 비교 계산기 (현금·할부·리스·렌트)</strong><span>현금·할부·리스·장기렌트로 샀을 때 놓친 예금 이자와 남는 차 값까지 합친 실제 비용 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-cost/" data-k="내 차 유지비 비교 계산기 (전기차·하이브리드) 휘발유·하이브리드·경유·LPG·전기차 한 달 유지비와 5년 총비용, 전기차 본전 시점 비교 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>내 차 유지비 비교 계산기 (전기차·하이브리드)</strong><span>휘발유·하이브리드·경유·LPG·전기차 한 달 유지비와 5년 총비용, 전기차 본전 시점 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-tax/" data-k="자동차세 계산기 (연납·차령 경감) 1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차세 계산기 (연납·차령 경감)</strong><span>1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -408,8 +409,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>

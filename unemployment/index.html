@@ -35,7 +35,7 @@
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
-  <nav aria-label="주요 메뉴"><a href="/#pay" class=on aria-current=page>급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+  <nav aria-label="주요 메뉴"><a href="/#pay" class=on aria-current=page>급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
 </div></header>
 <main class="wrap">
   <header>
@@ -77,8 +77,8 @@
       <li><b>하한액:</b> 최저임금의 80% × 하루 근로시간이에요. 하루 8시간이면 <b>66,048원</b>이에요.</li>
       <li>평균임금이 낮아도 하한액보다 적게 받지는 않아요.</li>
     </ul>
-    <div class="more-h">더 알아보기</div>
-    <details class="sec"><summary><h2>받을 수 있는 기간 (소정급여일수)</h2></summary><div class="sec-b">
+    
+    <details class="sec" open><summary><h2>받을 수 있는 기간 (소정급여일수)</h2></summary><div class="sec-b">
     <div class="tbl"><table>
       <thead><tr><th>고용보험 가입 기간</th><th>1년 미만</th><th>1~3년</th><th>3~5년</th><th>5~10년</th><th>10년 이상</th></tr></thead>
       <tbody>
@@ -87,25 +87,26 @@
       </tbody>
     </table></div>
     </div></details>
-    <details class="sec"><summary><h2>받을 수 있는 조건</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>받을 수 있는 조건</h2></summary><div class="sec-b">
     <ul>
       <li>퇴사 전 18개월 동안 고용보험 가입 기간(유급 근무일)이 <b>180일 이상</b>이어야 해요.</li>
       <li>권고사직, 계약 만료, 희망퇴직처럼 <b>본인 뜻이 아닌 퇴사</b>여야 해요. 자발적 퇴사도 임금 체불, 통근 곤란 같은 정당한 사유가 있으면 받을 수 있어요.</li>
       <li>퇴사 후 고용24에서 구직 신청을 하고, 정해진 날마다 구직 활동을 인정받아야 해요.</li>
     </ul>
     </div></details>
-    <details class="sec"><summary><h2>2027년에 바뀔 수 있는 점</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>2027년에 바뀔 수 있는 점</h2></summary><div class="sec-b">
     <p>정부는 실업급여를 주 6일 기준으로 지급하는 개편안과 상한액 기준 변경을 추진하고 있어요. 아직 확정되지 않아서 이 계산기는 2026년 기준으로 계산해요. 확정되면 바로 반영할게요.</p>
     <p class="hint">기준: 고용보험법, 2026년 구직급여 상·하한액. 1일 평균임금은 3개월을 91일로 단순화해 계산했어요.</p>
     </div></details>
-    <details class="sec"><summary><h2>용어 풀이</h2></summary><div class="sec-b">
+    <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
     <dl class="terms"><div><dt>고용보험</dt><dd>실업급여 등에 쓰는 보험료예요. 근로자는 2026년 월급의 0.9%, 2027년 1.0%(정부 개편안)를 내요.</dd></div><div><dt>1일 평균임금</dt><dd>퇴사 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 금액이에요. 퇴직금과 실업급여의 기준이에요.</dd></div><div><dt>1일 구직급여</dt><dd>실업급여로 하루에 받는 금액이에요. 1일 평균임금의 60%이고, 상한액과 하한액이 있어요.</dd></div><div><dt>받을 수 있는 날</dt><dd>실업급여를 받는 날 수(소정급여일수)예요. 나이와 고용보험 가입 기간에 따라 120~270일이에요.</dd></div><div><dt>하루 소정근로시간</dt><dd>근로계약서에 정한 하루 근무시간이에요(최대 8시간). 실업급여 하한액을 계산할 때 써요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details><summary>자발적으로 퇴사해도 실업급여를 받을 수 있나요?</summary><p>원칙적으로는 받을 수 없어요. 다만 임금 체불, 통근이 어려워진 이사, 직장 내 괴롭힘 같은 정당한 사유가 있으면 받을 수 있어요.</p></details><details><summary>실업급여는 언제까지 신청해야 하나요?</summary><p>퇴사 다음 날부터 12개월 안에 다 받아야 해서, 늦게 신청하면 받을 수 있는 날이 줄어요. 퇴사 후 바로 고용24에서 구직 신청을 하는 게 좋아요.</p></details><details><summary>실업급여 받는 중에 아르바이트를 해도 되나요?</summary><p>할 수는 있지만 반드시 고용센터에 신고해야 해요. 신고하지 않으면 부정수급이 되어 받은 돈을 돌려줘야 하고 추가 징수도 될 수 있어요.</p></details></div>
+    <div class="faq"><details open><summary>자발적으로 퇴사해도 실업급여를 받을 수 있나요?</summary><p>원칙적으로는 받을 수 없어요. 다만 임금 체불, 통근이 어려워진 이사, 직장 내 괴롭힘 같은 정당한 사유가 있으면 받을 수 있어요.</p></details><details open><summary>실업급여는 언제까지 신청해야 하나요?</summary><p>퇴사 다음 날부터 12개월 안에 다 받아야 해서, 늦게 신청하면 받을 수 있는 날이 줄어요. 퇴사 후 바로 고용24에서 구직 신청을 하는 게 좋아요.</p></details><details open><summary>실업급여 받는 중에 아르바이트를 해도 되나요?</summary><p>할 수는 있지만 반드시 고용센터에 신고해야 해요. 신고하지 않으면 부정수급이 되어 받은 돈을 돌려줘야 하고 추가 징수도 될 수 있어요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자발적으로 퇴사해도 실업급여를 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로는 받을 수 없어요. 다만 임금 체불, 통근이 어려워진 이사, 직장 내 괴롭힘 같은 정당한 사유가 있으면 받을 수 있어요."}}, {"@type": "Question", "name": "실업급여는 언제까지 신청해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사 다음 날부터 12개월 안에 다 받아야 해서, 늦게 신청하면 받을 수 있는 날이 줄어요. 퇴사 후 바로 고용24에서 구직 신청을 하는 게 좋아요."}}, {"@type": "Question", "name": "실업급여 받는 중에 아르바이트를 해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "할 수는 있지만 반드시 고용센터에 신고해야 해요. 신고하지 않으면 부정수급이 되어 받은 돈을 돌려줘야 하고 추가 징수도 될 수 있어요."}}]}</script>
+    <p class="hint srcs">공식 기준 확인하기: <a href="https://www.ei.go.kr/" target="_blank" rel="noopener">고용보험</a> · <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a></p>
     <p class="hint">최종 업데이트: 2026-12-12</p>
   </article>
   <a class="hub-link" href="/2027/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:20px 0 4px;text-decoration:none;color:var(--ink)"><span><b style="color:var(--accent)">2027 달라지는 돈 총정리</b> · 최저임금, 4대보험, 공휴일, 나이 한눈에</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/salary/" data-k="연봉 실수령액 계산기 (2027 반영) 2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 실수령액 계산기 (2027 반영)</strong><span>2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/salary-rank/" data-k="내 연봉 상위 몇 % 계산기 국세청 통계로 내 연봉이 직장인 중 상위 몇 %, 100명 중 몇 번째인지 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>내 연봉 상위 몇 % 계산기</strong><span>국세청 통계로 내 연봉이 직장인 중 상위 몇 %, 100명 중 몇 번째인지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/raise/" data-k="연봉 인상률 계산기 인상 후 월 실수령액이 실제로 얼마나 느는지 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 인상률 계산기</strong><span>인상 후 월 실수령액이 실제로 얼마나 느는지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
@@ -341,8 +342,8 @@ r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[ar
     <p>© 2026 캘코 calqo.kr</p>
   </div>
   <div class="fcols">
-    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
-    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
   </div>
 </div></footer>
 <script>
