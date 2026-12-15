@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>월세 세액공제 계산기 · 2027 1,400만원 | 캘코</title>
+<meta name="description" content="월세 공제 한도가 2027년 월세부터 연 1,400만원으로. 월세·연봉을 넣으면 올해분과 2027년분에 실제로 돌려받는 세금을 계산해요.">
+<link rel="canonical" href="https://calqo.kr/rent-tax-credit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="월세 세액공제 계산기 · 2027 1,400만원 | 캘코">
+<meta property="og:description" content="월세 공제 한도가 2027년 월세부터 연 1,400만원으로. 월세·연봉을 넣으면 올해분과 2027년분에 실제로 돌려받는 세금을 계산해요.">
+<meta property="og:url" content="https://calqo.kr/rent-tax-credit/">
+<meta property="og:image" content="https://calqo.kr/assets/og/rent-tax-credit.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="월세 세액공제 계산기 · 2027 1,400만원 | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="월세 세액공제 계산기 · 2027 1,400만원 | 캘코">
+<meta name="twitter:description" content="월세 공제 한도가 2027년 월세부터 연 1,400만원으로. 월세·연봉을 넣으면 올해분과 2027년분에 실제로 돌려받는 세금을 계산해요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/rent-tax-credit.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax" class=on aria-current=page>절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car">자동차</a><a href="/#life">생활</a><a href="/#health">건강</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#tax">연말정산·절세</a></div>
+    <h1>월세 세액공제 계산기 (2027 1,400만원)</h1>
+    <p class="lead">월세와 연봉을 넣으면 2026년에 낸 월세(2027년 1월 연말정산)와 2027년에 낼 월세(2028년 1월 연말정산)로 세금이 얼마 줄어드는지, 내 세금 때문에 못 받는 돈은 없는지 계산해요.</p>
+    <span class="tag">2026.12.2 국회 통과 · 2027년 월세부터 1,400만원</span>
+  </header>
+  <div class="grid">
+    <form class="panel" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <div class="row2">
+        <label for="rent">월세 (월 만원)<input id="rent" type="number" inputmode="decimal" min="0" step="1" value="100"><span class="hint">관리비는 빼고 넣어요</span></label>
+        <label for="mon">1년에 낸 개월 수<input id="mon" type="number" inputmode="numeric" min="0" max="12" step="1" value="12"><span class="hint">이사 온 해면 실제로 낸 달만</span></label>
+      </div>
+      <div class="row2">
+        <label for="sal">내 연봉 (총급여, 만원)<input id="sal" type="number" inputmode="numeric" min="0" step="100" value="4000"><span class="hint">8,000만원 넘으면 대상이 아니에요</span></label>
+        <label for="dt">작년 결정세액 (선택, 만원)<input id="dt" type="number" inputmode="numeric" min="0" step="1" placeholder="비워도 돼요"><span class="hint">원천징수영수증 '결정세액' 소득세 칸. 비우면 어림해요</span></label>
+      </div>
+      <div class="row2">
+        <label for="by">출생 연도<input id="by" type="number" inputmode="numeric" min="1940" max="2012" step="1" value="1992"><span class="hint">청년 17% 판단용</span></label>
+        <label for="mil">군 복무 (개월)<input id="mil" type="number" inputmode="numeric" min="0" max="72" step="1" value="0"><span class="hint">청년 나이에서 빼 줘요 (최대 6년)</span></label>
+      </div>
+      <div class="row2">
+        <label for="who">12월 31일 기준 나는<select id="who"><option value="head" selected>무주택 세대주</option><option value="mem">세대원 (세대주가 주택 공제 안 받음)</option><option value="memx">세대원 (세대주가 주택 공제 받음)</option><option value="own">세대에 집이 있음</option></select></label>
+        <label for="house">집 크기·가격<select id="house"><option value="ok" selected>85㎡ 이하 또는 기준시가 4억원 이하</option><option value="no">둘 다 넘어요</option></select></label>
+      </div>
+      <label for="move">계약서 주소로 전입신고<select id="move"><option value="yes" selected>했어요</option><option value="no">안 했어요</option></select></label>
+      <span class="hint">예시: 월세 100만원, 연봉 4천만원, 1992년생이에요. 꾸며 낸 숫자예요.</span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>월세 공제 결과 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-tl">2027년분부터 줄어드는 세금 (1년)</span><b id="o-total"></b></div>
+      <div class="status" id="o-status"></div>
+      <p style="margin:14px 0 4px;font-weight:700">해마다 얼마나?</p>
+      <div class="lines" id="o-years"></div>
+      <p style="margin:18px 0 4px;font-weight:700">계산 과정 (2027년분)</p>
+      <div class="lines" id="o-calc"></div>
+      <p class="hint" id="o-tip" style="margin:10px 0 0"></p>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>한 줄 답: 2027년에 낸 월세부터 1,400만원</h2>
+    <p>12월 2일 국회를 통과한 세법으로 월세 세액공제 대상 금액이 <b>연 1,000만원 → 1,400만원</b>(한 달 약 116만원)으로 늘어요. 정부안은 1,200만원이었는데 국회에서 더 늘렸어요. 청년은 2027~2029년에 낸 월세에 연봉과 관계없이 <b>17%</b>를 받아요. 다만 <b>2027년 1월 1일 이후에 낸 월세</b>부터라 실제 환급은 <b>2028년 1월 연말정산</b>부터예요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>2026년에 낸 월세</th><th>2027년에 낸 월세</th></tr></thead>
+      <tbody>
+        <tr><td>연말정산</td><td>2027년 1월</td><td><b>2028년 1월</b></td></tr>
+        <tr><td>공제 대상 금액</td><td>연 1,000만원</td><td><b>연 1,400만원</b></td></tr>
+        <tr><td>총급여 5,500만원 이하</td><td>17%</td><td>17%</td></tr>
+        <tr><td>5,500만~8,000만원</td><td>15%</td><td>15% (<b>청년 17%</b>)</td></tr>
+        <tr><td>최대 공제</td><td>170만원</td><td><b>238만원</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="more-h">더 알아보기</div>
+    <details class="sec"><summary><h2>월세별로 얼마 돌려받나</h2></summary><div class="sec-b">
+    <p>1년 내내 냈을 때, 소득세에서 빼 주는 금액이에요(지방소득세 10%가 같이 줄어서 실제로는 1.1배).</p>
+    <div class="tbl"><table>
+      <thead><tr><th>월세</th><th>1년</th><th>2026년분 17%</th><th>2027년분 17%</th><th>2026년분 15%</th><th>2027년분 15%</th></tr></thead>
+      <tbody><tr><td>월 50만원</td><td>600만원</td><td>102만원</td><td><b>102만원</b></td><td>90만원</td><td>90만원</td></tr><tr><td>월 70만원</td><td>840만원</td><td>142만8,000원</td><td><b>142만8,000원</b></td><td>126만원</td><td>126만원</td></tr><tr><td>월 83만원</td><td>996만원</td><td>169만3,200원</td><td><b>169만3,200원</b></td><td>149만4,000원</td><td>149만4,000원</td></tr><tr><td>월 100만원</td><td>1,200만원</td><td>170만원</td><td><b>204만원</b></td><td>150만원</td><td>180만원</td></tr><tr><td>월 117만원</td><td>1,404만원</td><td>170만원</td><td><b>238만원</b></td><td>150만원</td><td>210만원</td></tr><tr><td>월 130만원</td><td>1,560만원</td><td>170만원</td><td><b>238만원</b></td><td>150만원</td><td>210만원</td></tr><tr><td>월 150만원</td><td>1,800만원</td><td>170만원</td><td><b>238만원</b></td><td>150만원</td><td>210만원</td></tr></tbody>
+    </table></div>
+    <p class="hint">월세가 월 83만원(연 1,000만원) 이하면 한도가 늘어도 받는 돈이 똑같아요. 늘어난 한도는 월 84만원 넘게 내는 집부터 의미가 있어요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>현실 체크: 내 세금보다 많이는 못 받아요</h2></summary><div class="sec-b">
+    <p>세액공제는 낼 소득세(결정세액)를 깎아 주는 거라, 세금이 적으면 공제 계산액을 다 못 써요. 아래는 다른 공제가 하나도 없다고 쳤을 때의 결정세액 어림값이에요. 카드·보험·의료비·자녀 공제를 받으면 이보다 더 적어요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>연봉</th><th>결정세액 (어림)</th><th>월세 100만원 공제 계산액</th><th>실제로 받는 돈</th><th>청년(17%)이면</th></tr></thead>
+      <tbody><tr><td>2,400만원</td><td>약 31만원</td><td>204만원 (17%)</td><td><b>31만원</b></td><td>31만원</td></tr><tr><td>3,000만원</td><td>약 52만원</td><td>204만원 (17%)</td><td><b>52만원</b></td><td>52만원</td></tr><tr><td>3,500만원</td><td>약 99만원</td><td>204만원 (17%)</td><td><b>99만원</b></td><td>99만원</td></tr><tr><td>4,000만원</td><td>약 160만원</td><td>204만원 (17%)</td><td><b>160만원</b></td><td>160만원</td></tr><tr><td>4,500만원</td><td>약 220만원</td><td>204만원 (17%)</td><td><b>204만원</b></td><td>204만원</td></tr><tr><td>5,000만원</td><td>약 284만원</td><td>204만원 (17%)</td><td><b>204만원</b></td><td>204만원</td></tr><tr><td>5,500만원</td><td>약 349만원</td><td>204만원 (17%)</td><td><b>204만원</b></td><td>204만원</td></tr><tr><td>6,000만원</td><td>약 413만원</td><td>180만원 (15%)</td><td><b>180만원</b></td><td>204만원</td></tr><tr><td>7,000만원</td><td>약 542만원</td><td>180만원 (15%)</td><td><b>180만원</b></td><td>204만원</td></tr><tr><td>8,000만원</td><td>약 755만원</td><td>180만원 (15%)</td><td><b>180만원</b></td><td>204만원</td></tr></tbody>
+    </table></div>
+    <p class="hint">2027년분, 월세 월 100만원(연 1,200만원) 기준. 연 1,400만원×17%=238만원을 다 받으려면 대략 연봉 4,650만원 이상이어야 해요.</p>
+    </div></details>
+    <details class="sec"><summary><h2>누가 이득이고, 누가 그대로일까</h2></summary><div class="sec-b">
+    <ul>
+      <li><b>이득 — 월세 월 84만원 넘게 내는 연봉 5천~8천 직장인:</b> 서울 아파트 평균 월세가 140만원대라, 아파트 월세 사는 맞벌이·직장인이 가장 크게 늘어요. 월 117만원 이상이면 한 해 60만~68만원(지방소득세 포함 66만~75만원) 더 받아요.</li>
+      <li><b>이득 — 연봉 5,500만원 넘는 청년:</b> 15%가 17%로 올라요. 연 1,400만원이면 28만원 더.</li>
+      <li><b>그대로 — 월세 월 83만원 이하:</b> 원래도 1,000만원 안이라 한도 확대와 상관없어요. 지금 월세 공제 받는 사람 대부분(약 98%)이 여기예요.</li>
+      <li><b>못 받는 돈이 생기는 사람 — 연봉 3,500만원 이하:</b> 낼 세금 자체가 100만원 안팎이라, 월세를 많이 내도 그 이상은 못 돌려받아요. 남는 공제는 다음 해로 넘어가지도 않아요.</li>
+      <li><b>대상이 아닌 사람 — 연봉 8,000만원 초과, 세대에 집이 있는 경우, 전입신고 안 한 경우:</b> 공제를 아예 못 받아요.</li>
+      <li><b>집주인 눈치 보는 사람:</b> 월세 공제는 집주인 동의가 필요 없고, 받아도 집주인에게 알림이 가지 않아요. 계약서와 이체 내역만 있으면 돼요.</li>
+    </ul>
+    </div></details>
+    <details class="sec"><summary><h2>월세 공제 받기 전에 확인할 것</h2></summary><div class="sec-b">
+    <ol>
+      <li><b>무주택</b> — 12월 31일 기준 세대 전체에 집이 없어야 해요.</li>
+      <li><b>세대주</b> — 세대원이면 세대주가 주택 관련 공제를 안 받을 때만.</li>
+      <li><b>연봉</b> — 총급여 8,000만원 이하(종합소득금액 7,000만원 이하).</li>
+      <li><b>집</b> — 85㎡ 이하 또는 기준시가 4억원 이하. 오피스텔·고시원도 돼요.</li>
+      <li><b>전입신고</b> — 계약서 주소와 주민등록 주소가 같아야 해요.</li>
+      <li><b>서류</b> — 계약서 사본과 계좌이체 내역. 간소화에 안 나오니 회사에 직접 내요.</li>
+    </ol>
+    <p class="hint">출처: 2026.12.2 국회 본회의 통과 조세특례제한법 개정(공제 대상 1,400만원, 2027.1.1 이후 지급분부터, 세무 정리글 기준), 재정경제부 2026년 세제개편안(청년 17%·2029.12.31까지, 청년 범위는 시행령), 파이낸셜뉴스 2026.9.11(월세 세액공제자 97.95%가 연 1,000만원 이하). 결정세액은 근로소득공제·본인 기본공제·4대보험만 뺀 캘코 단순 추정이에요. 정확한 금액은 원천징수영수증·홈택스에서 확인하세요.</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details><summary>1,400만원 한도는 내년 1월 연말정산부터 적용돼요?</summary><p>아니요. &lt;b&gt;2027년 1월 1일 이후에 낸 월세&lt;/b&gt;부터예요. 내년 1월 연말정산(2026년에 낸 월세)은 예전처럼 연 1,000만원까지, 늘어난 한도는 &lt;b&gt;2028년 1월 연말정산&lt;/b&gt;에서 처음 받아요. 같은 집에 살아도 12월분까지는 옛 한도, 1월분부터 새 한도예요.</p></details><details><summary>월세 100만원이면 얼마 돌려받아요?</summary><p>1년 1,200만원이라 2026년분은 1,000만원까지만 공제 대상이고, 2027년분부터는 1,200만원 전부가 들어가요. 총급여 5,500만원 이하(또는 청년)면 17%라 &lt;b&gt;2026년분 170만원 → 2027년분 204만원&lt;/b&gt;이에요. 다만 이건 소득세에서 빼 주는 금액이라, 내가 낼 소득세(결정세액)가 이보다 적으면 그만큼만 받아요.</p></details><details><summary>연봉이 낮으면 덜 받는다는 게 무슨 말이에요?</summary><p>세액공제는 낼 세금을 깎아 주는 거라 0원 밑으로는 안 내려가요. 다른 공제가 없다고 쳐도 연봉 3천만원의 결정세액은 약 52만원, 3,500만원은 약 99만원이에요. 월세를 아무리 많이 내도 이 이상은 못 돌려받아요. 1,400만원×17%=238만원을 다 받으려면 대략 연봉 4,650만원 이상이어야 해요.</p></details><details><summary>청년 17%는 누구에게 적용돼요?</summary><p>2027~2029년에 낸 월세에 대해, 청년 근로자는 총급여가 5,500만원을 넘어도(8,000만원 이하) 17%를 받아요. 청년 범위는 시행령으로 정하는데, 정부안은 만 15~34세이고 군 복무 기간(최대 6년)은 나이에서 빼 줘요. 시행령이 나오면 이 계산기도 고칠게요.</p></details><details><summary>세대원이어도 받을 수 있어요?</summary><p>세대주가 주택 관련 공제(월세·청약·전세대출 원리금 등)를 받지 않으면 세대원도 받을 수 있어요. 계약서는 본인이나 기본공제 대상 배우자 이름이어야 하고, 계약서 주소로 전입신고가 돼 있어야 해요. 집은 국민주택규모(85㎡) 이하이거나 기준시가 4억원 이하여야 하고, 오피스텔·고시원도 돼요.</p></details><details><summary>간소화 자료에 월세가 안 보여요</summary><p>월세는 홈택스 간소화에 자동으로 안 나오는 경우가 많아요. 임대차계약서 사본과 계좌이체 내역을 회사에 직접 내야 해요. 지난 5년 안에 놓친 월세 공제는 경정청구로 돌려받을 수 있어요. 집주인 동의는 필요 없어요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1,400만원 한도는 내년 1월 연말정산부터 적용돼요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. <b>2027년 1월 1일 이후에 낸 월세</b>부터예요. 내년 1월 연말정산(2026년에 낸 월세)은 예전처럼 연 1,000만원까지, 늘어난 한도는 <b>2028년 1월 연말정산</b>에서 처음 받아요. 같은 집에 살아도 12월분까지는 옛 한도, 1월분부터 새 한도예요."}}, {"@type": "Question", "name": "월세 100만원이면 얼마 돌려받아요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 1,200만원이라 2026년분은 1,000만원까지만 공제 대상이고, 2027년분부터는 1,200만원 전부가 들어가요. 총급여 5,500만원 이하(또는 청년)면 17%라 <b>2026년분 170만원 → 2027년분 204만원</b>이에요. 다만 이건 소득세에서 빼 주는 금액이라, 내가 낼 소득세(결정세액)가 이보다 적으면 그만큼만 받아요."}}, {"@type": "Question", "name": "연봉이 낮으면 덜 받는다는 게 무슨 말이에요?", "acceptedAnswer": {"@type": "Answer", "text": "세액공제는 낼 세금을 깎아 주는 거라 0원 밑으로는 안 내려가요. 다른 공제가 없다고 쳐도 연봉 3천만원의 결정세액은 약 52만원, 3,500만원은 약 99만원이에요. 월세를 아무리 많이 내도 이 이상은 못 돌려받아요. 1,400만원×17%=238만원을 다 받으려면 대략 연봉 4,650만원 이상이어야 해요."}}, {"@type": "Question", "name": "청년 17%는 누구에게 적용돼요?", "acceptedAnswer": {"@type": "Answer", "text": "2027~2029년에 낸 월세에 대해, 청년 근로자는 총급여가 5,500만원을 넘어도(8,000만원 이하) 17%를 받아요. 청년 범위는 시행령으로 정하는데, 정부안은 만 15~34세이고 군 복무 기간(최대 6년)은 나이에서 빼 줘요. 시행령이 나오면 이 계산기도 고칠게요."}}, {"@type": "Question", "name": "세대원이어도 받을 수 있어요?", "acceptedAnswer": {"@type": "Answer", "text": "세대주가 주택 관련 공제(월세·청약·전세대출 원리금 등)를 받지 않으면 세대원도 받을 수 있어요. 계약서는 본인이나 기본공제 대상 배우자 이름이어야 하고, 계약서 주소로 전입신고가 돼 있어야 해요. 집은 국민주택규모(85㎡) 이하이거나 기준시가 4억원 이하여야 하고, 오피스텔·고시원도 돼요."}}, {"@type": "Question", "name": "간소화 자료에 월세가 안 보여요", "acceptedAnswer": {"@type": "Answer", "text": "월세는 홈택스 간소화에 자동으로 안 나오는 경우가 많아요. 임대차계약서 사본과 계좌이체 내역을 회사에 직접 내야 해요. 지난 5년 안에 놓친 월세 공제는 경정청구로 돌려받을 수 있어요. 집주인 동의는 필요 없어요."}}]}</script>
+    <p class="hint">최종 업데이트: 2026-12-15</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/year-end-tax/" data-k="연말정산 환급 계산기 2026년 귀속 기준 예상 환급액·추가 납부액 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>연말정산 환급 계산기</strong><span>2026년 귀속 기준 예상 환급액·추가 납부액 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/rent-conversion/" data-k="전월세 전환 계산기 전세↔월세 바꿀 때 적정 금액 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>전월세 전환 계산기</strong><span>전세↔월세 바꿀 때 적정 금액 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/parents-deduction/" data-k="부모님 기본공제 소득 계산기 (2027 300만원) 국민연금·알바·프리랜서 소득 있는 부모님, 올해와 2027년부터 공제 되는지·세금 얼마 줄어드는지 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>부모님 기본공제 소득 계산기 (2027 300만원)</strong><span>국민연금·알바·프리랜서 소득 있는 부모님, 올해와 2027년부터 공제 되는지·세금 얼마 줄어드는지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+function wageInc(x){let d;if(x<=500)d=x*.7;else if(x<=1500)d=350+(x-500)*.4;else if(x<=4500)d=750+(x-1500)*.15;else if(x<=10000)d=1200+(x-4500)*.05;else d=1475+(x-10000)*.02;return Math.max(0,x-Math.min(d,2000))}
+function estTax(s){const b=Math.max(0,wageInc(s)-150-s*.09);let t=0;for(const [l,r,k] of [[1400,6,0],[5000,15,126],[8800,24,576],[15000,35,1544],[30000,38,1994],[50000,40,2594],[100000,42,3594],[1e12,45,6594]]){if(b<=l){t=b*r/100-k;break}}
+  const c=t<=130?t*.55:71.5+(t-130)*.3;let L;if(s<=3300)L=74;else if(s<=7000)L=Math.max(66,74-(s-3300)*.008);else if(s<=12000)L=Math.max(50,66-(s-7000)*.5);else L=Math.max(20,50-(s-12000)*.5);return Math.max(0,t-Math.min(c,L))}
+const mw=v=>won(Math.round(v*10000));
+function calc(){
+  const rent=Math.max(0,+$('rent').value||0), mon=Math.min(12,Math.max(0,+$('mon').value||0)), sal=Math.max(0,+$('sal').value||0);
+  const dtIn=$('dt').value.trim(), by=+$('by').value||1992, mil=Math.min(72,Math.max(0,+$('mil').value||0));
+  const who=$('who').value, house=$('house').value, move=$('move').value;
+  const paid=rent*mon, tax=dtIn!==''?Math.max(0,+dtIn||0):estTax(sal);
+  const sm=t=>'<small style="display:block;color:var(--ink3,#6b7280);font-weight:400">'+t+'</small>';
+  const ln=(a,b,c)=>'<div class="line"><span>'+a+(c?sm(c):'')+'</span><b>'+b+'</b></div>';
+  const why=[];
+  if(sal>8000)why.push('총급여 8,000만원 초과');
+  if(who==='memx')why.push('세대주가 주택 공제를 받음');
+  if(who==='own')why.push('세대에 집이 있음');
+  if(house==='no')why.push('85㎡·기준시가 4억원 둘 다 넘음');
+  if(move==='no')why.push('전입신고 안 함');
+  const ok=why.length===0;
+  const age=y=>y-by-Math.floor(mil/12);
+  const youth=y=>y>=2027&&y<=2029&&age(y)>=15&&age(y)<=34;
+  const R=[[2026,1000,'2027년 1월 연말정산'],[2027,1400,'2028년 1월 연말정산']].map(([y,lim,when])=>{
+    const base=Math.min(paid,lim), yo=youth(y), rate=(sal<=5500||yo)?17:15, cr=ok?base*rate/100:0, use=Math.min(cr,tax);
+    return {y,lim,when,base,yo,rate,cr,use,lost:cr-use,save:use*1.1};
+  });
+  const [a,b]=R;
+  $('o-sub').textContent='1년 월세 '+mw(paid)+(dtIn!==''?' · 결정세액 '+mw(tax):' · 결정세액 어림 '+mw(tax));
+  $('o-total').textContent=won(Math.round(b.save*10000));
+  let st;
+  if(!ok)st='공제 대상이 아니에요: '+why.join(', ')+'. 조건을 맞추면 다시 계산해 보세요.';
+  else if(paid===0)st='월세를 넣어 주세요.';
+  else{
+    st='2026년에 낸 월세로 '+won(Math.round(a.save*10000))+', 2027년에 낸 월세부터는 '+won(Math.round(b.save*10000))+'(지방소득세 포함) 세금이 줄어요.';
+    const up=b.save-a.save;
+    if(up>0.05)st+=' 1년에 '+won(Math.round(up*10000))+' 더 받아요.';
+    else if(paid<=1000)st+=' 1년 월세가 1,000만원 이하라 한도가 늘어도 받는 돈은 같아요.';
+    else st+=' 내 세금이 적어서 한도가 늘어도 받는 돈은 같아요.';
+    if(b.lost>0.5)st+=' 내 결정세액이 '+mw(tax)+'이라 공제 계산액 '+mw(b.cr)+' 중 '+mw(b.lost)+'은 못 받아요.';
+    if(b.yo&&sal>5500)st+=' 청년이라 2027~2029년분은 17%예요.';
+  }
+  $('o-status').textContent=st;
+  $('o-years').innerHTML=R.map(o=>ln(o.y+'년에 낸 월세 (한도 '+o.lim.toLocaleString('ko-KR')+'만원)',ok?won(Math.round(o.save*10000)):'0원',o.when+' · '+o.rate+'%'+(o.yo?' (청년)':'')+(o.lost>0.5?' · 세금이 적어 '+mw(o.lost)+' 못 받음':''))).join('');
+  let h='';
+  h+=ln('1년 낸 월세',mw(paid),rent+'만원 × '+mon+'개월');
+  h+=ln('공제 대상 금액',mw(b.base),paid>1400?'연 1,400만원 한도에 걸림':'한도 1,400만원 안');
+  h+=ln('공제율',b.rate+'%',sal<=5500?'총급여 5,500만원 이하':(b.yo?'청년 (만 '+age(2027)+'세 기준, 시행령 확정 전)':'총급여 5,500만원 초과'));
+  h+=ln('공제 계산액',mw(b.cr));
+  h+=ln('내 결정세액'+(dtIn!==''?'':' (어림)'),mw(tax),dtIn!==''?'입력한 값':'다른 공제가 없다고 친 최대치예요. 카드·보험 공제를 받으면 더 적어요');
+  h+=ln('<b>실제 줄어드는 세금</b>','<b>'+won(Math.round(b.save*10000))+'</b>','소득세 '+mw(b.use)+' + 지방소득세 10%');
+  $('o-calc').innerHTML=h;
+  $('o-tip').textContent='월세는 간소화 자료에 잘 안 나와요. 계약서 사본과 이체 내역을 회사에 직접 내세요. 지난 5년 놓친 월세는 경정청구로 돌려받을 수 있어요.';
+}
+['rent','mon','sal','dt','by','mil','who','house','move'].forEach(id=>{$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('reset').addEventListener('click',()=>{$('rent').value=100;$('mon').value=12;$('sal').value=4000;$('dt').value='';$('by').value=1992;$('mil').value=0;$('who').value='head';$('house').value='ok';$('move').value='yes';calc()});
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(location.search);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{history.replaceState(null,'',url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||document.getElementById('ks')||document.getElementById('copy'))return;
+const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
+const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
+row.insertBefore(b,row.firstChild);
+// v59: 카카오 공유 SDK — 결과 숫자 제목·미리보기 이미지·'결과 보기' 버튼이 있는 카드로 보내요. SDK가 안 되면 예전 방식(공유 창·문구 복사)
+const KEY='f7f7f69141f9b1b7929ec2a96611e8b6';
+const kready=()=>{try{return!!(window.Kakao&&Kakao.isInitialized()&&Kakao.Share)}catch(_){return false}};
+(function(){if(window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}return}
+  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  sc.integrity='sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka';sc.crossOrigin='anonymous';sc.async=true;
+  sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}};document.head.appendChild(sc)})();
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
+function data(){const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const tot=[...slip.querySelectorAll('.total')].filter(vis).map(t=>[txt(t.querySelector('span')),txt(t.querySelector('b'))]);
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4).map(x=>{const a=x.children[0],v=x.querySelector('b');return a&&v?[txt(a),txt(v)]:null}).filter(Boolean);
+  return{h,mode:s?txt(s):'',tot,st:st?txt(st):'',ln}}
+function plain(d,u){const NL=String.fromCharCode(10),L=['[캘코 '+d.h+']'+(d.mode?' '+d.mode:'')];
+  d.tot.forEach(([a,v])=>L.push(a+': '+v));if(d.st)L.push(d.st);if(d.ln.length){L.push('');d.ln.forEach(([a,v])=>L.push('- '+a+': '+v))}
+  return L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u}
+const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',6000)};
+async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
+function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
+  const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
+  const desc=cut(d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:d.h),48);
+  const link={mobileWebUrl:u,webUrl:u};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
+    buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
+b.addEventListener('click',async()=>{const u=url();try{history.replaceState(null,'',u)}catch(_){}
+  const d=data(),m=plain(d,u);
+  if(kready()){try{card(d,u);
+      if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';
+        const c=msg.querySelector('button');c.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';c.addEventListener('click',()=>copy(m))}
+      return}catch(e){console.error(e)}}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+  copy(m)});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/#health">생활 건강</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
+</body>
+</html>
