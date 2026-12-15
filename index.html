@@ -99,7 +99,26 @@ body.searching .pc{display:none}
 .dgh-c>small{margin-top:14px}.dgh-c b{font-size:17px}
 .dgh-c em{position:static;transform:none;margin:6px 0 14px;justify-self:start;padding:5px 14px;font-size:13px}}
 @media (prefers-color-scheme:dark){.pc{box-shadow:0 18px 44px rgba(0,0,0,.4)}.pc-go{color:#fff}}
-</style></head>
+</style><style>
+.ch-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ch-c{position:relative;display:grid;grid-template-columns:1fr 58px;gap:2px 10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px 14px 14px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.ch-c:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.ch-c .chip{grid-column:1;justify-self:start;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.ch-c img{grid-column:2;grid-row:1/span 4;align-self:end;justify-self:center;height:66px;width:auto}
+.ch-c strong{grid-column:1;font-size:17px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.ch-c>span.q{grid-column:1;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+.ch-c small{grid-column:1;margin-top:6px;font-size:12.5px;color:var(--ink-3);line-height:1.45}
+.ch-h{margin:22px 0 6px}
+.ch-h .ch-g{grid-template-columns:repeat(2,1fr)}
+@media (max-width:720px){.ch-h .ch-g{grid-template-columns:1fr;gap:10px}}
+.ch-h .dgh-t a{color:var(--accent);font-weight:700;text-decoration:none;font-size:13.5px}
+.ch-cast{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
+.ch-cast div{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;flex:1;min-width:220px}
+.ch-cast img{height:60px;width:auto}
+.ch-cast p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.ch-cast b{display:block;color:var(--ink);font-size:14.5px}
+</style>
+</head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
@@ -162,6 +181,10 @@ body.searching .gtabs{display:none}
   <section class="dgh" aria-labelledby="dgh-h">
     <div class="dgh-t"><h2 id="dgh-h">1분 진단</h2><span>버튼만 누르면 내 경우 할 일까지</span></div>
     <div class="dgh-g"><a class="dgh-c" href="/year-end-check/" style="--k:var(--c-tax)"><span class="art"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M30 8h46v70l-7.7-6-7.6 6-7.7-6-7.6 6-7.7-6-7.7 6z" fill="#fff" stroke="#ffc9a3" stroke-width="2"/><path d="M40 24h26M40 35h26M40 46h15" stroke="#e3b795" stroke-width="4" stroke-linecap="round"/><circle cx="84" cy="56" r="20" fill="#ffb02e"/><circle cx="84" cy="56" r="14.5" fill="#ffd166"/><path d="M76 50l4 13 4-11 4 11 4-13M75 56h18" fill="none" stroke="#a85b00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 26V10m-7 7l7-7 7 7" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>연말정산 · 질문 8개</small><b>올해 얼마 돌려받을까?</b><span>예상 환급액과 12월 31일 전에 할 일</span><em>시작</em></a><a class="dgh-c" href="/home-check/" style="--k:var(--c-home)"><span class="art"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 80h100" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/><rect x="72" y="22" width="28" height="58" rx="3" fill="#c4b5fd"/><path d="M79 33h5M89 33h5M79 45h5M89 45h5M79 57h5M89 57h5" stroke="#fff" stroke-width="5"/><rect x="26" y="42" width="44" height="38" rx="2" fill="#fff"/><path d="M19 45l29-26 29 26" fill="#7c3aed" stroke="#7c3aed" stroke-width="5" stroke-linejoin="round"/><rect x="42" y="57" width="13" height="23" rx="2" fill="#ffb02e"/><circle cx="51.500" cy="69" r="1.600" fill="#7a4300"/></svg></span><small>내 집 마련 · 질문 8개</small><b>얼마짜리 집까지 살 수 있을까?</b><span>대출 후보·청약 가점·먼저 할 일</span><em>시작</em></a><a class="dgh-c" href="/quit-check/" style="--k:var(--c-pay)"><span class="art"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M44 12l14 12M70 10L64 24" stroke="#34d399" stroke-width="5" stroke-linecap="round"/><path d="M60 40c-2-18 5-26 18-27-1 14-6 22-18 27z" fill="#10b981"/><rect x="32" y="26" width="17" height="24" rx="2" fill="#fff" stroke="#bcd3ff" stroke-width="2"/><path d="M24 40h72l-6 40H30z" fill="#d99a5b"/><path d="M20 36h80v11H20z" fill="#eab676"/><rect x="50" y="56" width="20" height="8" rx="4" fill="#9a6531"/><circle cx="94" cy="66" r="15" fill="#ffd166" stroke="#ffb02e" stroke-width="4"/><path d="M88 62l3 9 3-8 3 8 3-9" fill="none" stroke="#a85b00" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span><small>퇴사·이직 · 질문 7개</small><b>나갈 때 얼마 받을까?</b><span>퇴직금·연차수당·실업급여, 며칠 더 다니면 더 받는 돈</span><em>시작</em></a></div>
+  </section>
+  <section class="ch-h" aria-labelledby="ch-hh">
+    <div class="dgh-t"><h2 id="ch-hh">선택 판독기</h2><a href="/choice/">이거 나만 손해일까? 12개 전체 →</a></div>
+    <div class="ch-g"><a class="ch-c" href="/home-vs-delivery/"><span class="chip">생활</span><img src="/assets/char/capybara-happy.png" alt="" width="55" height="66" loading="lazy" decoding="async"><strong>집밥 vs 배달</strong><span class="q">요리 시간까지 내 시급으로 치면 누가 이득?</span><small>김치찌개 2명: 배달 2만3천원 vs 집밥 7,860원, 월 8번 바꾸면 1년 145만원</small></a><a class="ch-c" href="/quit-timing/"><span class="chip">퇴사</span><img src="/assets/char/hamster-shock.png" alt="" width="55" height="66" loading="lazy" decoding="async"><strong>12월 퇴사 vs 1월 퇴사</strong><span class="q">며칠 더 다니면 얼마 더 받을까?</span><small>예시: 12월 31일 대신 1월 15일에 나가면 777.7만원 더</small></a><a class="ch-c" href="/buy-or-wait/"><span class="chip">부동산</span><img src="/assets/char/capybara-normal.png" alt="" width="55" height="66" loading="lazy" decoding="async"><strong>집, 지금 살까 vs 기다릴까</strong><span class="q">집값이 몇 % 넘게 올라야 지금 사는 게 이득?</span><small>9억원 집, 1년 기다리면 본전선 +2.1%</small></a><a class="ch-c" href="/go-home/"><span class="chip">교통</span><img src="/assets/char/hamster-happy.png" alt="" width="55" height="66" loading="lazy" decoding="async"><strong>택시 vs 대리 vs 심야버스</strong><span class="q">술 마신 날, 집까지 가장 싼 방법은?</span><small>15km 심야: 택시가 대리보다 7,319원 싸요</small></a></div>
   </section>
   <section class="situ" id="situ" aria-labelledby="situ-h">
     <h2 id="situ-h">내 상황으로 시작하기</h2>

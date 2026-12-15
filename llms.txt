@@ -8,6 +8,7 @@
 - [연말정산 간소화 PDF 자동 진단](https://calqo.kr/year-end-pdf/)
 - [내 집 마련 진단](https://calqo.kr/home-check/)
 - [퇴사·이직 전 돈 체크](https://calqo.kr/quit-check/)
+- [선택 판독기](https://calqo.kr/choice/): 집밥 vs 배달, 12월 vs 1월 퇴사, 집 지금 vs 기다리기 등 둘 중 뭐가 이득인지 판정하는 계산기 12개 모음
 
 ## 연봉별 실수령액 (2027년 1월 월급 기준, 식대 비과세 월 20만원·부양가족 1명)
 

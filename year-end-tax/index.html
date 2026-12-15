@@ -328,6 +328,8 @@ const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='h
 const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
 let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+// v92: 캐릭터 그림(카부장 판정·볼빵이 꼬리) — 그릴 때 불러와요
+const CQI={},cqImg=src=>CQI[src]||(CQI[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
 function collect(){
   const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
   const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
@@ -336,7 +338,9 @@ function collect(){
   slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
   slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
     d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
-  d.lines=d.lines.slice(0,12);return d}
+  d.lines=d.lines.slice(0,12);
+  const sy=slip.querySelector('.cq-say');if(sy&&!sy.hidden&&vis(sy)){const im=sy.querySelector('img');d.say={name:txt(sy.querySelector('.cq-n')),text:txt(sy.querySelector('.cq-t')),src:im?im.getAttribute('src'):''}}
+  return d}
 function render(d){
   const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
   const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
@@ -365,9 +369,14 @@ function render(d){
       let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
       let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
       y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    if(d.say&&d.say.text){y+=28;const ah=150,aw=d.say.img?Math.round(d.say.img.width*ah/d.say.img.height):0,bx=L+(aw?aw+22:0),bw=R-bx;
+      const tl=wrap(d.say.text,fnt(700,32),bw-56),bh=Math.max(ah,24+38+tl.length*46+24);
+      if(draw){rr(bx,y,bw,bh,28,'#fff4d6');if(aw){x.beginPath();x.moveTo(bx+2,y+bh-64);x.lineTo(bx-20,y+bh-40);x.lineTo(bx+2,y+bh-30);x.closePath();x.fillStyle='#fff4d6';x.fill();x.drawImage(d.say.img,L,y+bh-ah,aw,ah)}}
+      T(d.say.name,fnt(800,26),'#a15c00',bx+28,y+24);let yy=y+62;tl.forEach(l=>{T(l,fnt(700,32),C.ink,bx+28,yy);yy+=46});y+=bh+4}
     y+=40;d._h=y-cy;y+=40;
     // 꼬리
     const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    if(draw&&d.foot){const fh=150,fw=Math.round(d.foot.width*fh/d.foot.height);x.drawImage(d.foot,W-P-20-fw,fy+128-fh,fw,fh)}
     T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
     y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
   const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
@@ -383,6 +392,7 @@ function modal(c,file){
   document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
 ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
   const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  d.foot=await cqImg('/assets/char/hamster-happy.png');if(d.say&&d.say.src)d.say.img=await cqImg(d.say.src);
   const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
     const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
   catch(e){ib.disabled=false;console.error(e)}});
