@@ -47,6 +47,7 @@
   <div class="grid">
     <form class="panel" onsubmit="return false">
       <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <p class="hint" style="margin:2px 0 12px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;color:var(--ink-2)">🏠 우리 집 공시가격은 <a href="https://www.realtyprice.kr/" target="_blank" rel="noopener">부동산 공시가격 알리미</a>에서 주소로 찾을 수 있어요. 공시가격은 실제 거래가보다 낮은 게 보통이에요.</p>
       <label for="price">공시가격 (만원)<input id="price" data-warn="1000000" type="number" inputmode="decimal" min="0" step="1" value="50000"><span class="hint">부동산 공시가격 알리미에서 동·호수로 조회</span></label>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="one" type="checkbox" style="width:auto" checked> 1세대 1주택이에요 (세대원 전체가 이 집 한 채만 가지고 있어요)</label>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="city" type="checkbox" style="width:auto" checked> 도시지역에 있어요 (대부분의 아파트·도심 주택)</label>
