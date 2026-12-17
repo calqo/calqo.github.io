@@ -187,7 +187,7 @@ function calc(){
   {const[an,av,md,ks]=AG[$('age').value]||AG.a40,mo=g/12,ap=ageP(ks,mo),ok=G>0,last=ks[ks.length-1][1];
     $('o-agebox').hidden=!ok;$('o-agen').textContent='만 '+an+' 직장인 중';$('o-agep').textContent=ap===null?'상위 '+last.toFixed(1)+'% 안':'상위 '+ap.toFixed(1)+'%';
     $('o-aget').textContent=`이 나이대 평균은 월 ${av}만원이지만, 딱 가운데는 월 ${md}만원이에요. `+(mo>=Math.max(md,av)?'평균과 가운데를 모두 넘었어요.':mo>=md?'평균보다는 적어도 또래 절반보다 많이 받고 있어요.':`가운데까지 세전 월 ${man(Math.max(0,md-mo)*1e4)} 남았어요.`);
-    $('o-amn').textContent=`${an} 중위 월 ${md}만원과`;$('o-aan').textContent=`${an} 평균 월 ${av}만원과`;$('o-am').textContent=ok?sgn((mo-md)*1e4):'-';$('o-aa').textContent=ok?sgn((mo-av)*1e4):'-';
+    $('o-amn').textContent=`${an} 중위 월 ${md}만원과`;$('o-aan').textContent=`${an} 평균 월 ${av}만원과`;if(ok)st.textContent+=` 만 ${an} 또래 중에서는 ${$('o-agep').textContent}예요.`;$('o-am').textContent=ok?sgn((mo-md)*1e4):'-';$('o-aa').textContent=ok?sgn((mo-av)*1e4):'-';
     document.querySelectorAll('#t-age tr').forEach(r=>r.style.cssText=r.dataset.a===$('age').value?'font-weight:700;color:var(--accent);background:var(--accent-soft)':'');}
   const goal=[50,40,30,20,10,5,3,1,.1].find(t=>t<p-1e-9);
   if(goal&&G>0){$('o-rn').hidden=false;$('o-nextl').innerHTML=`상위 ${goal}%까지<em>연봉(총급여) 약 ${man(Math.ceil(salP(goal)/10)*10*1e4)}부터</em>`;$('o-next').textContent='연 +'+man(Math.max(0,Math.ceil(salP(goal)/10)*10-g)*1e4);}
