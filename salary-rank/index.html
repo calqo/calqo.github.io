@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>내 연봉 상위 몇 % 계산기 · 국세청 통계 | 캘코</title>
-<meta name="description" content="연봉이나 월 실수령액으로 직장인 2,107만 명 중 상위 몇 %인지 계산해요. 상위 10%·1% 연봉 문턱도 볼 수 있어요.">
+<title>내 연봉 상위 몇 % 계산기 · 나이대별 중위 연봉 | 캘코</title>
+<meta name="description" content="내 연봉이 직장인 2,107만 명 중 상위 몇 %인지, 같은 나이대에서는 몇 %인지 계산해요. 20대~60대 나이대별 중위·평균 월급 표도 볼 수 있어요.">
 <link rel="canonical" href="https://calqo.kr/salary-rank/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="캘코 calqo">
-<meta property="og:title" content="내 연봉 상위 몇 % 계산기 · 국세청 통계 | 캘코">
-<meta property="og:description" content="연봉이나 월 실수령액으로 직장인 2,107만 명 중 상위 몇 %인지 계산해요. 상위 10%·1% 연봉 문턱도 볼 수 있어요.">
+<meta property="og:title" content="내 연봉 상위 몇 % 계산기 · 나이대별 중위 연봉 | 캘코">
+<meta property="og:description" content="내 연봉이 직장인 2,107만 명 중 상위 몇 %인지, 같은 나이대에서는 몇 %인지 계산해요. 20대~60대 나이대별 중위·평균 월급 표도 볼 수 있어요.">
 <meta property="og:url" content="https://calqo.kr/salary-rank/">
 <meta property="og:image" content="https://calqo.kr/assets/og/salary-rank.png?v=29">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="내 연봉 상위 몇 % 계산기 · 국세청 통계 | 캘코">
+<meta property="og:image:alt" content="내 연봉 상위 몇 % 계산기 · 나이대별 중위 연봉 | 캘코">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 연봉 상위 몇 % 계산기 · 국세청 통계 | 캘코">
-<meta name="twitter:description" content="연봉이나 월 실수령액으로 직장인 2,107만 명 중 상위 몇 %인지 계산해요. 상위 10%·1% 연봉 문턱도 볼 수 있어요.">
+<meta name="twitter:title" content="내 연봉 상위 몇 % 계산기 · 나이대별 중위 연봉 | 캘코">
+<meta name="twitter:description" content="내 연봉이 직장인 2,107만 명 중 상위 몇 %인지, 같은 나이대에서는 몇 %인지 계산해요. 20대~60대 나이대별 중위·평균 월급 표도 볼 수 있어요.">
 <meta name="twitter:image" content="https://calqo.kr/assets/og/salary-rank.png?v=29">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
@@ -41,7 +41,7 @@
   <header>
     <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#pay">급여·근로</a></div>
     <h1>내 연봉 상위 몇 % 계산기</h1>
-    <p class="lead">연봉이나 월 실수령액을 넣으면 국세청 연말정산 통계(직장인 2,107만 명)로 내가 상위 몇 %인지, 100명 중 몇 번째인지 계산해요. 연봉 구간별 상위 %와 상위 10%·1% 연봉 문턱도 한눈에 볼 수 있어요.</p>
+    <p class="lead">연봉이나 월 실수령액을 넣으면 국세청 통계(직장인 2,107만 명)로 전체에서 상위 몇 %인지, 국가데이터처 통계로 같은 나이대에서 상위 몇 %인지 계산해요. 뉴스에 나오는 평균 말고 딱 가운데(중위) 직장인과 비교해 보세요.</p>
     <span class="tag">국세청 2024년 귀속 연말정산 통계 · 직장인 21,078,535명 기준</span>
   </header>
   <div class="grid">
@@ -54,39 +54,52 @@
       </div></div>
       <label for="annual" id="annual-w">연봉 (만원)<input id="annual" data-warn="300000" type="number" inputmode="decimal" min="0" step="1" value="5000"><span class="hint">계약서상 세전 연봉, 퇴직금 별도</span></label>
       <label for="net" id="net-w" hidden>월 실수령액 (만원)<input id="net" data-warn="5000" type="number" inputmode="decimal" min="0" step="1" value="350"><span class="hint">통장에 들어오는 월급 (성과급 달 제외)</span></label>
+      <label for="age">나이대 (만 나이)<select id="age"><option value="a20">20~24세</option><option value="a25">25~29세</option><option value="a30">30~34세</option><option value="a35">35~39세</option><option value="a40" selected>40~44세</option><option value="a45">45~49세</option><option value="a50">50~54세</option><option value="a55">55~59세</option><option value="a60">60~64세</option><option value="a65">65~69세</option><option value="a70">70세 이상</option></select><span class="hint">같은 나이대 직장인과 비교해요</span></label>
       <div class="row2">
         <label for="bonus">1년 성과급·상여 (만원)<input id="bonus" data-warn="300000" type="number" inputmode="decimal" min="0" step="1" value="0"><span class="hint">연봉에 안 들어간 돈, 없으면 0</span></label>
         <label for="nontax">월 비과세 (만원)<input id="nontax" data-warn="1000" type="number" inputmode="decimal" min="0" step="1" value="20"><span class="hint">식대 등, 보통 20만원</span></label>
       </div>
-      <span class="hint" id="ex-hint">예시: 연봉 5천만원, 식대 비과세 월 20만원인 직장인이에요. 금액은 만원 단위로 넣어 주세요.</span>
+      <span class="hint" id="ex-hint">예시: 연봉 5천만원, 만 40~44세, 식대 비과세 월 20만원인 직장인이에요. 금액은 만원 단위로 넣어 주세요.</span>
     </form>
     <section class="panel slip" aria-live="polite">
-      <style>.rk-bar{position:relative;height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;margin:14px 0 4px}.rk-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;opacity:.85}.rk-pin{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--surface);border:3px solid var(--accent);border-radius:50%;box-shadow:var(--shadow)}.rk-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-bottom:6px}</style>
+      <style>.rk-age{margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}.rk-age p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-weight:700;font-size:15px}.rk-age p b{font-size:22px;color:var(--accent);white-space:nowrap}.rk-age small{display:block;margin-top:6px;color:var(--ink-2);font-size:13.5px;line-height:1.55}.rk-bar{position:relative;height:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;margin:14px 0 4px}.rk-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;opacity:.85}.rk-pin{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--surface);border:3px solid var(--accent);border-radius:50%;box-shadow:var(--shadow)}.rk-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-bottom:6px}</style>
       <h2>내 연봉 위치 <small>2024년 귀속 · 직장인 2,107만 명</small></h2>
       <div class="total"><span>직장인 중</span><b id="o-top"></b></div>
       <div class="status ok" id="o-status"></div>
       <div class="rk-bar" role="img" id="o-barwrap"><i id="o-bar"></i><span class="rk-pin" id="o-pin"></span></div>
       <div class="rk-ax"><span>하위</span><span>중위</span><span>상위</span></div>
+      <div class="rk-age" id="o-agebox"><p><span id="o-agen"></span><b id="o-agep"></b></p><small id="o-aget"></small></div>
       <div class="lines">
         <div class="line" id="o-r0" hidden><span>추정 세전 연봉<em>2026년 4대보험·세금, 1인 가구로 역산</em></span><b id="o-est"></b></div>
         <div class="line"><span>총급여 (국세청 기준)<em>연봉 + 성과급 − 비과세</em></span><b id="o-g"></b></div>
         <div class="line"><span>전체 등수<em>21,078,535명 중</em></span><b id="o-rank"></b></div>
         <div class="line"><span>중위 연봉 3,400만원과<em>딱 가운데 직장인</em></span><b id="o-med"></b></div>
         <div class="line"><span>평균 연봉 약 4,500만원과<em>고액 연봉자 포함 평균</em></span><b id="o-avg"></b></div>
+        <div class="line"><span><span id="o-amn"></span><em>같은 나이대 딱 가운데, 세전 월 소득</em></span><b id="o-am"></b></div>
+        <div class="line"><span><span id="o-aan"></span><em>같은 나이대 평균, 세전 월 소득</em></span><b id="o-aa"></b></div>
         <div class="line" id="o-rn"><span id="o-nextl">다음 단계까지</span><b id="o-next"></b></div>
       </div>
       <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
     </section>
   </div>
   <article>
-    <h2>연봉 구간별 상위 몇 %</h2>
+    <h2>나이대별 중위 월급, 평균에 속지 마세요</h2>
+    <p>직장인을 월급 순서로 세웠을 때 <b>딱 가운데 사람</b>이 받는 돈이 중위예요. 나이가 들수록 평균과 중위가 크게 벌어져요. 50~54세는 평균이 464만원이지만 딱 가운데는 324만원이라, 그 나이 직장인 10명 중 6명 넘게는 평균보다 적게 받는 셈이에요.</p>
+    <div class="tbl"><table style="min-width:0;font-size:14px">
+      <thead><tr><th>나이 (만)</th><th>딱 가운데</th><th>평균</th><th>평균보다 적게 받는 사람 *</th></tr></thead>
+      <tbody id="t-age"><tr data-a="a20"><td>20~24세</td><td><b>210만원</b></td><td>200만원</td><td>48%</td></tr><tr data-a="a25"><td>25~29세</td><td><b>284만원</b></td><td>304만원</td><td>57%</td></tr><tr data-a="a30"><td>30~34세</td><td><b>333만원</b></td><td>368만원</td><td>59%</td></tr><tr data-a="a35"><td>35~39세</td><td><b>372만원</b></td><td>430만원</td><td>61%</td></tr><tr data-a="a40"><td>40~44세</td><td><b>389만원</b></td><td>464만원</td><td>60%</td></tr><tr data-a="a45"><td>45~49세</td><td><b>368만원</b></td><td>474만원</td><td>61%</td></tr><tr data-a="a50"><td>50~54세</td><td><b>324만원</b></td><td>464만원</td><td>64%</td></tr><tr data-a="a55"><td>55~59세</td><td><b>287만원</b></td><td>424만원</td><td>67%</td></tr><tr data-a="a60"><td>60~64세</td><td><b>230만원</b></td><td>319만원</td><td>69%</td></tr><tr data-a="a65"><td>65~69세</td><td><b>200만원</b></td><td>253만원</td><td>69%</td></tr><tr data-a="a70"><td>70세 이상</td><td><b>90만원</b></td><td>165만원</td><td>67%</td></tr></tbody>
+    </table></div>
+    <p class="hint">2024년 12월 기준 세전 월 소득이에요. * 표시 칸은 공식 소득 구간을 이어서 캘코가 추정한 값이고, 중위·평균은 발표된 값 그대로예요. 출처: 국가데이터처 「2024년 임금근로일자리 소득(보수) 결과」(2026. 2.). 전체 직장인은 중위 288만원, 평균 375만원이에요.</p>
+    <p>중위 월급이 가장 높은 나이는 <b>40~44세(389만원)</b>예요. 평균은 45~49세(474만원)가 가장 높지만, 이때부터 많이 받는 사람과 그렇지 않은 사람의 차이가 커져서 가운데 값은 오히려 내려가요. 내 월급이 평균보다 적다고 해서 또래보다 뒤처진 건 아니에요.</p>
+    
+    <details class="sec" open><summary><h2>연봉 구간별 상위 몇 %</h2></summary><div class="sec-b">
     <p>국세청 2024년 귀속 연말정산 통계로 계산한 연봉(총급여)별 위치예요. 내 연봉과 가까운 줄을 색으로 표시했어요.</p>
     <div class="tbl"><table style="min-width:0;font-size:14px">
       <thead><tr><th>총급여</th><th>위치</th><th>더 받는 사람</th></tr></thead>
       <tbody id="t-body"><tr data-v="2000"><td>2,000만원</td><td><b>상위 74.6%</b></td><td>약 1,572만 명</td></tr><tr data-v="2500"><td>2,500만원 *</td><td><b>상위 64.1%</b></td><td>약 1,351만 명</td></tr><tr data-v="3000"><td>3,000만원</td><td><b>상위 56.6%</b></td><td>약 1,193만 명</td></tr><tr data-v="3400"><td>3,400만원 *</td><td><b>상위 49.1%</b></td><td>약 1,035만 명</td></tr><tr data-v="4000"><td>4,000만원</td><td><b>상위 40.8%</b></td><td>약 860만 명</td></tr><tr data-v="4500"><td>4,500만원 *</td><td><b>상위 34.7%</b></td><td>약 731만 명</td></tr><tr data-v="5000"><td>5,000만원</td><td><b>상위 30.0%</b></td><td>약 632만 명</td></tr><tr data-v="6000"><td>6,000만원</td><td><b>상위 22.6%</b></td><td>약 476만 명</td></tr><tr data-v="7000"><td>7,000만원 *</td><td><b>상위 16.9%</b></td><td>약 356만 명</td></tr><tr data-v="8000"><td>8,000만원</td><td><b>상위 13.1%</b></td><td>약 276만 명</td></tr><tr data-v="9000"><td>9,000만원 *</td><td><b>상위 9.6%</b></td><td>약 203만 명</td></tr><tr data-v="10000"><td>1억원</td><td><b>상위 7.3%</b></td><td>약 154만 명</td></tr><tr data-v="12000"><td>1억 2,000만원 *</td><td><b>상위 4.3%</b></td><td>약 89.7만 명</td></tr><tr data-v="15000"><td>1억 5,000만원 *</td><td><b>상위 2.2%</b></td><td>약 46.4만 명</td></tr><tr data-v="20000"><td>2억원</td><td><b>상위 0.94%</b></td><td>약 19.8만 명</td></tr><tr data-v="30000"><td>3억원</td><td><b>상위 0.35%</b></td><td>약 7.4만 명</td></tr><tr data-v="50000"><td>5억원</td><td><b>상위 0.11%</b></td><td>약 2.3만 명</td></tr><tr data-v="100000"><td>10억원</td><td><b>상위 0.02%</b></td><td>약 4,216명</td></tr></tbody>
     </table></div>
     <p class="hint">* 표시는 국세청 구간 사이를 계산으로 이은 추정값이에요. 표시 없는 줄(2천만·3천만·…·1억·2억·3억·5억·10억원)은 국세청이 공개한 구간 경계 그대로예요.</p>
-    
+    </div></details>
     <details class="sec" open><summary><h2>상위 10%, 상위 1% 되려면 연봉 얼마?</h2></summary><div class="sec-b">
     <div class="tbl"><table style="min-width:0;font-size:14px">
       <thead><tr><th>위치</th><th>연봉 (총급여)</th><th>월로 나누면</th><th>해당 인원</th></tr></thead>
@@ -105,7 +118,7 @@
     </div></details>
     <details class="sec" open><summary><h2>억대 연봉은 몇 명일까</h2></summary><div class="sec-b">
     <p>2024년 귀속 연말정산에서 총급여 1억원을 넘은 직장인은 <b>154만 5,725명</b>으로 전체의 7.3%예요. 2022년 131만 명, 2023년 139만 명에서 해마다 늘었어요. 총급여 2억원 초과는 19만 8,436명(0.94%), 3억원 초과는 7만 3,951명(0.35%)이에요.</p>
-    <p class="hint">기준: 국세청 국세통계포털 4-2-11 주소지별·과세대상 근로소득 규모별 연말정산 신고 현황(2024년 귀속, 2025. 12. 공개), 신고 인원 21,078,535명. 중위 연봉·평균 연봉은 국세청 2024년 귀속 근로소득 천분위 자료(2026. 2. 국회 제출). 구간 사이 값은 로그 보간으로 추정했어요. 월 실수령액 역산은 <a href="/salary/">연봉 실수령액 계산기</a>와 같은 2026년 4대보험 요율·간이세액 산식(부양가족 1명)을 썼어요. 계산 결과는 참고용이에요.</p>
+    <p class="hint">기준: 국세청 국세통계포털 4-2-11 주소지별·과세대상 근로소득 규모별 연말정산 신고 현황(2024년 귀속, 2025. 12. 공개), 신고 인원 21,078,535명. 중위 연봉·평균 연봉은 국세청 2024년 귀속 근로소득 천분위 자료(2026. 2. 국회 제출). 구간 사이 값은 로그 보간으로 추정했어요. 나이대 비교는 총급여를 12로 나눈 값을 국가데이터처 월 소득 구간에 넣어 추정했어요. 월 실수령액 역산은 <a href="/salary/">연봉 실수령액 계산기</a>와 같은 2026년 4대보험 요율·간이세액 산식(부양가족 1명)을 썼어요. 계산 결과는 참고용이에요.</p>
     </div></details>
     <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
@@ -113,8 +126,8 @@
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>연봉 5천만원이면 상위 몇 %인가요?</summary><p>국세청 2024년 귀속 연말정산 통계로 총급여 5,000만원을 넘는 직장인은 상위 30.0%예요. 직장인 10명 중 3명만 5천만원보다 많이 받아요. 연봉 5천만원에 식대 비과세 월 20만원이 있다면 총급여는 4,760만원이라 상위 약 32%예요.</p></details><details open><summary>억대 연봉은 상위 몇 %인가요?</summary><p>총급여 1억원을 넘는 직장인은 154만 5,725명으로 전체 21,078,535명의 7.3%예요. 100명 중 7명 정도예요.</p></details><details open><summary>상위 10%, 상위 1% 연봉은 얼마예요?</summary><p>구간 통계로 추정하면 상위 10%는 약 8,870만원, 상위 1%는 약 1억 9,590만원부터예요. 2억원을 넘는 직장인은 0.94%라 연봉 2억이면 상위 1% 안에 들어요.</p></details><details open><summary>평균 연봉과 중위 연봉은 왜 달라요?</summary><p>2024년 귀속 직장인 평균 총급여는 약 4,500만원이지만, 딱 가운데 사람의 연봉(중위)은 3,400만원이에요. 연봉 수억원인 소수가 평균을 끌어올리기 때문이에요. 내 위치를 볼 때는 중위 연봉과 비교하는 게 더 정확해요.</p></details><details open><summary>세후 월급만 알아도 계산할 수 있나요?</summary><p>네. &#x27;월 실수령액으로&#x27;를 누르고 통장에 들어오는 월급을 넣으면, 4대보험과 근로소득세를 거꾸로 계산해 세전 연봉을 추정한 뒤 상위 몇 %인지 보여 드려요.</p></details><details open><summary>왜 2024년 통계를 쓰나요?</summary><p>국세청은 연말정산이 끝난 다음 해 12월쯤 통계를 공개해요. 2025년 귀속 통계는 2026년 12월쯤 나올 예정이라 지금은 2024년 귀속이 가장 최신이에요. 그사이 임금이 올랐으니 올해 연봉으로 비교하면 실제 위치는 결과보다 조금 낮을 수 있어요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연봉 5천만원이면 상위 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "국세청 2024년 귀속 연말정산 통계로 총급여 5,000만원을 넘는 직장인은 상위 30.0%예요. 직장인 10명 중 3명만 5천만원보다 많이 받아요. 연봉 5천만원에 식대 비과세 월 20만원이 있다면 총급여는 4,760만원이라 상위 약 32%예요."}}, {"@type": "Question", "name": "억대 연봉은 상위 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "총급여 1억원을 넘는 직장인은 154만 5,725명으로 전체 21,078,535명의 7.3%예요. 100명 중 7명 정도예요."}}, {"@type": "Question", "name": "상위 10%, 상위 1% 연봉은 얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "구간 통계로 추정하면 상위 10%는 약 8,870만원, 상위 1%는 약 1억 9,590만원부터예요. 2억원을 넘는 직장인은 0.94%라 연봉 2억이면 상위 1% 안에 들어요."}}, {"@type": "Question", "name": "평균 연봉과 중위 연봉은 왜 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "2024년 귀속 직장인 평균 총급여는 약 4,500만원이지만, 딱 가운데 사람의 연봉(중위)은 3,400만원이에요. 연봉 수억원인 소수가 평균을 끌어올리기 때문이에요. 내 위치를 볼 때는 중위 연봉과 비교하는 게 더 정확해요."}}, {"@type": "Question", "name": "세후 월급만 알아도 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '월 실수령액으로'를 누르고 통장에 들어오는 월급을 넣으면, 4대보험과 근로소득세를 거꾸로 계산해 세전 연봉을 추정한 뒤 상위 몇 %인지 보여 드려요."}}, {"@type": "Question", "name": "왜 2024년 통계를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "국세청은 연말정산이 끝난 다음 해 12월쯤 통계를 공개해요. 2025년 귀속 통계는 2026년 12월쯤 나올 예정이라 지금은 2024년 귀속이 가장 최신이에요. 그사이 임금이 올랐으니 올해 연봉으로 비교하면 실제 위치는 결과보다 조금 낮을 수 있어요."}}]}</script>
+    <div class="faq"><details open><summary>연봉 5천만원이면 상위 몇 %인가요?</summary><p>국세청 2024년 귀속 연말정산 통계로 총급여 5,000만원을 넘는 직장인은 상위 30.0%예요. 직장인 10명 중 3명만 5천만원보다 많이 받아요. 연봉 5천만원에 식대 비과세 월 20만원이 있다면 총급여는 4,760만원이라 상위 약 32%예요.</p></details><details open><summary>억대 연봉은 상위 몇 %인가요?</summary><p>총급여 1억원을 넘는 직장인은 154만 5,725명으로 전체 21,078,535명의 7.3%예요. 100명 중 7명 정도예요.</p></details><details open><summary>상위 10%, 상위 1% 연봉은 얼마예요?</summary><p>구간 통계로 추정하면 상위 10%는 약 8,870만원, 상위 1%는 약 1억 9,590만원부터예요. 2억원을 넘는 직장인은 0.94%라 연봉 2억이면 상위 1% 안에 들어요.</p></details><details open><summary>평균 연봉과 중위 연봉은 왜 달라요?</summary><p>2024년 귀속 직장인 평균 총급여는 약 4,500만원이지만, 딱 가운데 사람의 연봉(중위)은 3,400만원이에요. 연봉 수억원인 소수가 평균을 끌어올리기 때문이에요. 내 위치를 볼 때는 중위 연봉과 비교하는 게 더 정확해요.</p></details><details open><summary>40대 평균 월급과 중위 월급은 얼마예요?</summary><p>국가데이터처 2024년 12월 자료로 40~44세는 평균 464만원·중위 389만원, 45~49세는 평균 474만원·중위 368만원이에요(세전 월 소득). 평균은 40대 후반이 더 높지만, 딱 가운데 사람은 40대 초반이 더 많이 받아요.</p></details><details open><summary>나이대 순위와 전체 순위는 왜 기준이 달라요?</summary><p>전체 순위는 국세청 연말정산 자료(1년 총급여), 나이대 순위는 국가데이터처 임금근로일자리 소득 자료(2024년 12월 한 달 소득)로 계산해요. 조사 대상과 기간이 달라서 두 숫자를 서로 빼거나 바로 비교하면 안 돼요. 같은 자료 안에서 내 위치를 보는 용도로 써 주세요.</p></details><details open><summary>세후 월급만 알아도 계산할 수 있나요?</summary><p>네. &#x27;월 실수령액으로&#x27;를 누르고 통장에 들어오는 월급을 넣으면, 4대보험과 근로소득세를 거꾸로 계산해 세전 연봉을 추정한 뒤 상위 몇 %인지 보여 드려요.</p></details><details open><summary>왜 2024년 통계를 쓰나요?</summary><p>국세청은 연말정산이 끝난 다음 해 12월쯤 통계를 공개해요. 2025년 귀속 통계는 2026년 12월쯤 나올 예정이라 지금은 2024년 귀속이 가장 최신이에요. 그사이 임금이 올랐으니 올해 연봉으로 비교하면 실제 위치는 결과보다 조금 낮을 수 있어요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "연봉 5천만원이면 상위 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "국세청 2024년 귀속 연말정산 통계로 총급여 5,000만원을 넘는 직장인은 상위 30.0%예요. 직장인 10명 중 3명만 5천만원보다 많이 받아요. 연봉 5천만원에 식대 비과세 월 20만원이 있다면 총급여는 4,760만원이라 상위 약 32%예요."}}, {"@type": "Question", "name": "억대 연봉은 상위 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "총급여 1억원을 넘는 직장인은 154만 5,725명으로 전체 21,078,535명의 7.3%예요. 100명 중 7명 정도예요."}}, {"@type": "Question", "name": "상위 10%, 상위 1% 연봉은 얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "구간 통계로 추정하면 상위 10%는 약 8,870만원, 상위 1%는 약 1억 9,590만원부터예요. 2억원을 넘는 직장인은 0.94%라 연봉 2억이면 상위 1% 안에 들어요."}}, {"@type": "Question", "name": "평균 연봉과 중위 연봉은 왜 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "2024년 귀속 직장인 평균 총급여는 약 4,500만원이지만, 딱 가운데 사람의 연봉(중위)은 3,400만원이에요. 연봉 수억원인 소수가 평균을 끌어올리기 때문이에요. 내 위치를 볼 때는 중위 연봉과 비교하는 게 더 정확해요."}}, {"@type": "Question", "name": "40대 평균 월급과 중위 월급은 얼마예요?", "acceptedAnswer": {"@type": "Answer", "text": "국가데이터처 2024년 12월 자료로 40~44세는 평균 464만원·중위 389만원, 45~49세는 평균 474만원·중위 368만원이에요(세전 월 소득). 평균은 40대 후반이 더 높지만, 딱 가운데 사람은 40대 초반이 더 많이 받아요."}}, {"@type": "Question", "name": "나이대 순위와 전체 순위는 왜 기준이 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "전체 순위는 국세청 연말정산 자료(1년 총급여), 나이대 순위는 국가데이터처 임금근로일자리 소득 자료(2024년 12월 한 달 소득)로 계산해요. 조사 대상과 기간이 달라서 두 숫자를 서로 빼거나 바로 비교하면 안 돼요. 같은 자료 안에서 내 위치를 보는 용도로 써 주세요."}}, {"@type": "Question", "name": "세후 월급만 알아도 계산할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '월 실수령액으로'를 누르고 통장에 들어오는 월급을 넣으면, 4대보험과 근로소득세를 거꾸로 계산해 세전 연봉을 추정한 뒤 상위 몇 %인지 보여 드려요."}}, {"@type": "Question", "name": "왜 2024년 통계를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "국세청은 연말정산이 끝난 다음 해 12월쯤 통계를 공개해요. 2025년 귀속 통계는 2026년 12월쯤 나올 예정이라 지금은 2024년 귀속이 가장 최신이에요. 그사이 임금이 올랐으니 올해 연봉으로 비교하면 실제 위치는 결과보다 조금 낮을 수 있어요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a> · <a href="https://www.nps.or.kr/" target="_blank" rel="noopener">국민연금공단</a> · <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a><br>근거 법령 원문(국가법령정보센터): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">소득세법</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EB%B2%95" target="_blank" rel="noopener">국민연금법</a></p>
     <p class="hint">최종 업데이트: 2026-12-16</p>
   </article>
@@ -146,8 +159,9 @@ function month(A,nt,people,kids,ratio,yr){
   const tax=f10(fin/12*ratio), local=f10(tax*.1);
   const sum=nps+hi+ltc+ei+tax+local;
   return{gm,nps,hi,ltc,ei,tax,local,sum,net:gm-sum}}
-const K=[[0, 100], [1000, 86.4], [2000, 74.6], [3000, 56.6], [4000, 40.8], [5000, 30.0], [6000, 22.6], [8000, 13.1], [10000, 7.3], [20000, 0.94], [30000, 0.35], [50000, 0.11], [100000, 0.02]],N=21078535,MED=3400,AVG=4500;
+const K=[[0, 100], [1000, 86.4], [2000, 74.6], [3000, 56.6], [4000, 40.8], [5000, 30.0], [6000, 22.6], [8000, 13.1], [10000, 7.3], [20000, 0.94], [30000, 0.35], [50000, 0.11], [100000, 0.02]],N=21078535,MED=3400,AVG=4500,AG={"a20": ["20~24세", 200, 210, [[0, 100.0], [85, 74.77], [150, 62.76], [210, 50.0], [250, 33.33], [350, 9.41], [450, 3.2], [550, 1.5], [650, 0.7], [800, 0.2], [1000, 0.1]]], "a25": ["25~29세", 304, 284, [[0, 100.0], [85, 92.61], [150, 87.71], [250, 63.54], [284, 50.0], [350, 28.77], [450, 12.59], [550, 6.49], [650, 3.5], [800, 1.1], [1000, 0.3]]], "a30": ["30~34세", 368, 333, [[0, 100.0], [85, 94.59], [150, 90.59], [250, 74.17], [333, 50.0], [350, 45.15], [450, 24.22], [550, 13.11], [650, 8.01], [800, 3.8], [1000, 1.3]]], "a35": ["35~39세", 430, 372, [[0, 100.0], [85, 94.3], [150, 89.6], [250, 75.0], [350, 54.1], [372, 50.0], [450, 36.2], [550, 22.7], [650, 14.9], [800, 8.6], [1000, 4.1]]], "a40": ["40~44세", 464, 389, [[0, 100.0], [85, 93.51], [150, 87.81], [250, 72.13], [350, 55.54], [389, 50.0], [450, 42.16], [550, 29.77], [650, 19.78], [800, 11.69], [1000, 6.29]]], "a45": ["45~49세", 474, 368, [[0, 100.0], [85, 92.6], [150, 85.8], [250, 67.9], [350, 52.1], [368, 50.0], [450, 41.4], [550, 32.1], [650, 23.2], [800, 13.3], [1000, 7.7]]], "a50": ["50~54세", 464, 324, [[0, 100.0], [85, 91.4], [150, 83.4], [250, 63.2], [324, 50.0], [350, 46.5], [450, 37.1], [550, 29.8], [650, 23.5], [800, 14.2], [1000, 8.4]]], "a55": ["55~59세", 424, 287, [[0, 100.0], [85, 89.39], [150, 79.48], [250, 57.56], [287, 50.0], [350, 39.94], [450, 31.13], [550, 24.72], [650, 20.22], [800, 13.31], [1000, 7.21]]], "a60": ["60~64세", 319, 230, [[0, 100.0], [85, 86.11], [150, 71.83], [230, 50.0], [250, 43.86], [350, 25.57], [450, 17.78], [550, 12.69], [650, 9.49], [800, 6.19], [1000, 3.3]]], "a65": ["65~69세", 253, 200, [[0, 100.0], [85, 80.2], [150, 63.0], [200, 50.0], [250, 31.3], [350, 15.3], [450, 9.8], [550, 6.8], [650, 5.0], [800, 3.1], [1000, 2.0]]], "a70": ["70세 이상", 165, 90, [[0, 100.0], [85, 51.4], [90, 50.0], [150, 36.9], [250, 14.2], [350, 7.0], [450, 4.9], [550, 3.6], [650, 2.9], [800, 2.1], [1000, 1.5]]]};
 let mode='y';
+function ageP(ks,x){for(let i=1;i<ks.length;i++){const[a,pa]=ks[i-1],[b,pb]=ks[i];if(x<=b)return pa+(pb-pa)*(a===0?x/b:Math.log(x/a)/Math.log(b/a))}return null}
 function topP(x){if(x<=0)return 100;for(let i=1;i<K.length;i++){const[a,pa]=K[i-1],[b,pb]=K[i];if(x<=b){if(a===0)return pa+(pb-pa)*x/b;const t=Math.log(x/a)/Math.log(b/a);return Math.exp(Math.log(pa)+t*(Math.log(pb)-Math.log(pa)))}}
   const[a,pa]=K[K.length-2],[b,pb]=K[K.length-1];return Math.max(.001,pb*Math.pow(x/b,Math.log(pb/pa)/Math.log(b/a)))}
 function salP(p){for(let i=1;i<K.length;i++){const[a,pa]=K[i-1],[b,pb]=K[i];if(p>=pb){if(a===0)return(pa-p)/(pa-pb)*b;return a*Math.exp(Math.log(p/pa)/Math.log(pb/pa)*Math.log(b/a))}}return K[K.length-1][0]}
@@ -170,17 +184,22 @@ function calc(){
   else{st.className='status ok';
     const line=p>=1?`직장인 100명을 연봉 순서로 세우면 앞에서 ${Math.max(1,Math.ceil(p))}번째예요.`:`직장인 1,000명 중 앞에서 ${Math.max(1,Math.ceil(p*10))}번째예요.`;
     st.textContent=line+` 나보다 적게 받는 직장인이 ${ppl(N-above)} 명이에요.`+(g<MED?` 딱 가운데 연봉(3,400만원)까지 연 ${man((MED-g)*1e4)} 남았어요.`:'');}
+  {const[an,av,md,ks]=AG[$('age').value]||AG.a40,mo=g/12,ap=ageP(ks,mo),ok=G>0,last=ks[ks.length-1][1];
+    $('o-agebox').hidden=!ok;$('o-agen').textContent='만 '+an+' 직장인 중';$('o-agep').textContent=ap===null?'상위 '+last.toFixed(1)+'% 안':'상위 '+ap.toFixed(1)+'%';
+    $('o-aget').textContent=`이 나이대 평균은 월 ${av}만원이지만, 딱 가운데는 월 ${md}만원이에요. `+(mo>=Math.max(md,av)?'평균과 가운데를 모두 넘었어요.':mo>=md?'평균보다는 적어도 또래 절반보다 많이 받고 있어요.':`가운데까지 세전 월 ${man(Math.max(0,md-mo)*1e4)} 남았어요.`);
+    $('o-amn').textContent=`${an} 중위 월 ${md}만원과`;$('o-aan').textContent=`${an} 평균 월 ${av}만원과`;$('o-am').textContent=ok?sgn((mo-md)*1e4):'-';$('o-aa').textContent=ok?sgn((mo-av)*1e4):'-';
+    document.querySelectorAll('#t-age tr').forEach(r=>r.style.cssText=r.dataset.a===$('age').value?'font-weight:700;color:var(--accent);background:var(--accent-soft)':'');}
   const goal=[50,40,30,20,10,5,3,1,.1].find(t=>t<p-1e-9);
   if(goal&&G>0){$('o-rn').hidden=false;$('o-nextl').innerHTML=`상위 ${goal}%까지<em>연봉(총급여) 약 ${man(Math.ceil(salP(goal)/10)*10*1e4)}부터</em>`;$('o-next').textContent='연 +'+man(Math.max(0,Math.ceil(salP(goal)/10)*10-g)*1e4);}
   else $('o-rn').hidden=true;
   let best=null,bd=1e18;document.querySelectorAll('#t-body tr').forEach(r=>{r.style.cssText='';const d=Math.abs(+r.dataset.v-g);if(d<bd){bd=d;best=r}});
   if(best&&G>0)best.style.cssText='font-weight:700;color:var(--accent);background:var(--accent-soft)';
 }
-const hints={y:'예시: 연봉 5천만원, 식대 비과세 월 20만원인 직장인이에요. 금액은 만원 단위로 넣어 주세요.',n:'예시: 월급 실수령액 350만원, 식대 비과세 월 20만원인 직장인이에요. 부양가족 1명 기준으로 세전 연봉을 역산해요.'};
+const hints={y:'예시: 연봉 5천만원, 만 40~44세, 식대 비과세 월 20만원인 직장인이에요. 금액은 만원 단위로 넣어 주세요.',n:'예시: 월급 실수령액 350만원, 식대 비과세 월 20만원인 직장인이에요. 부양가족 1명 기준으로 세전 연봉을 역산해요.'};
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('annual-w').hidden=mode!=='y';$('net-w').hidden=mode!=='n';$('ex-hint').textContent=hints[mode];calc()}));
-document.querySelectorAll('form input').forEach(el=>el.addEventListener('input',calc));
-$('reset').addEventListener('click',()=>{$('annual').value=5000;$('net').value=350;$('bonus').value=0;$('nontax').value=20;calc()});
+document.querySelectorAll('form input').forEach(el=>el.addEventListener('input',calc));$('age').addEventListener('change',calc);
+$('reset').addEventListener('click',()=>{$('age').value='a40';$('annual').value=5000;$('net').value=350;$('bonus').value=0;$('nontax').value=20;calc()});
 calc();
 </script>
 <script>
