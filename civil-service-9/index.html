@@ -186,7 +186,7 @@ function calc(){const sel=Math.max(1,N('sel')),app=N('app'),att=Math.min(100,N('
   $('o-att').textContent=Math.round(real).toLocaleString('ko-KR')+'명';$('o-attnote').textContent='지원자의 '+att+'%';
   const p=real?fin/real*100:0;$('o-pass').textContent=p.toFixed(1)+'%';$('o-100').textContent=(Math.round(p*10)/10)+'명';
   const s=$('o-status');s.className='status ok';
-  s.textContent=app?'원서 기준 '+(app/sel).toFixed(1)+'대 1이지만, 시험장에 온 사람 기준으로는 '+(real/sel).toFixed(1)+'대 1이에요. 실제 시험 본 '+Math.round(100/p||0)+'명 중 1명꼴로 최종 합격해요.':'지원자 수를 넣어 주세요.';}
+  s.textContent=app&&!real?'필기 응시율을 넣어 주세요.':app?'원서 기준 '+(app/sel).toFixed(1)+'대 1이지만, 시험장에 온 사람 기준으로는 '+(real/sel).toFixed(1)+'대 1이에요. 실제 시험 본 '+Math.round(100/p||0)+'명 중 1명꼴로 최종 합격해요.':'지원자 수를 넣어 주세요.';}
 const D={sel:3802,app:108718,att:75.0,fin:3718};
 document.querySelectorAll('form.panel input').forEach(e=>e.addEventListener('input',calc));
 $('reset').addEventListener('click',()=>{for(const k in D){$(k).value=D[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}calc()});

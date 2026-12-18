@@ -157,7 +157,7 @@ function sched(P,r,n,m){const rows=[];let bal=P;
     bal=Math.max(0,bal-pr);rows.push([k,pay,pr,it,bal])}
   return rows}
 function calc(){
-  const P=Math.max(0,+$('amount').value||0)*10000, r=Math.max(0,+$('rate').value||0)/100/12, n=Math.round(Math.max(1,+$('years').value||1)*12);
+  const P=Math.max(0,+$('amount').value||0)*10000, r=Math.min(100,Math.max(0,+$('rate').value||0))/100/12, n=Math.round(Math.min(50,Math.max(1,+$('years').value||1))*12);
   const all={};for(const m of Object.keys(NAMES))all[m]=sched(P,r,n,m);
   const rows=all[mode], tot=rows.reduce((a,x)=>a+x[1],0), it=rows.reduce((a,x)=>a+x[3],0);
   $('o-mode').textContent=NAMES[mode]+` · ${n}회 상환`;
@@ -166,7 +166,7 @@ function calc(){
   $('o-sum').textContent=won(tot); $('o-int').textContent=won(it);
   $('o-cmp').innerHTML=Object.keys(NAMES).map(m=>{const x=all[m];return `<tr${m===mode?' style="font-weight:700"':''}><td>${NAMES[m]}</td><td>${won(x[0][1])}</td><td>${won(x.reduce((a,y)=>a+y[3],0))}</td></tr>`}).join('');
   $('o-sched').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td>${won(x[1])}</td><td>${won(x[2])}</td><td>${won(x[3])}</td><td>${won(x[4])}</td></tr>`).join('');
-  const ra=Math.max(0,+$('rate').value||0), pr=v=>(+v.toFixed(2))+'%', nw='style="white-space:nowrap"';
+  const ra=Math.min(100,Math.max(0,+$('rate').value||0)), pr=v=>(+v.toFixed(2))+'%', nw='style="white-space:nowrap"';
   let up=`<tr style="font-weight:700"><td ${nw}>${pr(ra)}<br><small>지금</small></td><td ${nw}>${won(rows[0][1])}</td><td ${nw}>${man(it)}</td></tr>`, u25=0, u100=0;
   [0.25,0.5,1].forEach(d=>{const y=sched(P,(ra+d)/100/12,n,mode), dm=y[0][1]-rows[0][1], di=y.reduce((a,x)=>a+x[3],0)-it;
     if(d===0.25)u25=dm; if(d===1)u100=dm;

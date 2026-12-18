@@ -187,7 +187,7 @@ function calc(){
   const total=tax-best[1];
   $('o-mode').textContent=(mode==='new'?'신차':'중고차')+' · '+KN[k]+(ev?' · 전기·수소':'');
   $('o-base').textContent=won(base);$('o-basenote').textContent=bnote;
-  $('o-rate').textContent=(rate*100)+'%';$('o-tax').textContent=won(tax);
+  $('o-rate').textContent=+(rate*100).toFixed(2)+'%';$('o-tax').textContent=won(tax);
   $('o-cut').textContent=best[1]?'− '+won(best[1]):'없음';$('o-cutnote').textContent=best[0]+(opts.length>1?' · 여러 감면 중 큰 것 하나만':'');
   $('o-total').textContent=won(total);$('o-eff').textContent=(price?total/price*100:0).toFixed(2)+'%';
   const st=$('o-status');
