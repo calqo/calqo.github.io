@@ -47,7 +47,7 @@
   <div class="grid">
     <form class="panel" onsubmit="return false">
       <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
-      <label for="year">기준 연도<select id="year"><option value="2026">2026년</option><option value="2027" selected>2027년</option></select><span class="hint">2027년은 2026년 세율이 그대로라고 가정해요</span></label>
+      <label for="year">기준 연도<select id="year"><option value="2026">2026년</option><option value="2027" selected>2027년</option></select><span class="hint">2027년도 2026년 세율로 계산해요. 종부세는 2027년에 바뀌어 실제와 달라요</span></label>
       <h2 style="font-size:15px;margin:4px 0 0">자동차</h2>
       <div class="row2">
         <label for="car">내 차<select id="car"><option value="ice" selected>일반 승용차</option><option value="ev">전기·수소차</option><option value="none">차 없음</option></select></label>
@@ -120,18 +120,18 @@
       <li><b>종합소득세:</b> 부업·임대·이자배당 소득이 있으면 5월에 신고해요.</li>
       <li><b>집·차 살 때 세금:</b> <a href="/acquisition-tax/">주택 취득세</a>, <a href="/car-acquisition-tax/">자동차 취득세</a>는 산 날부터 60일 안에 내요.</li>
     </ul>
-    <p class="hint">집이 여러 채면 재산세는 집마다 따로 계산해야 해서, 공시가격 합계로 계산한 이 달력과 조금 다를 수 있어요. 재산세 1주택 공정시장가액비율과 종부세는 2027년 법 개정에 따라 바뀔 수 있어요. 자세한 금액은 <a href="/property-tax/">재산세 계산기</a>와 <a href="/comprehensive-tax/">종부세 계산기</a>에서 확인해 주세요.</p>
+    <p class="hint">집이 여러 채면 재산세는 집마다 따로 계산해야 해서, 공시가격 합계로 계산한 이 달력과 조금 다를 수 있어요. 종부세는 2026년 12월 2일 국회를 통과한 개정으로 2027년부터 공제와 세율이 바뀌어요. 이 달력의 2027년 종부세는 2026년 기준이라 실제와 달라요. 재산세 1주택 공정시장가액비율도 바뀔 수 있어요. 자세한 금액은 <a href="/property-tax/">재산세 계산기</a>와 <a href="/comprehensive-tax/">종부세 계산기</a>에서 확인해 주세요.</p>
     </div></details>
     <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
-    <dl class="terms"><div><dt>최초 등록 연도</dt><dd>자동차등록증의 '최초등록일' 연도예요. 중고차를 샀더라도 처음 등록된 날을 기준으로 차령(자동차 나이)을 세요.</dd></div><div><dt>주민세 개인분</dt><dd>지역에 주소를 둔 세대주가 매년 8월에 내는 세금이에요. 금액은 지역 조례로 정하고, 지방교육세 25%가 함께 붙어요. 서울은 합계 6,000원이에요.</dd></div></dl>
+    <dl class="terms"><div><dt>최초 등록 연도</dt><dd>자동차등록증의 '최초등록일' 연도예요. 중고차를 샀더라도 처음 등록된 날을 기준으로 차령(자동차 나이)을 세요.</dd></div><div><dt>주민세 개인분</dt><dd>지역에 주소를 둔 세대주가 매년 8월에 내는 세금이에요. 금액은 지역 조례로 정하고, 지방교육세 10%(인구 50만 이상 시는 25%)가 함께 붙어요. 서울은 합계 6,000원이에요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
     <div class="faq"><details open><summary>세금 달력의 금액은 실제 고지서와 같나요?</summary><p>공식 세율로 계산한 예상액이에요. 공시가격이 크게 오른 해의 과세표준 상한, 각종 감면, 지역 조례에 따라 실제 고지서와 조금 다를 수 있어요. 정확한 금액은 위택스와 홈택스에서 확인해 주세요.</p></details><details open><summary>고지서를 못 받았어요. 어디서 확인하나요?</summary><p>자동차세·재산세·주민세 같은 지방세는 위택스(서울은 서울시 이택스)에서, 종합부동산세는 홈택스에서 조회하고 낼 수 있어요.</p></details><details open><summary>세금을 신용카드로 내도 수수료가 없나요?</summary><p>자동차세·재산세·주민세 같은 지방세는 신용카드로 내도 수수료가 없어요. 종부세 같은 국세는 카드로 내면 납부 대행 수수료가 붙어요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "세금 달력의 금액은 실제 고지서와 같나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 세율로 계산한 예상액이에요. 공시가격이 크게 오른 해의 과세표준 상한, 각종 감면, 지역 조례에 따라 실제 고지서와 조금 다를 수 있어요. 정확한 금액은 위택스와 홈택스에서 확인해 주세요."}}, {"@type": "Question", "name": "고지서를 못 받았어요. 어디서 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동차세·재산세·주민세 같은 지방세는 위택스(서울은 서울시 이택스)에서, 종합부동산세는 홈택스에서 조회하고 낼 수 있어요."}}, {"@type": "Question", "name": "세금을 신용카드로 내도 수수료가 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동차세·재산세·주민세 같은 지방세는 신용카드로 내도 수수료가 없어요. 종부세 같은 국세는 카드로 내면 납부 대행 수수료가 붙어요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> · <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">홈택스</a> · <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a><br>근거 법령 원문(국가법령정보센터): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">소득세법</a></p>
-    <p class="hint">최종 업데이트: 2026-12-16</p>
+    <p class="hint">최종 업데이트: 2026-12-19</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/year-end-tax/" data-k="연말정산 환급 계산기 2026년 귀속 기준 예상 환급액·추가 납부액 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>연말정산 환급 계산기</strong><span>2026년 귀속 기준 예상 환급액·추가 납부액 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/us-stock-tax/" data-k="해외주식 양도세 계산기 (연말 절세) 250만원 공제·22%, 손실 종목 같이 팔면 세금이 얼마 줄어드는지, 환율 손익까지 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>해외주식 양도세 계산기 (연말 절세)</strong><span>250만원 공제·22%, 손실 종목 같이 팔면 세금이 얼마 줄어드는지, 환율 손익까지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/card-deduction/" data-k="신용카드 소득공제 계산기 총급여 25% 문턱과 남은 한도, 연말까지 체크카드가 이득인지 계산 연말정산·절세"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span class="ct"><span class="kicker">연말정산·절세</span><strong>신용카드 소득공제 계산기</strong><span>총급여 25% 문턱과 남은 한도, 연말까지 체크카드가 이득인지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
