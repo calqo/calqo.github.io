@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>예금 적금 이자 계산기 · 목표 금액 역산 | 캘코</title>
 <meta name="description" content="금액·금리·기간으로 세후 이자와 만기 수령액을 계산해요. 1천만원 모으려면 매달 얼마인지도 거꾸로 계산해요.">
@@ -191,14 +192,14 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
   $('amt-l').textContent=mode==='dep'?'맡기는 금액 (만원)':'매달 넣는 금액 (만원)';$('ex-hint').textContent=hints[mode];calc()}));
 document.querySelectorAll('form input,form select').forEach(el=>el.addEventListener('input',calc));
 $('reset').addEventListener('click',()=>{const m=mode;$('amt').value=m==='dep'?1000:50;$('goal').value=1000;$('rate').value=3.5;$('months').value=12;$('itype').value='simple';$('tax').value='0.154';[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===m).click()});
-if(new URLSearchParams(location.search).get('m')==='goal')document.querySelector('.seg button[data-m=goal]').click();
+if(new URLSearchParams(CQ).get('m')==='goal')document.querySelector('.seg button[data-m=goal]').click();
 calc();
 </script>
 <script>
 (function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
 const els=[...form.querySelectorAll('input[id],select[id]')];
 const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
-const p=new URLSearchParams(location.search);
+const p=new URLSearchParams(CQ);
 if(els.some(e=>p.has(e.id))){
   if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
   els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
@@ -209,7 +210,7 @@ btn.addEventListener('click',async()=>{
   const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
   els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
   const url=location.origin+location.pathname+'?'+q.toString();
-  try{history.replaceState(null,'',url)}catch(_){}
+  try{cqs(url)}catch(_){}
   const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
   const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
@@ -332,7 +333,7 @@ function card(d,u){const og=document.querySelector('meta[property="og:image"]'),
   const link={mobileWebUrl:u,webUrl:u};
   Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
     buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
-b.addEventListener('click',async()=>{const u=url();try{history.replaceState(null,'',u)}catch(_){}
+b.addEventListener('click',async()=>{const u=url();try{cqs(u)}catch(_){}
   const d=data(),m=plain(d,u);
   if(kready()){try{card(d,u);
       if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';

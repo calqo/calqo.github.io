@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 달라지는 돈 총정리 · 최저임금·4대보험 | 캘코</title>
 <meta name="description" content="2027 최저임금 10,700원, 국민연금 5%, 공휴일, 나이·띠를 한 페이지에 정리했어요. 새 발표는 바로 업데이트해요.">
@@ -200,6 +201,6 @@ function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.clos
 document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
 document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
 </script>
-<script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-nx]');if(a&&window.gtag)gtag('event','next_click',{calc:location.pathname,to:a.getAttribute('href').split('?')[0]})});</script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-nx]');if(a&&window.gtag)gtag('event','next_click',{calc:location.pathname,to:a.getAttribute('href').split('?')[0].split('?')[0]})});</script>
 </body>
 </html>

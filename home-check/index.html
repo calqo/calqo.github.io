@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>내 집 마련 진단 2026 · 질문 8개로 살 수 있는 집값·대출 후보 | 캘코</title>
 <meta name="description" content="주택 수·결혼·자녀·연봉·모은 돈·지역만 고르면 살 수 있는 집값, 디딤돌·신생아 특례·보금자리론·주담대 후보, 청약 가점과 먼저 할 일을 정리해요.">
@@ -316,7 +317,7 @@ const $=id=>document.getElementById(id), box=$('dg-quiz'), res=$('dg-res');
 const A={};let cur=0;
 const allF=SCR.flatMap(s=>s.f);
 allF.forEach(f=>{if(f.type==='num')A[f.id]=String(f.v)});
-const p0=new URLSearchParams(location.search);allF.forEach(f=>{if(p0.has(f.id))A[f.id]=p0.get(f.id)});
+const p0=new URLSearchParams(CQ);allF.forEach(f=>{if(p0.has(f.id))A[f.id]=p0.get(f.id)});
 function cond(c){if(!c)return true;return c.split('&').every(x=>{const m=x.match(/^(\w+)(!=|=|>)(.*)$/);if(!m)return true;const v=A[m[1]];
   if(m[2]==='=')return v===m[3];if(m[2]==='!=')return v!==undefined&&v!==m[3];return +v>+m[3]})}
 const visF=s=>s.f.filter(f=>cond(f.if));
@@ -349,7 +350,7 @@ function sumChips(){return visS().map(i=>{const s=SCR[i];return visF(s).map(f=>{
     if(f.type==='pick'){const o=f.opts.find(o=>o[0]===v);const w=o?(o.length>3?o[3]:o[1]):'';t=w?(f.short||'')+w:''}else t=(f.short||'')+(f.unit==='만원'?manTxt(v):v+(f.unit||''));
     return t?`<button type="button" data-s="${i}">${t}</button>`:''}).join('')}).join('')}
 function finish(){const q=new URLSearchParams();visS().forEach(i=>visF(SCR[i]).forEach(f=>{if(A[f.id]!==undefined)q.set(f.id,A[f.id])}));
-  try{history.replaceState(null,'',location.pathname+'?'+q.toString())}catch(_){}
+  try{cqs(location.pathname+'?'+q.toString())}catch(_){}
   const R=DIAG(A);let h=`<div class="dg-card dg-res">
   <div class="dg-head${R.tone==='warn'?' warn':''}"><small>내 경우 진단 결과</small><b>${R.head}</b>${R.sub?`<p>${R.sub}</p>`:''}</div>
   <div class="dg-sum" aria-label="내 답 (누르면 고칠 수 있어요)">${sumChips()}</div>
@@ -367,7 +368,7 @@ function finish(){const q=new URLSearchParams();visS().forEach(i=>visF(SCR[i]).f
   $('dg-edit').addEventListener('click',()=>{cur=visS()[0];edit()});
   $('dg-ai-c').addEventListener('click',async()=>{const t=$('dg-ai-t');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(_){t.focus();t.select();try{ok=document.execCommand('copy')}catch(_){}}
     $('dg-ai-m').textContent=ok?'복사했어요. AI 채팅창에 붙여 넣으세요.':'질문을 길게 눌러 직접 복사해 주세요.';if(window.gtag)gtag('event','diag_ai_copy',{diag:SLUG})});
-  $('dg-share').addEventListener('click',async()=>{const url=location.href,title=document.querySelector('h1').textContent;
+  $('dg-share').addEventListener('click',async()=>{const url=cqu(),title=document.querySelector('h1').textContent;
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}}
     try{await navigator.clipboard.writeText(url);$('dg-share-m').textContent='링크를 복사했어요. 같은 답으로 결과가 열려요.'}catch(_){$('dg-share-m').textContent=url}});
   if(window.gtag)gtag('event','diag_done',{diag:SLUG});
@@ -416,12 +417,12 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ie=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 function fold(l){const e=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=e.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
 const cut=(s,k)=>s.length>k?s.slice(0,k-1)+'…':s;
-function desc(it){return '마감: '+it.due+(it.x?'\n'+cut(it.x,260):'')+'\n\n내 결과 다시 보기: '+location.href+'\n(캘코 calqo.kr — 숫자는 홈택스·회사·은행 안내로 꼭 확인하세요)'}
+function desc(it){return '마감: '+it.due+(it.x?'\n'+cut(it.x,260):'')+'\n\n내 결과 다시 보기: '+cqu()+'\n(캘코 calqo.kr — 숫자는 홈택스·회사·은행 안내로 꼭 확인하세요)'}
 function ics(list){const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calqo.kr//diag//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:캘코 마감일'];
   list.forEach((it,i)=>{const e=new Date(it.d);e.setDate(e.getDate()+1);
     L.push('BEGIN:VEVENT','UID:'+ymd(it.d)+'-'+i+'-'+Math.random().toString(36).slice(2,10)+'@calqo.kr','DTSTAMP:'+st,
-      'DTSTART;VALUE=DATE:'+ymd(it.d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+ie('[캘코] '+it.t),'DESCRIPTION:'+ie(desc(it)),'URL:'+location.href,'TRANSP:TRANSPARENT',
+      'DTSTART;VALUE=DATE:'+ymd(it.d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+ie('[캘코] '+it.t),'DESCRIPTION:'+ie(desc(it)),'URL:'+cqu(),'TRANSP:TRANSPARENT',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('내일 마감 · '+it.t),'TRIGGER:-PT15H','END:VALARM',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('오늘 마감 · '+it.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT')});
   L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
