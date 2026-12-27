@@ -85,7 +85,7 @@
       </div>
       <div class="row2">
         <label for="eff">내 차 연비 (km/L)<input id="eff" type="number" inputmode="decimal" min="1" step="0.1" value="12"></label>
-        <label for="fuel">기름값 (원/L)<input id="fuel" type="number" inputmode="numeric" min="0" step="1" value="1855"><span class="hint">전국 휘발유 평균 1,854.7원 (11월 3주)</span></label>
+        <label for="fuel">기름값 (원/L)<input id="fuel" type="number" inputmode="numeric" min="0" step="1" value="1806"><span class="hint">전국 휘발유 평균 1,806.1원 (12월 27일)</span></label>
       </div>
       <div class="row2" data-only="trip">
         <label for="parkt">목적지 주차비 (원)<input id="parkt" type="number" inputmode="numeric" min="0" step="500" value="0"></label>
@@ -172,7 +172,7 @@
     <ul>
       <li>택시 요금은 서울 중형택시 기준이에요. 경기 택시는 심야할증(23~04시 30%)과 기본거리가 지역마다 달라요.</li>
       <li>실제 택시 요금은 경로와 신호 대기 시간에 따라 달라져요. 정체 시간을 조금씩 바꿔 보면 범위를 알 수 있어요.</li>
-      <li>기름값은 오피넷 2026년 11월 셋째 주 전국 휘발유 평균(1,854.7원/L)을 넣어 두었어요. 내 주유소 가격으로 바꿔 넣으면 돼요.</li>
+      <li>기름값은 오피넷 2026년 12월 27일 전국 휘발유 평균(1,806.1원/L)을 넣어 두었어요. 내 주유소 가격으로 바꿔 넣으면 돼요.</li>
       <li>계산 결과는 참고용이에요. 정확한 요금은 각 교통수단 앱과 운영 기관 안내를 확인해 주세요.</li>
     </ul>
     </div></details>
@@ -234,7 +234,7 @@ function calc(){
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));show();calc()}));
 document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
-$('reset').addEventListener('click',()=>{const D={dist:15,stop:8,ppl:1,daeri:25000,days:21,gbus:3000,gtx:4450,eff:12,fuel:1855,parkt:0,park2:10000,parkm:0,toll:0};
+$('reset').addEventListener('click',()=>{const D={dist:15,stop:8,ppl:1,daeri:25000,days:21,gbus:3000,gtx:4450,eff:12,fuel:1806,parkt:0,park2:10000,parkm:0,toll:0};
   Object.keys(D).forEach(k=>$(k).value=D[k]);$('night').value='n40';$('kp').value='g';$('out').checked=false;
   const b=document.querySelector('.seg button[data-m="trip"]');if(b)b.click();else{show();calc()}});
 show();calc();

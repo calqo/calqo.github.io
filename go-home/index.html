@@ -169,7 +169,7 @@ function calc(){
   document.querySelectorAll('[data-car]').forEach(e=>e.style.display=car?'':'none');
   const st=$('o-status');
   if(!(d>0)){st.className='status warn';st.textContent='집까지 거리를 넣어 주세요.';$('o-main').textContent='–';$('o-lines').innerHTML='';return}
-  const tx=taxi(d,d*0.5,nt,out),lo=taxi(d,0,nt,out),hi=taxi(d,d*1.2,nt,out),sub=subway(d),fc=d/12*1855;
+  const tx=taxi(d,d*0.5,nt,out),lo=taxi(d,0,nt,out),hi=taxi(d,d*1.2,nt,out),sub=subway(d),fc=d/12*1806;
   const opts=[['택시',tx,TX[nt][2]+(out?' · 시계외 +20%':'')+' · '+won(lo)+'~'+won(hi)+(n>1?' · 1인당 '+won(tx/n):'')]];
   if(car){opts.push(['대리운전',v('daeri')+fc,'견적 '+won(v('daeri'))+' + 기름값 '+won(fc)]);opts.push(['차 두고 택시 + 다음 날 가지러',tx+v('park2')+sub,'택시 '+won(tx)+' + 밤샘 주차 '+won(v('park2'))+' + 다음 날 대중교통 '+won(sub)])}
   if(nt!=='day')opts.push(['서울 심야버스',2500*n,(n>1?n+'명 · ':'')+'1인 2,500원 · 노선이 맞을 때만']);
