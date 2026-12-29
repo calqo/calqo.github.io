@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>성과급 세금 계산기 · 인센티브 세후 실수령액 | 캘코</title>
-<meta name="description" content="연봉과 성과급을 넣으면 세후 실수령액, 받는 달 떼는 세금, 연말정산 때 돌려받을 돈을 계산해요. PS·OPI 가능.">
+<title>성과급 세금 계산기 2027 · 인센티브 세후 실수령액 | 캘코</title>
+<meta name="description" content="2027년 보험료로 계산해요. 연봉과 성과급을 넣으면 세후 실수령액, 받는 달 떼는 세금, 연말정산 때 돌려받을 돈까지. PS·OPI 가능.">
 <link rel="canonical" href="https://calqo.kr/bonus-tax/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="캘코 calqo">
-<meta property="og:title" content="성과급 세금 계산기 · 인센티브 세후 실수령액 | 캘코">
-<meta property="og:description" content="연봉과 성과급을 넣으면 세후 실수령액, 받는 달 떼는 세금, 연말정산 때 돌려받을 돈을 계산해요. PS·OPI 가능.">
+<meta property="og:title" content="성과급 세금 계산기 2027 · 인센티브 세후 실수령액 | 캘코">
+<meta property="og:description" content="2027년 보험료로 계산해요. 연봉과 성과급을 넣으면 세후 실수령액, 받는 달 떼는 세금, 연말정산 때 돌려받을 돈까지. PS·OPI 가능.">
 <meta property="og:url" content="https://calqo.kr/bonus-tax/">
 <meta property="og:image" content="https://calqo.kr/assets/og/bonus-tax.png?v=29">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="성과급 세금 계산기 · 인센티브 세후 실수령액 | 캘코">
+<meta property="og:image:alt" content="성과급 세금 계산기 2027 · 인센티브 세후 실수령액 | 캘코">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="성과급 세금 계산기 · 인센티브 세후 실수령액 | 캘코">
-<meta name="twitter:description" content="연봉과 성과급을 넣으면 세후 실수령액, 받는 달 떼는 세금, 연말정산 때 돌려받을 돈을 계산해요. PS·OPI 가능.">
+<meta name="twitter:title" content="성과급 세금 계산기 2027 · 인센티브 세후 실수령액 | 캘코">
+<meta name="twitter:description" content="2027년 보험료로 계산해요. 연봉과 성과급을 넣으면 세후 실수령액, 받는 달 떼는 세금, 연말정산 때 돌려받을 돈까지. PS·OPI 가능.">
 <meta name="twitter:image" content="https://calqo.kr/assets/og/bonus-tax.png?v=29">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
@@ -72,11 +72,12 @@
     <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#pay">급여·근로</a></div>
     <h1>성과급 세금 계산기</h1>
     <p class="lead">연봉과 성과급(금액 또는 연봉의 %)을 넣으면 성과급 세후 실수령액, 받는 달에 떼는 세금, 연말정산 때 돌려받을 금액을 계산해요. PS·OPI·인센티브 모두 가능해요.</p>
-    <span class="tag">근로소득세 · 지방소득세 · 4대보험 반영</span>
+    <span class="tag">2027년 4대보험 반영 · 근로소득세 · 지방소득세</span>
   </header>
   <div class="grid">
     <form class="panel" onsubmit="return false">
       <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <label for="yr">성과급 받는 해<select id="yr"><option value="2027" selected>2027년</option><option value="2026">2026년</option></select><span class="hint">2027년은 고용보험 1.0%, 장기요양 13.90%예요</span></label>
       <label for="salary">성과급 뺀 연봉 (만원)<input id="salary" data-warn="100000" type="number" inputmode="decimal" min="0" step="1" value="8000"><span class="hint">세전, 비과세 제외</span></label>
       <div><div class="hint" style="margin-bottom:6px">성과급 입력 방식</div>
       <div class="seg" role="group" aria-label="성과급 입력 방식">
@@ -98,7 +99,7 @@
       <div class="status ok" id="o-status"></div>
       <div class="lines">
         <div class="line"><span>실제로 늘어나는 1년 세금<em>소득세 + 지방소득세, 연말정산 후 확정</em></span><b id="o-tax"></b></div>
-        <div class="line"><span>건강·장기요양·고용보험<em>나중에 보험료 정산으로 낼 수 있어요</em></span><b id="o-ins"></b></div>
+        <div class="line"><span>건강·장기요양·고용보험<em id="o-insnote"></em></span><b id="o-ins"></b></div>
         <div class="line"><span>성과급에 붙는 실효 세율</span><b id="o-eff"></b></div>
         <div class="line"><span>한계 세율 구간<em id="o-brnote"></em></span><b id="o-br"></b></div>
       </div>
@@ -108,6 +109,7 @@
         <div class="line"><span>성과급 달 통장 입금액 (대략)<em>성과급 − 원천징수 − 4대보험</em></span><b id="o-paid"></b></div>
         <div class="line"><span>다음 연말정산에서 돌려받을 금액</span><b id="o-refund"></b></div>
       </div>
+      <style>.slip .line b{white-space:nowrap}</style>
       <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
       <div class="nx" id="nx" hidden></div>
     </section>
@@ -121,34 +123,34 @@
     <p>하지만 <b>진짜 세금은 1년 소득 전체로 연말정산할 때 정해져요.</b> 그래서 성과급 달에 너무 많이 뗀 부분은 다음 해 연말정산에서 돌려받아요. 반대로 성과급을 연말에 받으면 미리 떼는 금액과 실제 세금이 거의 비슷해요.</p>
     
     <details class="sec" open><summary><h2>연봉·성과급별 세후 실수령액 표</h2></summary><div class="sec-b">
-    <p>성과급을 뺀 연봉과 성과급 금액별로, 세금과 4대보험을 뗀 뒤 실제로 남는 돈이에요. 본인 1명 공제, 12월에 받는 경우 기준이에요. 같은 성과급이라도 연봉이 높을수록 높은 세율 구간에 걸려서 남는 비율이 줄어요.</p>
+    <p>성과급을 뺀 연봉과 성과급 금액별로, 세금과 4대보험을 뗀 뒤 실제로 남는 돈이에요. 2027년에 받는 성과급이고, 본인 1명 공제 기준이에요. 같은 성과급이라도 연봉이 높을수록 높은 세율 구간에 걸려서 남는 비율이 줄어요.</p>
     <div class="tbl"><table>
       <thead><tr><th>연봉＼성과급</th><th>300</th><th>500</th><th>1,000</th><th>2,000</th><th>3,000</th></tr></thead>
-      <tbody><tr><th>4,000</th><td>243</td><td>406</td><td>807</td><td>1,609</td><td>2,411</td></tr><tr><th>5,000</th><td>241</td><td>401</td><td>802</td><td>1,604</td><td>2,305</td></tr><tr><th>6,000</th><td>241</td><td>401</td><td>802</td><td>1,507</td><td>2,220</td></tr><tr><th>8,000</th><td>214</td><td>356</td><td>713</td><td>1,425</td><td>2,130</td></tr><tr><th>10,000</th><td>211</td><td>352</td><td>705</td><td>1,341</td><td>1,900</td></tr></tbody>
+      <tbody><tr><th>4,000</th><td>243</td><td>406</td><td>806</td><td>1,607</td><td>2,408</td></tr><tr><th>5,000</th><td>240</td><td>400</td><td>801</td><td>1,601</td><td>2,304</td></tr><tr><th>6,000</th><td>240</td><td>400</td><td>801</td><td>1,508</td><td>2,220</td></tr><tr><th>8,000</th><td>214</td><td>356</td><td>712</td><td>1,423</td><td>2,127</td></tr><tr><th>10,000</th><td>211</td><td>352</td><td>704</td><td>1,344</td><td>1,902</td></tr></tbody>
     </table></div>
-    <p class="hint">단위: 만원 (반올림). 예: 연봉 6,000만원에 성과급 1,000만원이면 802만원이 남아요.</p>
+    <p class="hint">단위: 만원 (반올림). 예: 연봉 6,000만원에 성과급 1,000만원이면 801만원이 남아요. 2026년 보험료로는 802만원이었어요(1만629원 차이).</p>
     <p class="hint">표는 위 계산기와 같은 계산식으로 만들었어요. 부양가족·카드·의료비 공제가 있으면 실제로 남는 돈은 조금 더 많아요.</p>
     </div></details>
     <details class="sec" open><summary><h2>같은 1,000만원, 받는 달에 따라 통장에 찍히는 돈이 달라요</h2></summary><div class="sec-b">
     <p>연봉 6,000만원인 직장인이 성과급 1,000만원을 받는다고 해 볼게요. 1년 동안 실제로 내는 세금은 언제 받든 같지만, 받는 달에 미리 떼는 세금은 크게 달라요.</p>
     <div class="tbl"><table>
       <thead><tr><th>받는 달</th><th>그달 떼는 세금</th><th>그달 통장 입금</th><th>다음 연말정산 환급</th></tr></thead>
-      <tbody><tr><th>1월</th><td>301만8,433원</td><td>648만4,827원</td><td>153만2,896원</td></tr><tr><th>2월</th><td>239만8,139원</td><td>710만5,121원</td><td>91만2,601원</td></tr><tr><th>3월</th><td>217만1,370원</td><td>733만1,890원</td><td>68만5,832원</td></tr><tr><th>6월</th><td>196만5,879원</td><td>753만7,381원</td><td>48만341원</td></tr><tr><th>12월</th><td>148만5,538원</td><td>801만7,722원</td><td>거의 없음</td></tr></tbody>
+      <tbody><tr><th>1월</th><td>300만8,396원</td><td>648만2,134원</td><td>152만4,958원</td></tr><tr><th>2월</th><td>238만4,937원</td><td>710만5,593원</td><td>90만1,500원</td></tr><tr><th>3월</th><td>216만2,406원</td><td>732만8,124원</td><td>67만8,969원</td></tr><tr><th>6월</th><td>195만1,312원</td><td>753만9,218원</td><td>46만7,875원</td></tr><tr><th>12월</th><td>148만3,437원</td><td>800만7,093원</td><td>거의 없음</td></tr></tbody>
     </table></div>
-    <p>1월에 받으면 그달 통장에는 648만4,827원만 들어오고, 더 뗀 153만2,896원은 다음 해 연말정산에서 돌려받아요. 12월에 받으면 처음부터 801만7,722원이 들어와요. 성과급이 클수록 차이도 커져요. 연봉 8,000만원에 성과급 4,000만원을 1월에 받으면 그달에 1,552만3,226원을 떼고, 연말정산에서 517만5,812원을 돌려받아요.</p>
+    <p>1월에 받으면 그달 통장에는 648만2,134원만 들어오고, 더 뗀 152만4,958원은 다음 해 연말정산에서 돌려받아요. 12월에 받으면 처음부터 800만7,093원이 들어와요. 성과급이 클수록 차이도 커져요. 연봉 8,000만원에 성과급 4,000만원을 1월에 받으면 그달에 1,549만4,758원을 떼고, 연말정산에서 520만3,193원을 돌려받아요.</p>
     <p><b>1월 성과급 통장 금액만 보고 "세금이 30~40%나 떼였다"고 놀랄 필요는 없어요.</b> 미리 많이 뗀 것일 뿐이라, 1년 뒤에 돌아와요. 다만 그 돈이 1년 동안 묶이니 큰돈을 쓸 계획이라면 받는 달 입금액 기준으로 잡아 두세요.</p>
     </div></details>
     <details class="sec" open><summary><h2>계산 과정 따라가 보기 (연봉 6,000만원 · 성과급 1,000만원)</h2></summary><div class="sec-b">
     <ol>
-      <li><b>과세표준이 늘어나요:</b> 성과급이 없을 때 과세표준은 약 3,992만원, 성과급을 더하면 약 4,892만원이에요. 둘 다 5,000만원 이하라 늘어난 부분에는 15%(지방세 포함 16.5%)가 붙어요.</li>
-      <li><b>1년 세금 증가:</b> 소득세와 지방소득세를 합쳐 148만5,538원이 늘어요. 성과급 1,000만원 전부에 16.5%가 붙지 않는 건 근로소득공제와 보험료 공제가 함께 늘어나서예요.</li>
-      <li><b>4대보험:</b> 건강보험·장기요양보험·고용보험으로 49만6,740원이 붙어요. 국민연금은 작년 소득 기준이라 올해 성과급으로는 늘지 않아요.</li>
-      <li><b>남는 돈:</b> 1,000만원 − 148만5,538원 − 49만6,740원 = <b>801만7,722원</b>. 성과급의 약 19.8%가 세금과 보험료로 나가요.</li>
+      <li><b>과세표준이 늘어나요:</b> 성과급이 없을 때 과세표준은 약 3,969만원, 성과급을 더하면 약 4,868만원이에요. 둘 다 5,000만원 이하라 늘어난 부분에는 15%(지방세 포함 16.5%)가 붙어요.</li>
+      <li><b>1년 세금 증가:</b> 소득세와 지방소득세를 합쳐 148만3,437원이 늘어요. 성과급 1,000만원 전부에 16.5%가 붙지 않는 건 근로소득공제와 보험료 공제가 함께 늘어나서예요.</li>
+      <li><b>4대보험:</b> 건강보험·장기요양보험·고용보험으로 50만9,470원이 붙어요(성과급의 5.09%). 국민연금은 작년 소득 기준이라 올해 성과급으로는 늘지 않아요.</li>
+      <li><b>남는 돈:</b> 1,000만원 − 148만3,437원 − 50만9,470원 = <b>800만7,093원</b>. 성과급의 약 19.9%가 세금과 보험료로 나가요.</li>
     </ol>
     </div></details>
     <details class="sec" open><summary><h2>성과급 세금, 흔한 오해 두 가지</h2></summary><div class="sec-b">
     <ul>
-      <li><b>"성과급 때문에 세율 구간이 올라가면 연봉 전체 세금이 늘어난다":</b> 아니에요. 높은 세율은 구간을 넘은 부분에만 붙어요. 연봉 6,000만원에 성과급 2,000만원을 받으면 과세표준이 약 3,992만원에서 약 5,793만원으로 늘어요. 이때 24%는 5,000만원을 넘는 약 793만원에만 붙고, 그 아래는 원래 세율(6%·15%) 그대로예요.</li>
+      <li><b>"성과급 때문에 세율 구간이 올라가면 연봉 전체 세금이 늘어난다":</b> 아니에요. 높은 세율은 구간을 넘은 부분에만 붙어요. 연봉 6,000만원에 성과급 2,000만원을 받으면 과세표준이 약 3,969만원에서 약 5,767만원으로 늘어요. 이때 24%는 5,000만원을 넘는 약 767만원에만 붙고, 그 아래는 원래 세율(6%·15%) 그대로예요.</li>
       <li><b>"1월에 받으면 세금을 더 낸다":</b> 아니에요. 1년 세금은 받는 달과 상관없이 같아요. 1월에 받으면 미리 떼는 돈이 많을 뿐이고, 많이 뗀 만큼 다음 연말정산에서 돌려받아요.</li>
     </ul>
     </div></details>
@@ -156,8 +158,8 @@
     <ul>
       <li><b>근로소득세:</b> 성과급은 월급과 같은 근로소득이에요. 연봉에 더해져서 높은 세율 구간에 걸리는 만큼 세금이 붙어요.</li>
       <li><b>지방소득세:</b> 근로소득세의 10%예요.</li>
-      <li><b>건강보험·장기요양보험:</b> 성과급도 보험료 대상이에요. 매달 떼는 보험료는 작년 소득 기준이라, 성과급분은 다음 해 4월 건강보험료 정산 때 추가로 내는 경우가 많아요.</li>
-      <li><b>고용보험:</b> 성과급의 0.9%예요.</li>
+      <li><b>건강보험·장기요양보험:</b> 성과급도 보험료 대상이에요. 건강보험은 3.595%, 장기요양보험은 건강보험료의 13.90%(2026년 13.14%)예요. 매달 떼는 보험료는 작년 소득 기준이라, 성과급분은 다음 해 4월 건강보험료 정산 때 추가로 내는 경우가 많아요.</li>
+      <li><b>고용보험:</b> 2027년에 받는 성과급은 1.0%, 2026년에 받은 성과급은 0.9%예요.</li>
       <li><b>국민연금:</b> 작년 소득을 기준으로 정해져서 올해 성과급으로 바로 늘지는 않아요. 이미 상한(월 659만원)에 걸려 있다면 영향이 없어요.</li>
     </ul>
     </div></details>
@@ -175,24 +177,25 @@
         <tr><td>10억원 초과</td><td>45%</td><td>49.5%</td></tr>
       </tbody>
     </table></div>
+    <p class="hint">지금 시행 중인 소득세법의 세율이고, 2027년에도 아직 그대로예요. 정부가 2026년 12월 29일에 6% 구간을 1,500만원까지, 15% 구간을 5,300만원까지 넓혀 2027년 소득부터 적용하는 방안을 발표했지만, 법이 국회를 통과해야 바뀌어요. 통과하면 이 계산기도 바로 고칠게요.</p>
     </div></details>
     <details class="sec" open><summary><h2>성과급 세금을 줄이는 방법</h2></summary><div class="sec-b">
     <ul>
       <li><b>연금저축·IRP:</b> 연 900만원까지 넣으면 세액공제를 받아요. 성과급 받은 해에 채워 넣으면 효과가 커요.</li>
       <li><b>우리사주·주식 보상:</b> 회사에 따라 성과급 일부를 주식으로 받으면 과세 시점과 방식이 달라질 수 있어요. 인사팀 안내를 확인해 주세요.</li>
     </ul>
-    <p class="hint">원천징수 금액은 근로소득 간이세액표 방식을 단순화해 계산한 추정치라 실제 명세서와 차이가 날 수 있어요. 연간 세금은 기본공제·4대보험·근로소득세액공제·자녀세액공제·표준세액공제만 반영했어요. 카드·의료비 등 다른 공제가 있으면 실제 세금은 더 줄어요.</p>
+    <p class="hint">원천징수 금액은 근로소득 간이세액표 방식을 단순화해 계산한 추정치라 실제 명세서와 차이가 날 수 있어요. 연간 세금은 기본공제·4대보험·근로소득세액공제·자녀세액공제·표준세액공제만 반영했어요. 카드·의료비 등 다른 공제가 있으면 실제 세금은 더 줄어요. 2027년 보험료율은 건강보험 7.19%(동결), 장기요양보험 0.9994%(2026. 10. 30. 장기요양위원회), 국민연금 10%, 고용보험 2.0%(2026. 12. 29. 국무회의 의결)의 근로자 몫 절반이에요.</p>
     </div></details>
     <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
-    <dl class="terms"><div><dt>기본공제 인원</dt><dd>본인을 포함해 연 소득 100만원 이하(근로소득만 있으면 총급여 500만원 이하)이고 나이 요건을 갖춘 가족 수예요. 1명당 150만원을 소득에서 빼 줘요.</dd></div><div><dt>성과급 달 원천징수</dt><dd>회사가 성과급을 줄 때 미리 떼는 세금이에요. 실제 세금은 연말정산 때 다시 계산해서 많이 뗐으면 돌려줘요.</dd></div><div><dt>성과급에 붙는 실효 세율</dt><dd>성과급 때문에 늘어나는 세금을 성과급 금액으로 나눈 비율이에요.</dd></div><div><dt>한계 세율 구간</dt><dd>소득이 조금 더 늘 때 그 늘어난 부분에 붙는 세율이에요. 내 소득이 걸린 가장 높은 구간의 세율이에요.</dd></div></dl>
+    <dl class="terms"><div><dt>기본공제 인원</dt><dd>본인을 포함해 나이 요건을 갖추고, 1년 소득이 2026년은 100만원(근로소득만 있으면 총급여 500만원), 2027년부터는 300만원(총급여 750만원) 이하인 가족 수예요. 1명당 150만원을 소득에서 빼 줘요.</dd></div><div><dt>성과급 달 원천징수</dt><dd>회사가 성과급을 줄 때 미리 떼는 세금이에요. 실제 세금은 연말정산 때 다시 계산해서 많이 뗐으면 돌려줘요.</dd></div><div><dt>성과급에 붙는 실효 세율</dt><dd>성과급 때문에 늘어나는 세금과 4대보험을 더해서 성과급 금액으로 나눈 비율이에요.</dd></div><div><dt>한계 세율 구간</dt><dd>소득이 조금 더 늘 때 그 늘어난 부분에 붙는 세율이에요. 내 소득이 걸린 가장 높은 구간의 세율이에요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>성과급 달에 세금이 너무 많이 떼였어요. 돌려받나요?</summary><p>대부분 돌려받아요. 성과급 달에는 높은 세율로 미리 떼고, 1년 소득 전체로 다시 계산하는 다음 해 연말정산에서 많이 뗀 부분을 돌려줘요.</p></details><details open><summary>성과급에도 4대보험이 붙나요?</summary><p>건강보험, 장기요양보험, 고용보험이 붙어요. 국민연금은 작년 소득 기준이라 올해 성과급으로 바로 늘지 않아요.</p></details><details open><summary>연봉 칸에는 성과급을 포함해서 넣나요?</summary><p>아니요. 성과급을 뺀 연봉(세전, 비과세 제외)을 넣고, 성과급은 금액이나 연봉의 %로 따로 넣어 주세요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "성과급 달에 세금이 너무 많이 떼였어요. 돌려받나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 돌려받아요. 성과급 달에는 높은 세율로 미리 떼고, 1년 소득 전체로 다시 계산하는 다음 해 연말정산에서 많이 뗀 부분을 돌려줘요."}}, {"@type": "Question", "name": "성과급에도 4대보험이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "건강보험, 장기요양보험, 고용보험이 붙어요. 국민연금은 작년 소득 기준이라 올해 성과급으로 바로 늘지 않아요."}}, {"@type": "Question", "name": "연봉 칸에는 성과급을 포함해서 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 성과급을 뺀 연봉(세전, 비과세 제외)을 넣고, 성과급은 금액이나 연봉의 %로 따로 넣어 주세요."}}]}</script>
+    <div class="faq"><details open><summary>성과급 달에 세금이 너무 많이 떼였어요. 돌려받나요?</summary><p>대부분 돌려받아요. 성과급 달에는 높은 세율로 미리 떼고, 1년 소득 전체로 다시 계산하는 다음 해 연말정산에서 많이 뗀 부분을 돌려줘요.</p></details><details open><summary>성과급에도 4대보험이 붙나요?</summary><p>건강보험, 장기요양보험, 고용보험이 붙어요. 국민연금은 작년 소득 기준이라 올해 성과급으로 바로 늘지 않아요.</p></details><details open><summary>2027년에 받는 성과급은 2026년보다 적게 남나요?</summary><p>조금 적게 남아요. 고용보험이 0.9%에서 1.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 올라서, 성과급 1,000만원에 붙는 보험료가 49만6,740원에서 50만9,470원으로 늘어요. 대신 보험료만큼 세금이 조금 줄어서, 연봉 5천만원이면 실제로 남는 돈은 1만629원 적어요. 위 계산기에서 &#x27;성과급 받는 해&#x27;를 바꾸면 비교할 수 있어요.</p></details><details open><summary>연봉 칸에는 성과급을 포함해서 넣나요?</summary><p>아니요. 성과급을 뺀 연봉(세전, 비과세 제외)을 넣고, 성과급은 금액이나 연봉의 %로 따로 넣어 주세요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "성과급 달에 세금이 너무 많이 떼였어요. 돌려받나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 돌려받아요. 성과급 달에는 높은 세율로 미리 떼고, 1년 소득 전체로 다시 계산하는 다음 해 연말정산에서 많이 뗀 부분을 돌려줘요."}}, {"@type": "Question", "name": "성과급에도 4대보험이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "건강보험, 장기요양보험, 고용보험이 붙어요. 국민연금은 작년 소득 기준이라 올해 성과급으로 바로 늘지 않아요."}}, {"@type": "Question", "name": "2027년에 받는 성과급은 2026년보다 적게 남나요?", "acceptedAnswer": {"@type": "Answer", "text": "조금 적게 남아요. 고용보험이 0.9%에서 1.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 올라서, 성과급 1,000만원에 붙는 보험료가 49만6,740원에서 50만9,470원으로 늘어요. 대신 보험료만큼 세금이 조금 줄어서, 연봉 5천만원이면 실제로 남는 돈은 1만629원 적어요. 위 계산기에서 '성과급 받는 해'를 바꾸면 비교할 수 있어요."}}, {"@type": "Question", "name": "연봉 칸에는 성과급을 포함해서 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 성과급을 뺀 연봉(세전, 비과세 제외)을 넣고, 성과급은 금액이나 연봉의 %로 따로 넣어 주세요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a> · <a href="https://www.nps.or.kr/" target="_blank" rel="noopener">국민연금공단</a> · <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a><br>근거 법령 원문(국가법령정보센터): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">소득세법</a></p>
-    <p class="hint">최종 업데이트: 2026-12-19</p>
+    <p class="hint">최종 업데이트: 2026-12-30</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/salary/" data-k="연봉 실수령액 계산기 (2027 반영) 2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 실수령액 계산기 (2027 반영)</strong><span>2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/salary-rank/" data-k="내 연봉 상위 몇 % 계산기 내 연봉이 전체 직장인 중, 그리고 같은 나이대 중 상위 몇 %인지 — 평균 말고 딱 가운데(중위)와 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>내 연봉 상위 몇 % 계산기</strong><span>내 연봉이 전체 직장인 중, 그리고 같은 나이대 중 상위 몇 %인지 — 평균 말고 딱 가운데(중위)와 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/raise/" data-k="연봉 인상률 계산기 인상 후 월 실수령액이 실제로 얼마나 느는지 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 인상률 계산기</strong><span>인상 후 월 실수령액이 실제로 얼마나 느는지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -208,23 +211,25 @@ function tax(T){for(const[l,r,q]of BR)if(T<=l)return[Math.max(0,T*r-q),r]}
 function earnCredit(c,G){const v=c<=1.3e6?c*.55:715000+(c-1.3e6)*.3;let lim;
   if(G<=33e6)lim=740000;else if(G<=70e6)lim=Math.max(740000-(G-33e6)*.008,660000);
   else if(G<=120e6)lim=Math.max(660000-(G-70e6)/2,500000);else lim=Math.max(500000-(G-120e6)/2,200000);return Math.min(v,lim)}
-const HI=.03595+.004724, EI=.009;
-const npsOf=G=>Math.min(G/12,6.59e6)*12*.0475;
+const INS={2026:{nps:.0475,hi:.03595+.004724,ei:.009},2027:{nps:.05,hi:.03595+.004997,ei:.01}};
+let YR=INS[2027];
+const insR=()=>YR.hi+YR.ei, npsOf=G=>Math.min(G/12,6.59e6)*12*YR.nps;
 function annual(G,npsBase,people,k9){
-  const inc=G-earnDed(G), ded=people*1.5e6+npsOf(npsBase)+G*(HI+EI);
+  const inc=G-earnDed(G), ded=people*1.5e6+npsOf(npsBase)+G*insR();
   const[t,r]=tax(Math.max(0,inc-ded));
   const kid=k9===0?0:k9===1?25e4:k9===2?55e4:55e4+(k9-2)*4e5;
   const cr=earnCredit(t,G)+kid+13e4;
   return{fin:Math.max(0,t-cr),rate:r,base:Math.max(0,inc-ded)}}
 function calc(){
+  const yr=$('yr').value==='2026'?2026:2027;YR=INS[yr];
   const S=W('salary'), B=mode==='amt'?W('bonus'):S*Math.max(0,+$('pct').value||0)/100;
   const people=Math.max(1,Math.floor(+$('people').value||1)), k9=Math.floor(+$('kids9').value||0), m=+$('month').value;
   const a0=annual(S,S,people,k9), a1=annual(S+B,S,people,k9);
-  const dTax=(a1.fin-a0.fin)*1.1, ins=B*(HI+EI), net=B-dTax-ins;
+  const dTax=(a1.fin-a0.fin)*1.1, ins=B*insR(), net=B-dTax-ins;
   const mo=S/12, m0=annual(mo*12,S,people,k9).fin/12;
   const avg=(mo*m+B)/m, mAvg=annual(avg*12,S,people,k9).fin/12;
   const wh=Math.max(0,(mAvg-m0)*m)*1.1;
-  $('o-bamt').textContent='성과급 '+man(B);$('o-net').textContent=won(net);
+  $('o-bamt').textContent=yr+'년 · 성과급 '+man(B);$('o-insnote').textContent='성과급의 '+(insR()*100).toFixed(2)+'%, 정산 때 낼 수 있어요';$('o-net').textContent=won(net);
   $('o-tax').textContent='− '+won(dTax);$('o-ins').textContent='− '+won(ins);
   $('o-eff').textContent=(B?(dTax+ins)/B*100:0).toFixed(1)+'%';
   $('o-br').textContent=Math.round(a1.rate*100)+'%';
@@ -236,7 +241,7 @@ function calc(){
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('f-amt').hidden=mode!=='amt';$('f-pct').hidden=mode==='amt';calc()}));
 document.querySelectorAll('form input,form select').forEach(el=>el.addEventListener('input',calc));
-$('reset').addEventListener('click',()=>{$('salary').value=8000;$('bonus').value=4000;$('pct').value=50;$('month').value='1';$('people').value=1;$('kids9').value=0;document.querySelector('.seg button').click()});
+$('reset').addEventListener('click',()=>{$('yr').value='2027';$('salary').value=8000;$('bonus').value=4000;$('pct').value=50;$('month').value='1';$('people').value=1;$('kids9').value=0;document.querySelector('.seg button').click()});
 calc();
 </script>
 <script>
@@ -481,14 +486,14 @@ function draw(){
   const B=md==='amt'?NXv('bonus')*1e4:S*NXv('pct')/100;
   const people=Math.max(1,Math.floor(NXv('people')||1)),k9=Math.floor(NXv('kids9')),m=+document.getElementById('month').value||12;
   if(!(S>0&&B>0)||typeof annual!=='function'){box.hidden=true;return}box.hidden=false;
-  const a0=annual(S,S,people,k9),a1=annual(S+B,S,people,k9),HIx=.03595+.004724+.009;
+  const a0=annual(S,S,people,k9),a1=annual(S+B,S,people,k9),HIx=insR(),y=+document.getElementById('yr').value||2027,now=new Date();
   const dTax=(a1.fin-a0.fin)*1.1,ins=B*HIx,net=B-dTax-ins;
   const mo=S/12,m0=annual(mo*12,S,people,k9).fin/12,avg=(mo*m+B)/m,wh=Math.max(0,(annual(avg*12,S,people,k9).fin/12-m0)*m)*1.1,ref=wh-dTax;
   const G=S+B,rate=G<=55e6?.165:.132,x=Math.min(9e6,Math.floor(B/1e5)*1e5),cr=Math.min(x*rate,a1.fin*1.1);
   const gm=Math.round(G/1e4),out=[];let i=0;
-  if(cr>=1e4){const ps=Math.min(6e6,x),ir=x-ps,dec=new Date().getMonth()===11;
+  if(cr>=1e4){const ps=Math.min(6e6,x),ir=x-ps,dec=now.getMonth()===11&&now.getFullYear()===y;
     out.push(NXrow(++i,`<p>성과급 중 <b>${NXm(x)}</b>을 연금저축·IRP에 넣으면, 연말정산에서 세금 <b>${NXw(cr)}</b>을 돌려받아요.</p><small>총급여 ${gm.toLocaleString('ko-KR')}만원이라 넣은 돈의 ${(rate*100).toFixed(1)}% · 1년 한도 900만원 중 아직 안 채운 만큼만${dec?' · 올해분은 12월 31일까지 넣어야 해요':''}</small>`,[[`/pension-tax-credit/?`+NXq({inc:gm,ps:Math.round(ps/1e4),irp:Math.round(ir/1e4)}),'내 금액으로 세액공제 계산']]))}
-  if(ref>1e5)out.push(NXrow(++i,`<p>${m}월 통장엔 <b>${NXw(B-wh-ins)}</b>만 들어와요. 더 뗀 <b>${NXw(ref)}</b>은 다음 해 2월 연말정산 때 돌아오니, 큰돈 쓸 계획은 입금액 기준으로 잡으세요.</p>`,[[`/year-end-check/?`+NXq({sal:gm}),'올해 연말정산 환급 진단']]));
+  if(ref>1e5)out.push(NXrow(++i,`<p>${m}월 통장엔 <b>${NXw(B-wh-ins)}</b>만 들어와요. 더 뗀 <b>${NXw(ref)}</b>은 다음 해 2월 연말정산 때 돌아오니, 큰돈 쓸 계획은 입금액 기준으로 잡으세요.</p>`,y===2026?[[`/year-end-check/?`+NXq({sal:gm}),'2026년 연말정산 환급 진단']]:[]));
   out.push(NXrow(++i,`<p>남는 <b>${NXm(net)}</b>, 그냥 두면 이자가 거의 없어요. 예금에 넣을지, 대출을 먼저 갚을지 숫자로 비교해 보세요.</p>`,[[`/deposit-compare/?`+NXq({amt:Math.max(100,Math.round(net/1e6)*100)}),'은행 17곳 예금 이자 비교'],['/prepayment-fee/','대출 미리 갚을 때 수수료']]));
   out.push(NXrow(++i,`<p>성과급 받기 전에 퇴사·이직을 고민 중이라면, 며칠만 더 다녀도 받는 돈이 크게 달라질 수 있어요.</p>`,[['/quit-check/','퇴사 전 돈 체크 (질문 7개)']]));
   box.innerHTML='<h3>이 성과급, 이렇게 하면 더 남아요</h3>'+out.join('');
