@@ -53,7 +53,8 @@
         <label for="start">입사일<input id="start" type="date" value="2017-03-02"></label>
         <label for="end">퇴사일<input id="end" type="date" value="2026-12-31"><span class="hint">마지막 근무일 다음 날</span></label>
       </div>
-      <label for="pay3">퇴사 전 3개월 급여 합계 (만원)<input id="pay3" data-warn="30000" type="number" inputmode="decimal" min="0" step="1" value="1500"><span class="hint">기본급+고정수당, 세전</span></label>
+      <label for="pay3">퇴사 전 3개월 급여 합계 (만원)<input id="pay3" data-warn="30000" type="number" inputmode="decimal" min="0" step="1" value="1500"><span class="hint">기본급·수당·야근수당을 모두 더한 세전 금액</span></label>
+      <label for="fix">매달 고정 월급 (만원)<input id="fix" data-warn="10000" type="number" inputmode="decimal" min="0" step="1" value=""><span class="hint">통상임금이에요. 기본급 + 매달 같은 수당 + 정기상여금 ÷ 12 (야근수당·성과급은 빼요). 모르면 비워 두세요</span></label>
       <div class="row2">
         <label for="bonus">1년 상여금 (만원)<input id="bonus" data-warn="100000" type="number" inputmode="decimal" min="0" step="1" value="600"></label>
         <label for="leave">1년 연차수당 (만원)<input id="leave" data-warn="10000" type="number" inputmode="decimal" min="0" step="1" value="60"></label>
@@ -64,9 +65,11 @@
       <h2>퇴직금 계산 결과 <small id="o-ten"></small></h2>
       <div class="total"><span>세후 실수령액</span><b id="o-net"></b></div>
       <div class="status ok" id="o-status"></div>
+      <p id="o-cmp" aria-live="polite" style="margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:13.5px;line-height:1.55;word-break:keep-all" hidden></p>
       <div class="lines">
         <div class="line"><span>1일 평균임금<em id="o-avgnote"></em></span><b id="o-avg"></b></div>
-        <div class="line"><span>퇴직금 (세전)<em>평균임금 × 30일 × 재직일수 ÷ 365</em></span><b id="o-gross"></b></div>
+        <div class="line"><span>1일 통상임금<em id="o-ordnote"></em></span><b id="o-ord"></b></div>
+        <div class="line"><span>퇴직금 (세전)<em id="o-basis">평균임금 × 30일 × 재직일수 ÷ 365</em></span><b id="o-gross"></b></div>
         <div class="line"><span>퇴직소득세</span><b id="o-tax"></b></div>
         <div class="line"><span>지방소득세</span><b id="o-local"></b></div>
         <div class="line"><span>실효세율</span><b id="o-eff"></b></div>
@@ -78,9 +81,11 @@
   </div>
   <article>
     <h2>퇴직금 계산 방법</h2>
-    <p><b>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</b></p>
+    <p><b>퇴직금 = 1일 평균임금(통상임금이 더 크면 통상임금) × 30일 × (재직일수 ÷ 365)</b></p>
     <ul>
       <li><b>1일 평균임금:</b> 퇴사 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수(89~92일)로 나눠요.</li>
+      <li><b>1일 통상임금:</b> 매달 고정으로 받는 월급을 209시간으로 나누고 8시간을 곱해요(주 40시간 근무 기준).</li>
+      <li>평균임금이 통상임금보다 적으면 <b>통상임금으로 계산해요</b>(근로기준법 제2조 제2항). 월급이 매달 똑같은 고정급이면 보통 통상임금이 더 커요.</li>
       <li>1년 상여금과 연차수당은 <b>3/12</b>만큼만 3개월 임금에 더해요.</li>
       <li>1년 이상 일하고, 4주 평균 주 15시간 이상 근무했다면 받을 수 있어요.</li>
     </ul>
@@ -110,21 +115,31 @@
     </div></details>
 <!-- v91 -->
     <details class="sec" open><summary><h2>월급·근속연수별 퇴직금 (대략)</h2></summary><div class="sec-b">
-    <p>상여금·연차수당 없이 매달 같은 월급(세전)을 받았다고 가정한 대략의 금액이에요. 퇴직금은 거의 <b>월급 × 근속연수</b>와 비슷해요.</p>
+    <p>상여금·연차수당 없이 매달 같은 월급(세전)을 받았다고 가정하고, 먼저 평균임금으로 계산한 대략의 금액이에요. 이 기준으로는 거의 <b>월급 × 근속연수</b>와 비슷해요.</p>
     <div class="tbl"><table>
       <thead><tr><th>세전 월급</th><th>1년</th><th>3년</th><th>5년</th><th>10년</th></tr></thead>
       <tbody>
-        <tr><td>250만원</td><td>약 245만원</td><td>약 734만원</td><td>약 1,223만원</td><td>약 2,447만원</td></tr>
-        <tr><td>300만원</td><td>약 293만원</td><td>약 880만원</td><td>약 1,468만원</td><td>약 2,936만원</td></tr>
-        <tr><td>400만원</td><td>약 391만원</td><td>약 1,174만원</td><td>약 1,958만원</td><td>약 3,915만원</td></tr>
-        <tr><td>500만원</td><td>약 489만원</td><td>약 1,467만원</td><td>약 2,447만원</td><td>약 4,894만원</td></tr>
+        <tr><td>250만원</td><td>약 245만원</td><td>약 734만원</td><td>약 1,223만원</td><td>약 2,446만원</td></tr>
+        <tr><td>300만원</td><td>약 293만원</td><td>약 880만원</td><td>약 1,467만원</td><td>약 2,936만원</td></tr>
+        <tr><td>400만원</td><td>약 391만원</td><td>약 1,174만원</td><td>약 1,957만원</td><td>약 3,914만원</td></tr>
+        <tr><td>500만원</td><td>약 489만원</td><td>약 1,467만원</td><td>약 2,446만원</td><td>약 4,893만원</td></tr>
       </tbody>
     </table></div>
-    <p>퇴사 전 3개월이 92일(예: 10~12월)인 경우로 계산했어요. 3개월 날짜 수가 89~90일이면 1일 평균임금이 조금 올라가서 퇴직금도 약간 늘어요. 성과급·상여금이 있었다면 1년치의 3/12가 더해져서 위 금액보다 커져요.</p>
+    <p><b>월급이 매달 똑같은 고정급이면</b> 통상임금이 더 커서 이렇게 계산해요. 1년에 월급의 약 1.15배씩 쌓여요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>고정 월급</th><th>1년</th><th>3년</th><th>5년</th><th>10년</th></tr></thead>
+      <tbody>
+        <tr><td>250만원</td><td>약 287만원</td><td>약 861만원</td><td>약 1,435만원</td><td>약 2,872만원</td></tr>
+        <tr><td>300만원</td><td>약 344만원</td><td>약 1,033만원</td><td>약 1,722만원</td><td>약 3,446만원</td></tr>
+        <tr><td>400만원</td><td>약 459만원</td><td>약 1,378만원</td><td>약 2,297만원</td><td>약 4,595만원</td></tr>
+        <tr><td>500만원</td><td>약 574만원</td><td>약 1,722만원</td><td>약 2,871만원</td><td>약 5,743만원</td></tr>
+      </tbody>
+    </table></div>
+    <p>퇴사 전 3개월이 92일(예: 10~12월)인 경우로 계산했어요. 3개월 날짜 수가 89~90일이면 1일 평균임금이 조금 올라가서 퇴직금도 약간 늘어요. 성과급·상여금이 있었다면 1년치의 3/12가 더해져서 평균임금이 커져요. 두 기준 가운데 큰 쪽으로 받아요.</p>
     </div></details>
     <details class="sec" open><summary><h2>퇴직금이 달라지는 상황</h2></summary><div class="sec-b">
     <ul>
-      <li><b>퇴사 직전 3개월에 수당이 많았던 경우</b> — 야근·휴일근무 수당이 많던 달이 들어가면 평균임금이 올라가요. 반대로 무급휴직이나 결근이 있던 달은 퇴직금이 줄 수 있어요.</li>
+      <li><b>퇴사 직전 3개월에 수당이 많았던 경우</b> — 야근·휴일근무 수당이 많던 달이 들어가면 평균임금이 올라가요. 반대로 무급휴직이나 결근이 있던 달이 있으면 평균임금이 내려가지만, 통상임금보다 적게 계산하지는 않아요.</li>
       <li><b>육아휴직·출산휴가·산재 휴업</b> — 이 기간과 그 기간에 받은 돈은 평균임금 계산에서 빼요. 휴직 때문에 퇴직금이 깎이지 않아요.</li>
       <li><b>계약직에서 정규직으로 전환</b> — 중간에 끊김 없이 이어졌다면 계약직 기간도 근속연수에 들어가요.</li>
       <li><b>딱 1년 일하고 퇴사</b> — 퇴직금은 받아요. 다만 2년차 연차 15일은 1년을 넘겨 하루 더 근로관계가 있어야 생겨요(<a href="/annual-leave/">연차 계산기</a> 참고).</li>
@@ -144,14 +159,14 @@
     </div></details>
     <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
-    <dl class="terms"><div><dt>지방소득세</dt><dd>소득세의 10%를 지방자치단체에 함께 내는 세금이에요.</dd></div><div><dt>실효세율</dt><dd>실제로 내는 세금을 전체 소득으로 나눈 비율이에요. 구간별 세율보다 낮게 나와요.</dd></div><div><dt>1일 평균임금</dt><dd>퇴사 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 금액이에요. 퇴직금과 실업급여의 기준이에요.</dd></div><div><dt>퇴직소득세</dt><dd>퇴직금에 붙는 세금이에요. 근속연수공제와 환산급여공제가 커서 같은 금액의 근로소득보다 세금이 훨씬 적어요.</dd></div></dl>
+    <dl class="terms"><div><dt>지방소득세</dt><dd>소득세의 10%를 지방자치단체에 함께 내는 세금이에요.</dd></div><div><dt>실효세율</dt><dd>실제로 내는 세금을 전체 소득으로 나눈 비율이에요. 구간별 세율보다 낮게 나와요.</dd></div><div><dt>1일 평균임금</dt><dd>퇴사 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 금액이에요. 퇴직금과 실업급여의 기준이에요.</dd></div><div><dt>퇴직소득세</dt><dd>퇴직금에 붙는 세금이에요. 근속연수공제와 환산급여공제가 커서 같은 금액의 근로소득보다 세금이 훨씬 적어요.</dd></div><div><dt>1일 통상임금</dt><dd>하루 소정근로시간(보통 8시간)만큼의 통상임금이에요. 남은 연차 하루당 받는 연차수당이 이 금액이에요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>1년이 안 돼서 퇴사하면 퇴직금이 없나요?</summary><p>네, 원칙적으로 1년 이상 일하고 4주 평균 주 15시간 이상 근무해야 퇴직금을 받을 수 있어요.</p></details><details open><summary>퇴직금은 언제까지 받아야 하나요?</summary><p>퇴직한 날부터 14일 안에 받아야 해요. 회사와 합의하면 기한을 늘릴 수 있어요.</p></details><details open><summary>평균임금이 통상임금보다 적으면 어떻게 하나요?</summary><p>근로기준법에 따라 통상임금을 평균임금으로 보고 퇴직금을 계산해요. 휴직 등으로 최근 3개월 급여가 적었던 경우가 해당돼요.</p></details><details open><summary>딱 1년(365일) 일하고 그만둬도 퇴직금이 나오나요?</summary><p>네. 1년 이상 계속 일하고 4주 평균 주 15시간 이상이었다면 퇴직금이 나와요. 연차 15일과는 기준이 달라요.</p></details><details open><summary>퇴직금을 14일 넘게 안 주면 어떻게 돼요?</summary><p>합의 없이 늦으면 지연 이자(연 20%)를 청구할 수 있고, 고용노동부에 진정을 낼 수 있어요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1년이 안 돼서 퇴사하면 퇴직금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 원칙적으로 1년 이상 일하고 4주 평균 주 15시간 이상 근무해야 퇴직금을 받을 수 있어요."}}, {"@type": "Question", "name": "퇴직금은 언제까지 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직한 날부터 14일 안에 받아야 해요. 회사와 합의하면 기한을 늘릴 수 있어요."}}, {"@type": "Question", "name": "평균임금이 통상임금보다 적으면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로기준법에 따라 통상임금을 평균임금으로 보고 퇴직금을 계산해요. 휴직 등으로 최근 3개월 급여가 적었던 경우가 해당돼요."}}, {"@type": "Question", "name": "딱 1년(365일) 일하고 그만둬도 퇴직금이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1년 이상 계속 일하고 4주 평균 주 15시간 이상이었다면 퇴직금이 나와요. 연차 15일과는 기준이 달라요."}}, {"@type": "Question", "name": "퇴직금을 14일 넘게 안 주면 어떻게 돼요?", "acceptedAnswer": {"@type": "Answer", "text": "합의 없이 늦으면 지연 이자(연 20%)를 청구할 수 있고, 고용노동부에 진정을 낼 수 있어요."}}]}</script>
+    <div class="faq"><details open><summary>1년이 안 돼서 퇴사하면 퇴직금이 없나요?</summary><p>네, 원칙적으로 1년 이상 일하고 4주 평균 주 15시간 이상 근무해야 퇴직금을 받을 수 있어요.</p></details><details open><summary>퇴직금은 언제까지 받아야 하나요?</summary><p>퇴직한 날부터 14일 안에 받아야 해요. 회사와 합의하면 기한을 늘릴 수 있어요.</p></details><details open><summary>평균임금이 통상임금보다 적으면 어떻게 하나요?</summary><p>근로기준법에 따라 통상임금으로 계산해요. 월급이 매달 똑같은 고정급이면 보통 통상임금이 더 커요. 월급 300만원이면 하루 평균임금은 97,826원(3개월 92일), 하루 통상임금은 114,833원이라 통상임금 기준이 돼요. 휴직이나 결근으로 최근 3개월 급여가 적었던 경우도 마찬가지예요.</p></details><details open><summary>딱 1년(365일) 일하고 그만둬도 퇴직금이 나오나요?</summary><p>네. 1년 이상 계속 일하고 4주 평균 주 15시간 이상이었다면 퇴직금이 나와요. 연차 15일과는 기준이 달라요.</p></details><details open><summary>퇴직금을 14일 넘게 안 주면 어떻게 돼요?</summary><p>합의 없이 늦으면 지연 이자(연 20%)를 청구할 수 있고, 고용노동부에 진정을 낼 수 있어요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1년이 안 돼서 퇴사하면 퇴직금이 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 원칙적으로 1년 이상 일하고 4주 평균 주 15시간 이상 근무해야 퇴직금을 받을 수 있어요."}}, {"@type": "Question", "name": "퇴직금은 언제까지 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직한 날부터 14일 안에 받아야 해요. 회사와 합의하면 기한을 늘릴 수 있어요."}}, {"@type": "Question", "name": "평균임금이 통상임금보다 적으면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "근로기준법에 따라 통상임금으로 계산해요. 월급이 매달 똑같은 고정급이면 보통 통상임금이 더 커요. 월급 300만원이면 하루 평균임금은 97,826원(3개월 92일), 하루 통상임금은 114,833원이라 통상임금 기준이 돼요. 휴직이나 결근으로 최근 3개월 급여가 적었던 경우도 마찬가지예요."}}, {"@type": "Question", "name": "딱 1년(365일) 일하고 그만둬도 퇴직금이 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1년 이상 계속 일하고 4주 평균 주 15시간 이상이었다면 퇴직금이 나와요. 연차 15일과는 기준이 달라요."}}, {"@type": "Question", "name": "퇴직금을 14일 넘게 안 주면 어떻게 돼요?", "acceptedAnswer": {"@type": "Answer", "text": "합의 없이 늦으면 지연 이자(연 20%)를 청구할 수 있고, 고용노동부에 진정을 낼 수 있어요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a><br>근거 법령 원문(국가법령정보센터): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B3%B4%EC%9E%A5%EB%B2%95" target="_blank" rel="noopener">근로자퇴직급여 보장법</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener">근로기준법</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">소득세법</a></p>
-    <p class="hint">최종 업데이트: 2026-12-19</p>
+    <p class="hint">최종 업데이트: 2026-12-29</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/quit-timing/" data-k="퇴사 시기 비교 계산기 12월 말·1월 초 등 퇴사 날짜별 퇴직금·연차수당·성과급 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>퇴사 시기 비교 계산기</strong><span>12월 말·1월 초 등 퇴사 날짜별 퇴직금·연차수당·성과급 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/erp/" data-k="희망퇴직(ERP) 위로금 계산기 2N+α 위로금과 퇴직금을 합친 세후 실수령액 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>희망퇴직(ERP) 위로금 계산기</strong><span>2N+α 위로금과 퇴직금을 합친 세후 실수령액 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/unemployment/" data-k="실업급여 계산기 하루 구직급여와 받는 기간, 총액 계산 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>실업급여 계산기</strong><span>하루 구직급여와 받는 기간, 총액 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -177,18 +192,26 @@ function calc(){
   if(!s||!e||e<=s){st.className='status warn';st.textContent='퇴사일은 입사일보다 뒤여야 해요.';return}
   const work=dd(s,e), d3=dd(addM(e,-3),e);
   const wage3=W('pay3')+W('bonus')*3/12+W('leave')*3/12, avg=wage3/d3;
-  const m=monthsBetween(s,e), y=yearsCeil(s,e);
+  const fx=W('fix'), ord=fx/209*8, byOrd=ord>avg, m3=W('pay3')/3, cmp=$('o-cmp');  // v107: 통상임금이 평균임금보다 크면 통상임금으로 (근로기준법 제2조 제2항)
+  const m=monthsBetween(s,e), y=yearsCeil(s,e), sv=d=>Math.floor(d*30*work/365), mr=v=>man(Math.round(v/1e4)*1e4);
   $('o-ten').textContent=`재직 ${Math.floor(m/12)}년 ${m%12}개월 · ${work.toLocaleString('ko-KR')}일`;
   $('o-avg').textContent=won(avg);$('o-avgnote').textContent=`${man(wage3)} ÷ ${d3}일`;
+  $('o-ord').textContent=fx?won(ord):'–';$('o-ordnote').textContent=fx?`${man(fx)} ÷ 209시간 × 8시간`:'고정 월급을 넣으면 비교해요';
+  $('o-basis').textContent=(byOrd?'통상임금':'평균임금')+' × 30일 × 재직일수 ÷ 365';
+  let c='';
+  if(!fx){const g=m3/209*8;if(g>avg)c=`최근 3개월 급여가 모두 고정급이라면 통상임금 기준이 돼서 세전 퇴직금이 약 ${mr(sv(g))}이에요. '매달 고정 월급' 칸에 ${(Math.round(m3/1000)/10).toLocaleString('ko-KR')}을 넣어 비교해 보세요.`}
+  else if(byOrd)c=`통상임금이 더 커서 통상임금으로 계산했어요. 평균임금으로만 계산한 금액보다 약 ${mr(sv(ord)-sv(avg))} 많아요.`+(fx>m3*1.02?' 고정 월급이 최근 3개월 급여보다 커요. 휴직이나 결근이 있었는지, 숫자를 맞게 넣었는지 확인해 주세요.':'');
+  else c='평균임금이 더 커서 평균임금으로 계산했어요.';
+  cmp.textContent=c;cmp.hidden=!c||work<365;
   if(work<365){st.className='status warn';st.textContent='재직 기간이 1년 미만이라 법정 퇴직금 대상이 아니에요.';['o-gross','o-tax','o-local','o-eff','o-net'].forEach(i=>$(i).textContent='–');$('o-steps').innerHTML='';return}
-  const P=Math.floor(avg*30*work/365), r=retTax(P,y);
+  const P=sv(Math.max(avg,ord)), r=retTax(P,y);
   $('o-gross').textContent=won(P);$('o-tax').textContent='− '+won(r.tax);$('o-local').textContent='− '+won(r.local);
   $('o-eff').textContent=(P?((r.tax+r.local)/P*100):0).toFixed(2)+'%';$('o-net').textContent=won(P-r.tax-r.local);
   $('o-steps').innerHTML=[['세법상 근속연수',y+'년'],['근속연수공제',won(r.td)],['환산급여',won(r.conv)],['환산급여공제',won(r.cd)],['과세표준',won(r.base)],['퇴직소득세',won(r.tax)]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
   st.className='status ok';st.textContent=`IRP로 받아 연금으로 나눠 받으면 퇴직소득세가 약 ${man((r.tax+r.local)*.3)} 줄어요.`;
 }
 document.querySelectorAll('form input').forEach(el=>el.addEventListener('input',calc));
-$('reset').addEventListener('click',()=>{$('start').value='2017-03-02';$('end').value='2026-12-31';$('pay3').value=1500;$('bonus').value=600;$('leave').value=60;calc()});
+$('reset').addEventListener('click',()=>{$('start').value='2017-03-02';$('end').value='2026-12-31';$('pay3').value=1500;$('fix').value='';$('bonus').value=600;$('leave').value=60;calc()});
 calc();
 </script>
 <script>
