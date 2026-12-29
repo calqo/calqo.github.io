@@ -184,7 +184,7 @@
       <li><b>연금저축·IRP:</b> 연 900만원까지 넣으면 세액공제를 받아요. 성과급 받은 해에 채워 넣으면 효과가 커요.</li>
       <li><b>우리사주·주식 보상:</b> 회사에 따라 성과급 일부를 주식으로 받으면 과세 시점과 방식이 달라질 수 있어요. 인사팀 안내를 확인해 주세요.</li>
     </ul>
-    <p class="hint">원천징수 금액은 근로소득 간이세액표 방식을 단순화해 계산한 추정치라 실제 명세서와 차이가 날 수 있어요. 연간 세금은 기본공제·4대보험·근로소득세액공제·자녀세액공제·표준세액공제만 반영했어요. 카드·의료비 등 다른 공제가 있으면 실제 세금은 더 줄어요. 2027년 보험료율은 건강보험 7.19%(동결), 장기요양보험 0.9994%(2026. 10. 30. 장기요양위원회), 국민연금 10%, 고용보험 2.0%(2026. 12. 29. 국무회의 의결)의 근로자 몫 절반이에요.</p>
+    <p class="hint">원천징수 금액은 근로소득 간이세액표 방식을 단순화해 계산한 추정치라 실제 명세서와 차이가 날 수 있어요. 연간 세금은 기본공제·4대보험·근로소득세액공제·자녀세액공제만 반영했고, 건강·고용보험료 공제와 표준세액공제(13만원)는 함께 받을 수 없어서 세금이 적은 쪽으로 계산했어요. 카드·의료비 등 다른 공제가 있으면 실제 세금은 더 줄어요. 2027년 보험료율은 건강보험 7.19%(동결), 장기요양보험 0.9994%(2026. 10. 30. 장기요양위원회), 국민연금 10%, 고용보험 2.0%(2026. 12. 29. 국무회의 의결)의 근로자 몫 절반이에요.</p>
     </div></details>
     <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
@@ -215,11 +215,10 @@ const INS={2026:{nps:.0475,hi:.03595+.004724,ei:.009},2027:{nps:.05,hi:.03595+.0
 let YR=INS[2027];
 const insR=()=>YR.hi+YR.ei, npsOf=G=>Math.min(G/12,6.59e6)*12*YR.nps;
 function annual(G,npsBase,people,k9){
-  const inc=G-earnDed(G), ded=people*1.5e6+npsOf(npsBase)+G*insR();
-  const[t,r]=tax(Math.max(0,inc-ded));
-  const kid=k9===0?0:k9===1?25e4:k9===2?55e4:55e4+(k9-2)*4e5;
-  const cr=earnCredit(t,G)+kid+13e4;
-  return{fin:Math.max(0,t-cr),rate:r,base:Math.max(0,inc-ded)}}
+  const inc=G-earnDed(G), ded=people*1.5e6+npsOf(npsBase), kid=k9===0?0:k9===1?25e4:k9===2?55e4:55e4+(k9-2)*4e5;
+  // 건강·고용보험료 공제와 표준세액공제 13만원은 둘 중 세금이 적은 쪽 하나만
+  const one=(d,c)=>{const base=Math.max(0,inc-ded-d),[t,r]=tax(base);return{fin:Math.max(0,t-earnCredit(t,G)-kid-c),rate:r,base}};
+  const a=one(G*insR(),0),b=one(0,13e4);return b.fin<a.fin?b:a}
 function calc(){
   const yr=$('yr').value==='2026'?2026:2027;YR=INS[yr];
   const S=W('salary'), B=mode==='amt'?W('bonus'):S*Math.max(0,+$('pct').value||0)/100;
