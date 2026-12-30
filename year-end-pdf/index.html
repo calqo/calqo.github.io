@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>연말정산 간소화 PDF 자동 진단 2026 · 올리면 공제 빠진 것 확인 | 캘코</title>
 <meta name="description" content="홈택스 연말정산 간소화 PDF를 넣으면 카드 25% 문턱·의료비 3%·실손보험금 빼기·청약·전세대출 400만원 한도까지 항목별로 진단해요. PDF는 서버로 보내지 않아요.">
@@ -441,7 +442,7 @@ function earnDed(G){let d;if(G<=5e6)d=G*.7;else if(G<=15e6)d=3.5e6+(G-5e6)*.4;el
 const BR=[[14e6,.06],[50e6,.15],[88e6,.24],[150e6,.35],[300e6,.38],[500e6,.40],[1e9,.42],[Infinity,.45]];
 const rateOf=T=>{for(const[l,r]of BR)if(T<=l)return r};
 const S={sal:'5000',kids:'0',house:'hh'};
-const q0=new URLSearchParams(location.search);['sal','kids','house'].forEach(k=>{if(q0.has(k))S[k]=q0.get(k)});
+const q0=new URLSearchParams(CQ);['sal','kids','house'].forEach(k=>{if(q0.has(k))S[k]=q0.get(k)});
 let LAST=null,DATA=null,DEMO=false;
 
 // ---- 1. 카드 공제 (조특법 126조의2, 2026년 귀속)
@@ -659,12 +660,12 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ie=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
 function fold(l){const e=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=e.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
 const cut=(s,k)=>s.length>k?s.slice(0,k-1)+'…':s;
-function desc(it){return '마감: '+it.due+(it.x?'\n'+cut(it.x,260):'')+'\n\n내 결과 다시 보기: '+location.href+'\n(캘코 calqo.kr — 숫자는 홈택스·회사·은행 안내로 꼭 확인하세요)'}
+function desc(it){return '마감: '+it.due+(it.x?'\n'+cut(it.x,260):'')+'\n\n내 결과 다시 보기: '+cqu()+'\n(캘코 calqo.kr — 숫자는 홈택스·회사·은행 안내로 꼭 확인하세요)'}
 function ics(list){const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calqo.kr//diag//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:캘코 마감일'];
   list.forEach((it,i)=>{const e=new Date(it.d);e.setDate(e.getDate()+1);
     L.push('BEGIN:VEVENT','UID:'+ymd(it.d)+'-'+i+'-'+Math.random().toString(36).slice(2,10)+'@calqo.kr','DTSTAMP:'+st,
-      'DTSTART;VALUE=DATE:'+ymd(it.d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+ie('[캘코] '+it.t),'DESCRIPTION:'+ie(desc(it)),'URL:'+location.href,'TRANSP:TRANSPARENT',
+      'DTSTART;VALUE=DATE:'+ymd(it.d),'DTEND;VALUE=DATE:'+ymd(e),'SUMMARY:'+ie('[캘코] '+it.t),'DESCRIPTION:'+ie(desc(it)),'URL:'+cqu(),'TRANSP:TRANSPARENT',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('내일 마감 · '+it.t),'TRIGGER:-PT15H','END:VALARM',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie('오늘 마감 · '+it.t),'TRIGGER:PT9H','END:VALARM','END:VEVENT')});
   L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
