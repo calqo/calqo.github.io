@@ -55,7 +55,7 @@
     <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#home">부동산</a></div>
     <h1>집 지금 살까 기다릴까 계산기</h1>
     <p class="lead">사려는 집값과 대출, 지금 사는 전세·월세, 가진 현금을 넣으면 기다리는 동안 드는 이자·세금과 집값이 떨어져 아끼는 돈을 비교해, 집값이 몇 % 넘게 떨어져야 기다린 게 이득인지 본전 선을 계산해요.</p>
-    <span class="tag">주담대·전세대출 금리 2026년 10월 · 취득세·보유세 2026년 기준</span>
+    <span class="tag">주담대·전세대출 금리 2026년 10월 · 취득세 2027년 · 보유세 2026년 기준</span>
   </header>
   <div class="grid">
     <form class="panel" onsubmit="return false">
@@ -79,7 +79,8 @@
         <label for="rate">주담대 금리 (연 %)<input id="rate" type="number" inputmode="decimal" min="0" step="0.01" value="4.98"><span class="hint">10월 신규 평균 4.98%</span></label>
         <label for="term">갚는 기간 (년)<input id="term" type="number" inputmode="numeric" min="1" max="50" step="1" value="30"><span class="hint">원리금균등</span></label>
       </div>
-      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="first" type="checkbox" style="width:auto"> 생애최초 주택 구입 (취득세 200만원 감면)</label>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="first" type="checkbox" style="width:auto"> 생애최초 주택 구입 (취득세 200만원까지 감면)</label>
+      <div id="u40-w" hidden><label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="u40" type="checkbox" style="width:auto"> 만 40세 미만이에요 (취득세 감면 300만원까지)</label></div>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="big" type="checkbox" style="width:auto"> 전용 85㎡ 초과 (농특세 0.2%)</label>
       <div class="bw-grp">지금 사는 집</div>
       <label for="live">지금 사는 곳<select id="live"><option value="jeonse" selected>전세</option><option value="monthly">월세</option><option value="none">부모님 집 등 (주거비 없음)</option></select></label>
@@ -178,7 +179,7 @@
     <div class="faq"><details open><summary>집값이 그대로인데 왜 기다리는 게 이득으로 나와요?</summary><p>지금 사면 그날부터 주담대 이자와 보유세를 내고, 내 돈은 집에 묶여 예금 이자를 못 받아요. 기다리면 그동안 전세대출 이자(또는 월세)만 내요. 요즘처럼 주담대 금리가 전세대출 금리보다 높고 대출이 크면, 집값이 그대로여도 기다리는 쪽 비용이 더 적게 나올 수 있어요. 대신 그만큼 집값이 오르면 바로 역전돼요.</p></details><details open><summary>갚은 원금도 비용으로 계산했나요?</summary><p>아니요. 주담대 월 상환액 중 원금은 빚이 줄어드는 것이라 비용이 아니에요. 이자만 비용으로 넣었어요. 그래서 월 상환액이 전세 비용보다 훨씬 커 보여도 실제 비용 차이는 더 작아요.</p></details><details open><summary>집값이 얼마나 떨어질지는 어떻게 알아요?</summary><p>아무도 정확히 몰라요. 그래서 이 계산기는 예측 대신 &#x27;몇 % 넘게 떨어져야 기다린 보람이 있는지&#x27; 본전 선을 알려 드려요. 그 숫자가 내가 생각하는 하락 폭보다 크면 지금 사는 쪽, 작으면 기다리는 쪽이 유리한 셈이에요.</p></details><details open><summary>기다리는 동안 대출 규제나 금리가 바뀌면요?</summary><p>이 계산은 지금 대출 조건이 기다린 뒤에도 같다고 봤어요. 금리가 더 오르면 기다린 뒤 대출 이자가 늘고, 규제가 바뀌면 대출 한도 자체가 달라질 수 있어요. 대출 한도는 주담대 한도 계산기로, 금리 부담은 대출 금리 바뀌는 달력으로 따로 확인해 보세요.</p></details><details open><summary>보유세는 어떻게 계산했어요?</summary><p>공시가격을 시세의 69%(2026년 공동주택 현실화율)로 보고 1세대 1주택 재산세(도시지역분·지방교육세 포함)와 종부세를 계산해 기다리는 기간만큼 나눴어요. 재산세는 실제로는 매년 6월 1일 집 주인이 1년치를 내서, 잔금일에 따라 0원이 될 수도 있어요. 고지서 금액을 알면 &#x27;1년 보유세&#x27; 칸에 넣어 주세요.</p></details><details open><summary>전세 만기가 남았는데 지금 살 수 있나요?</summary><p>집을 사도 전세 보증금을 돌려받아야 잔금을 치를 수 있는 경우가 많아요. 서울 등 토지거래허가구역은 실거주 의무가 있어서 전세 만기와 입주 날짜를 맞춰야 해요. 계약 전에 잔금일과 전세 만기를 꼭 맞춰 보세요.</p></details></div>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "집값이 그대로인데 왜 기다리는 게 이득으로 나와요?", "acceptedAnswer": {"@type": "Answer", "text": "지금 사면 그날부터 주담대 이자와 보유세를 내고, 내 돈은 집에 묶여 예금 이자를 못 받아요. 기다리면 그동안 전세대출 이자(또는 월세)만 내요. 요즘처럼 주담대 금리가 전세대출 금리보다 높고 대출이 크면, 집값이 그대로여도 기다리는 쪽 비용이 더 적게 나올 수 있어요. 대신 그만큼 집값이 오르면 바로 역전돼요."}}, {"@type": "Question", "name": "갚은 원금도 비용으로 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 주담대 월 상환액 중 원금은 빚이 줄어드는 것이라 비용이 아니에요. 이자만 비용으로 넣었어요. 그래서 월 상환액이 전세 비용보다 훨씬 커 보여도 실제 비용 차이는 더 작아요."}}, {"@type": "Question", "name": "집값이 얼마나 떨어질지는 어떻게 알아요?", "acceptedAnswer": {"@type": "Answer", "text": "아무도 정확히 몰라요. 그래서 이 계산기는 예측 대신 '몇 % 넘게 떨어져야 기다린 보람이 있는지' 본전 선을 알려 드려요. 그 숫자가 내가 생각하는 하락 폭보다 크면 지금 사는 쪽, 작으면 기다리는 쪽이 유리한 셈이에요."}}, {"@type": "Question", "name": "기다리는 동안 대출 규제나 금리가 바뀌면요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산은 지금 대출 조건이 기다린 뒤에도 같다고 봤어요. 금리가 더 오르면 기다린 뒤 대출 이자가 늘고, 규제가 바뀌면 대출 한도 자체가 달라질 수 있어요. 대출 한도는 주담대 한도 계산기로, 금리 부담은 대출 금리 바뀌는 달력으로 따로 확인해 보세요."}}, {"@type": "Question", "name": "보유세는 어떻게 계산했어요?", "acceptedAnswer": {"@type": "Answer", "text": "공시가격을 시세의 69%(2026년 공동주택 현실화율)로 보고 1세대 1주택 재산세(도시지역분·지방교육세 포함)와 종부세를 계산해 기다리는 기간만큼 나눴어요. 재산세는 실제로는 매년 6월 1일 집 주인이 1년치를 내서, 잔금일에 따라 0원이 될 수도 있어요. 고지서 금액을 알면 '1년 보유세' 칸에 넣어 주세요."}}, {"@type": "Question", "name": "전세 만기가 남았는데 지금 살 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "집을 사도 전세 보증금을 돌려받아야 잔금을 치를 수 있는 경우가 많아요. 서울 등 토지거래허가구역은 실거주 의무가 있어서 전세 만기와 입주 날짜를 맞춰야 해요. 계약 전에 잔금일과 전세 만기를 꼭 맞춰 보세요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a> · <a href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> · <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a></p>
-    <p class="hint">최종 업데이트: 2026-12-20</p>
+    <p class="hint">최종 업데이트: 2026-12-30</p>
   </article>
   <a class="hub-link" href="/home-money/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:20px 0 4px;text-decoration:none;color:var(--ink)"><span><b style="color:var(--accent)">집 사기 돈 총정리</b> · 연봉별 주담대 한도, 계약금, 잔금일 세금, 월 상환액까지 순서대로</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/home-budget/" data-k="집 살 때 필요한 돈 계산기 주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 살 때 필요한 돈 계산기</strong><span>주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/mortgage-limit/" data-k="주담대 한도 계산기 (DSR·LTV) 스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주담대 한도 계산기 (DSR·LTV)</strong><span>스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/loan-rate-reset/" data-k="대출 금리 바뀌는 달력 (영끌 이자 계산기) 주담대·신용대출·마통 금리가 언제 바뀌고 그달부터 한 달에 얼마 더 내는지 한 번에 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>대출 금리 바뀌는 달력 (영끌 이자 계산기)</strong><span>주담대·신용대출·마통 금리가 언제 바뀌고 그달부터 한 달에 얼마 더 내는지 한 번에 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -217,13 +218,13 @@ const ed=x=>x+f10(x*.3);
 const v=id=>Math.max(0,+$(id).value||0),M=id=>v(id)*1e4;
 const SALE=[[5e7,.006,25e4],[2e8,.005,80e4],[9e8,.004,0],[12e8,.005,0],[15e8,.006,0],[Infinity,.007,0]];
 function stdRate(P){if(P<=6e8)return .01;if(P<=9e8)return Math.round((P/1e8*2/3-3)*100+1e-7)/1e4;return .03}
-function fees(P,first,big){const acq=Math.floor(P*stdRate(P)),cut=first&&P<=12e8?Math.min(acq,2e6):0;
+function fees(P,first,big){const acq=Math.floor(P*stdRate(P)),cut=first&&P<=12e8?Math.min(acq,first):0;
   const tax=acq-cut+Math.floor(acq*.1)+(big?Math.floor(P*.002):0);let fee=0;for(const[l,r,c]of SALE)if(P<l){fee=Math.floor(P*r);if(c)fee=Math.min(fee,c);break}
   const stamp=P<=1e8?0:P<=1e9?15e4:35e4;return tax+fee+stamp}
 const sgn=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)+'%';
 function model(){
   const P=M('price'),L=M('loan'),rate=v('rate'),n=Math.max(1,Math.round(v('term')))*12,j=rate/1200,T=+$('wait').value,live=$('live').value;
-  const S=live!=='none'?M('dep'):0,J=live==='jeonse'?M('jl'):0,C=M('cash'),first=$('first').checked,big=$('big').checked,chg=+$('chg').value||0;
+  const S=live!=='none'?M('dep'):0,J=live==='jeonse'?M('jl'):0,C=M('cash'),first=$('first').checked?($('u40').checked?3e6:2e6):0,big=$('big').checked,chg=+$('chg').value||0;
   const G=P*0.69,pt=PT.calc(G,true,true),jt=G>12e8?JT.calc(G,'one',0,0).total:0,auto=pt.total+jt;
   const hold1=$('hold').value!==''?M('hold'):auto;
   $('hold-h').textContent=$('hold').value!==''?'직접 넣은 금액으로 계산 중':'자동: '+won(auto)+' (재산세'+(jt?'·종부세':'')+', 공시가격 = 시세 × 69% 가정)';
@@ -235,7 +236,7 @@ function model(){
   let lo=-60,hi=60;for(let k=0;k<80;k++){const m=(lo+hi)/2;if(gain(m)>0)lo=m;else hi=m}
   return{P,L,T,pm,intA,prinA:L-bal,taxA,hold1,fA,X,XintA,CintB,jeon,K,be:(lo+hi)/2,chg,gain,live,J,S,C}}
 function calc(){
-  const live=$('live').value;['dep-w','jl-w','jr-w'].forEach(x=>$(x).style.display=live==='none'||(live==='monthly'&&x!=='dep-w')?'none':'');$('mr-w').style.display=live==='monthly'?'':'none';
+  $('u40-w').hidden=!$('first').checked;const live=$('live').value;['dep-w','jl-w','jr-w'].forEach(x=>$(x).style.display=live==='none'||(live==='monthly'&&x!=='dep-w')?'none':'');$('mr-w').style.display=live==='monthly'?'':'none';
   const st=$('o-status');
   if(!(v('price')>0)){st.className='status warn';st.textContent='집값을 넣어 주세요.';$('o-min').textContent='–';$('o-tbl').innerHTML='';$('o-lines').innerHTML='';return}
   const R=model(),T=R.T,be=R.be,g=R.gain(R.chg);
@@ -264,7 +265,7 @@ function calc(){
 }
 document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
 $('reset').addEventListener('click',()=>{const D={price:90000,loan:36000,rate:4.98,term:30,dep:50000,jl:10000,jr:4.63,mr:0,cash:18000,drate:3.6,chg:-5};
-  Object.keys(D).forEach(k=>$(k).value=D[k]);$('live').value='jeonse';$('wait').value='12';$('hold').value='';$('first').checked=false;$('big').checked=false;calc()});
+  Object.keys(D).forEach(k=>$(k).value=D[k]);$('live').value='jeonse';$('wait').value='12';$('hold').value='';$('first').checked=false;$('u40').checked=false;$('big').checked=false;calc()});
 calc();
 </script>
 <script>

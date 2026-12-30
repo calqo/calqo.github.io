@@ -135,6 +135,7 @@ main h1{word-break:keep-all}
         <label for="buyer">내 상황<select id="buyer"><option value="first" selected>생애최초 구입</option><option value="none">무주택자 (예전에 집 있었음)</option></select></label>
         <label for="loan" style="justify-content:flex-end">주담대<span style="display:flex;align-items:center;gap:8px;font-weight:400;min-height:44px"><input id="loan" type="checkbox" checked style="width:auto"> 최대로 받는다고 치기</span></label>
       </div>
+      <div id="u40-w"><label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="u40" type="checkbox" style="width:auto"> 만 40세 미만이에요 (취득세 감면 300만원까지)</label></div>
       <span class="hint">예시: 강북 평균 아파트를 생애최초로 사려는 맞벌이 부부(합산 연소득 8천만원)가 1억원을 모아 두고 매달 200만원씩 저축하는 경우예요. 대출은 주기형 4.2%·30년, 서울(규제지역) 기준이에요.</span>
     </form>
     <section class="panel slip" aria-live="polite">
@@ -173,7 +174,7 @@ main h1{word-break:keep-all}
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "서울 아파트를 사려면 연봉을 몇 년 모아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "KB부동산 2026년 10월 서울 아파트 평균 매매가격 16억 3,546만원을 2024년 가구 평균 소득 7,427만원으로 나누면 22.0년이에요. 직장인 중위 연봉(3,400만원) 한 사람 소득이면 48.1년, 강북 14개구 평균(12억 194만원)도 가구 평균 소득으로 16.2년이 걸려요. 세금을 떼기 전 소득을 한 푼도 쓰지 않고 모은다고 가정한 숫자예요."}}, {"@type": "Question", "name": "PIR이 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "PIR(Price to Income Ratio)은 집값을 1년 소득으로 나눈 값이에요. PIR이 10이면 소득을 한 푼도 쓰지 않고 10년을 모아야 집 한 채를 살 수 있다는 뜻이에요. 실제로는 생활비를 쓰고 대출도 받기 때문에, 이 페이지 계산기처럼 '매달 모을 수 있는 돈'과 '대출 한도'를 넣어 보는 게 더 현실적이에요."}}, {"@type": "Question", "name": "기사마다 서울 PIR 숫자가 다른 이유는 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "어떤 집값과 어떤 소득으로 나누느냐가 달라서예요. KB 소득 3분위·주택 3분위 PIR(서울 10.5배, 2026년 3월)은 통계청 소득 자료의 중간 가구와 중간 가격 주택을 비교해요. KB아파트담보대출PIR(서울 10.2배, 2026년 1분기)은 KB국민은행에서 실제로 대출받아 아파트를 산 사람들의 소득 중간값(9,149만원)과 그 집값 중간값(9억 3,000만원)을 써요. 평균 매매가격(16억 3,546만원)은 비싼 집이 끌어올려서 중간값보다 높아요."}}, {"@type": "Question", "name": "연봉 6천이면 서울 아파트를 언제 살 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "혼자 버는 연봉 6천만원 직장인이 실수령액의 절반(월 약 210만원)을 이자 없이 모은다고 하면, 강북 14개구 평균 아파트를 대출 없이 사는 데 49년 9개월이 걸려요. 생애최초로 주담대(주기형 4.2%·30년)를 최대로 받으면 한도가 약 3억 5,610만원이라 35년 8개월으로 줄어요. 세금·복비 포함, 집값이 그대로일 때 기준이에요."}}, {"@type": "Question", "name": "대출을 받으면 얼마나 빨라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "서울은 생애최초면 LTV 70%까지 되지만 집값 15억원 이하는 최대 6억원, 15억~25억원은 4억원까지만 빌릴 수 있어요. 소득이 낮으면 DSR(연소득의 40%까지 원리금)에 먼저 걸려요. 그래서 소득이 높을수록 대출 효과가 커요. 내 숫자로 한도와 필요한 현금을 자세히 보려면 집 사기 돈 총정리 계산기를 쓰세요."}}, {"@type": "Question", "name": "집값이 계속 오르면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "계산기에서 '집값 상승률'을 넣으면 모으는 동안 집값도 오른다고 보고 다시 계산해요. 서울 아파트 평균값은 2025년 9월 14억 3,621만원에서 2026년 10월 16억 3,546만원으로 1억 9,925만원 올랐어요. 가구 평균 소득 2.7년치예요. 집값 상승률이 저축 속도보다 빠르면 기간이 크게 늘어나거나 따라잡지 못할 수 있어요. 앞으로의 집값은 아무도 알 수 없으니 여러 숫자로 넣어 보세요."}}]}</script></div>
     <p class="hint">출처: KB부동산 월간 KB주택가격동향(2026년 10월, 2025년 9월 아파트 평균 매매·전세가격), KB부동산 KB아파트담보대출PIR(2026년 1분기)·소득 3분위 PIR·J-PIR(2026년 3월), 국가데이터처·한국은행·금융감독원 2025년 가계금융복지조사(2025. 12. 4. 발표, 2024년 가구 평균 소득), 국세청 2024년 귀속 근로소득 자료. 대출 한도는 금융위원회 스트레스 DSR 3단계, 2025. 10. 15. 주택시장 안정화 대책 기준이에요. 계산 결과는 참고용이며 매수 권유가 아니에요.</p>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://kosis.kr/" target="_blank" rel="noopener">국가통계포털 KOSIS</a> · <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a></p>
-    <p class="hint">최종 업데이트: 2026-12-20</p>
+    <p class="hint">최종 업데이트: 2026-12-30</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/mortgage-limit/" data-k="주담대 한도 계산기 (DSR·LTV) 스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>주담대 한도 계산기 (DSR·LTV)</strong><span>스트레스 DSR·LTV·6억 한도로 주택담보대출 최대 한도 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/home-budget/" data-k="집 살 때 필요한 돈 계산기 주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 살 때 필요한 돈 계산기</strong><span>주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/salary-rank/" data-k="내 연봉 상위 몇 % 계산기 내 연봉이 전체 직장인 중, 그리고 같은 나이대 중 상위 몇 %인지 — 평균 말고 딱 가운데(중위)와 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>내 연봉 상위 몇 % 계산기</strong><span>내 연봉이 전체 직장인 중, 그리고 같은 나이대 중 상위 몇 %인지 — 평균 말고 딱 가운데(중위)와 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/salary/" data-k="연봉 실수령액 계산기 (2027 반영) 2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교 급여·근로"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="ct"><span class="kicker">급여·근로</span><strong>연봉 실수령액 계산기 (2027 반영)</strong><span>2027년 국민연금 5% 인상 반영, 2026년보다 월급이 얼마 줄어드는지 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/savings/?m=goal" data-k="예·적금 이자 계산기 세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>예·적금 이자 계산기</strong><span>세후 이자와 만기 수령액, 목표 금액 모으려면 매달 얼마인지 역산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/subscription-score/" data-k="청약 가점 계산기 무주택기간·부양가족·통장으로 84점 만점 청약 가점 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>청약 가점 계산기</strong><span>무주택기간·부양가족·통장으로 84점 만점 청약 가점 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -185,7 +186,7 @@ const AREA={"gangbuk": 120194, "seoul": 163546, "gangnam": 201961, "kbmed": 9300
 const LTV={none:.4,first:.7},SALE=[[5e7,.006,25e4],[2e8,.005,80e4],[9e8,.004,0],[12e8,.005,0],[15e8,.006,0],[Infinity,.007,0]];
 const pv=(m,r,n)=>r>0?m*(1-Math.pow(1+r,-n))/r:m*n;
 function stdRate(P){if(P<=6e8)return .01;if(P<=9e8)return Math.round((P/1e8*2/3-3)*100+1e-7)/1e4;return .03}
-function cost(P,b){const acq=Math.floor(P*stdRate(P)),cut=b==='first'&&P<=12e8?Math.min(acq,2e6):0,tax=acq-cut+Math.floor(acq*.1);
+function cost(P,b){const acq=Math.floor(P*stdRate(P)),cut=b==='first'&&P<=12e8?Math.min(acq,$('u40').checked?3e6:2e6):0,tax=acq-cut+Math.floor(acq*.1);
   let fee=0;for(const[l,r,c]of SALE)if(P<l){fee=Math.floor(P*r);if(c)fee=Math.min(fee,c);break}fee=Math.floor(fee*1.1);
   return tax+fee+(P<=1e8?0:P<=1e9?15e4:35e4)+3e6}
 function limit(P,b,inc){const dl=pv(inc*.4/12,(4.2+1.2)/1200,360);let cap=P<=15e8?6e8:P<=25e8?4e8:2e8;if(b==='first')cap=Math.min(cap,6e8);
@@ -194,7 +195,7 @@ function monthsTo(P0,need,have,m,rate,grow){const r=rate/100*(1-.154)/12;
   for(let n=0;n<=1200;n++){const f=Math.pow(1+r,n),bal=have*f+(r>0?m*(f-1)/r:m*n),P=P0*Math.pow(1+grow/100,n/12);if(bal>=need(P))return n}return null}
 const ym=n=>n===null?'100년 넘게':n<=0?'지금 바로':(Math.floor(n/12)?Math.floor(n/12)+'년':'')+(Math.floor(n/12)&&n%12?' ':'')+(n%12?n%12+'개월':'');
 function calc(){
-  const P=V('price')*1e4,inc=V('inc')*1e4,m=V('save')*1e4,have=V('have')*1e4,rate=V('rate'),grow=+$('grow').value||0,b=$('buyer').value,useL=$('loan').checked;
+  const P=V('price')*1e4,inc=V('inc')*1e4,m=V('save')*1e4,have=V('have')*1e4,rate=V('rate'),grow=+$('grow').value||0,b=$('buyer').value,useL=$('loan').checked;$('u40-w').hidden=b!=='first';
   const L=limit(P,b,inc),needC=x=>x+cost(x,b),needL=x=>Math.max(0,x-limit(x,b,inc).lim)+cost(x,b);
   const nC=monthsTo(P,needC,have,m,rate,grow),nL=monthsTo(P,needL,have,m,rate,grow),nMain=useL?nL:nC;
   $('o-sub').textContent='집값 '+man(P);
@@ -216,10 +217,10 @@ function calc(){
     msg='매달 '+man(m)+'씩 모으면 '+ym(nMain)+' 뒤에 '+(useL?'대출 '+man(L.lim)+'을 받아 ':'')+'이 집을 살 수 있어요.'+(useL&&nC!==null&&nC>nL?' 대출 없이 모으는 것보다 '+ym(nC-nL)+' 빨라요.':'')}
   if(P&&inc&&useL&&nMain!==null)msg+=' 소득과 대출 규제가 지금 그대로라고 가정했어요.';
   s.textContent=msg;
-  const tips=[],q=new URLSearchParams({price:Math.round(P/1e4),income:Math.round(inc/1e4),cash:Math.round(have/1e4),parent:0,buyer:b,region:'reg'});
+  const tips=[],q=new URLSearchParams({price:Math.round(P/1e4),income:Math.round(inc/1e4),cash:Math.round(have/1e4),parent:0,buyer:b,u40:$('u40').checked?1:0,region:'reg'});
   tips.push('계약금·잔금일 세금·월 상환액까지 내 숫자로 보려면 <a href="/home-money/?'+q+'#calc">집 사기 예산 자세히 계산 →</a>');
   if(L.by==='DSR(소득)'&&useL)tips.push('대출 한도가 소득(DSR)에 걸렸어요. 맞벌이라면 배우자 소득을 합산하거나 기존 대출을 줄이면 한도가 늘어요. <a href="/mortgage-limit/">주담대 한도 계산 →</a>');
-  if(P>12e8)tips.push('집값이 12억원을 넘으면 생애최초 취득세 감면(최대 200만원)을 받을 수 없어요. 강북 평균값이나 대출자 중간값(9억 3,000만원)으로도 바꿔 보세요.');
+  if(P>12e8)tips.push('집값이 12억원을 넘으면 생애최초 취득세 감면(최대 200만원, 만 40세 미만 300만원)을 받을 수 없어요. 강북 평균값이나 대출자 중간값(9억 3,000만원)으로도 바꿔 보세요.');
   if(m)tips.push('매달 넣을 돈을 정했다면 적금 이자까지 넣어 목표 금액을 다시 확인해 보세요. <a href="/savings/?m=goal">목표 금액 모으기 →</a>');
   $('o-tips').innerHTML=tips.join('<br>');$('o-tips').hidden=!tips.length;
   document.querySelectorAll('.pir-kpi div[data-k]').forEach(e=>e.classList.toggle('on',AREA[e.dataset.k]*1e4===P));}
@@ -227,7 +228,7 @@ $('area').addEventListener('change',()=>{const k=$('area').value;if(AREA[k]){$('
 $('price').addEventListener('input',()=>{const v=+$('price').value,k=Object.keys(AREA).find(x=>AREA[x]===v);$('area').value=k||'custom'});
 const D={area:'gangbuk',price:120194,inc:8000,save:200,have:10000,rate:2.5,grow:0,buyer:'first'};
 document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
-$('reset').addEventListener('click',()=>{for(const k in D){$(k).value=D[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}$('loan').checked=true;calc()});
+$('reset').addEventListener('click',()=>{for(const k in D){$(k).value=D[k];$(k).dispatchEvent(new Event('input',{bubbles:true}))}$('loan').checked=true;$('u40').checked=false;calc()});
 calc();
 </script>
 <script>

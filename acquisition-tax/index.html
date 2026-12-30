@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>취득세 계산기 2026 · 아파트 생애최초 감면 | 캘코</title>
-<meta name="description" content="집값, 주택 수, 조정대상지역, 면적을 넣으면 취득세·지방교육세·농특세 합계를 계산해요. 생애최초 감면 반영.">
+<title>취득세 계산기 2027 · 생애최초 감면 300만원 | 캘코</title>
+<meta name="description" content="집값, 주택 수, 조정대상지역, 면적을 넣으면 취득세·지방교육세·농특세 합계를 계산해요. 2027년 생애최초 감면(만 40세 미만 300만원) 반영.">
 <link rel="canonical" href="https://calqo.kr/acquisition-tax/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="캘코 calqo">
-<meta property="og:title" content="취득세 계산기 2026 · 아파트 생애최초 감면 | 캘코">
-<meta property="og:description" content="집값, 주택 수, 조정대상지역, 면적을 넣으면 취득세·지방교육세·농특세 합계를 계산해요. 생애최초 감면 반영.">
+<meta property="og:title" content="취득세 계산기 2027 · 생애최초 감면 300만원 | 캘코">
+<meta property="og:description" content="집값, 주택 수, 조정대상지역, 면적을 넣으면 취득세·지방교육세·농특세 합계를 계산해요. 2027년 생애최초 감면(만 40세 미만 300만원) 반영.">
 <meta property="og:url" content="https://calqo.kr/acquisition-tax/">
 <meta property="og:image" content="https://calqo.kr/assets/og/acquisition-tax.png?v=29">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="취득세 계산기 2026 · 아파트 생애최초 감면 | 캘코">
+<meta property="og:image:alt" content="취득세 계산기 2027 · 생애최초 감면 300만원 | 캘코">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="취득세 계산기 2026 · 아파트 생애최초 감면 | 캘코">
-<meta name="twitter:description" content="집값, 주택 수, 조정대상지역, 면적을 넣으면 취득세·지방교육세·농특세 합계를 계산해요. 생애최초 감면 반영.">
+<meta name="twitter:title" content="취득세 계산기 2027 · 생애최초 감면 300만원 | 캘코">
+<meta name="twitter:description" content="집값, 주택 수, 조정대상지역, 면적을 넣으면 취득세·지방교육세·농특세 합계를 계산해요. 2027년 생애최초 감면(만 40세 미만 300만원) 반영.">
 <meta name="twitter:image" content="https://calqo.kr/assets/og/acquisition-tax.png?v=29">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
@@ -42,8 +42,8 @@
   <header>
     <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#home">부동산</a></div>
     <h1>취득세 계산기</h1>
-    <p class="lead">주택 매수 가격, 주택 수, 조정대상지역 여부, 면적을 넣으면 취득세와 지방교육세, 농어촌특별세를 합친 총 세금을 계산해요. 생애최초 감면도 반영해요.</p>
-    <span class="tag">2026년 주택 유상취득 기준</span>
+    <p class="lead">주택 매수 가격, 주택 수, 조정대상지역 여부, 면적을 넣으면 취득세와 지방교육세, 농어촌특별세를 합친 총 세금을 계산해요. 2027년 1월 1일부터 바뀐 생애최초 감면(만 40세 미만 최대 300만원)도 반영했어요.</p>
+    <span class="tag">2027년 1월 1일부터 사는 집 기준 (잔금일과 등기일 중 빠른 날)</span>
   </header>
   <div class="grid">
     <form class="panel" onsubmit="return false">
@@ -57,6 +57,7 @@
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="temp" type="checkbox" style="width:auto"> 일시적 2주택이에요 (기존 집을 기한 안에 팔 예정)</label>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="big" type="checkbox" style="width:auto"> 전용면적 85㎡ 초과예요</label>
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="first" type="checkbox" style="width:auto"> 생애최초 주택 구입이에요 (12억원 이하)</label>
+      <div id="u40-w" hidden><label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="u40" type="checkbox" style="width:auto"> 만 40세 미만이에요 (취득세 감면 300만원까지)</label><span class="hint">40세 이상이어도 전용 60㎡ 이하이고 3억원(수도권 6억원) 이하인 빌라·도시형 생활주택이나 인구감소지역 집이면 체크하세요.</span></div>
       <span class="hint">예시로 조정대상지역 8억원 아파트, 1주택이 들어가 있어요.</span>
     </form>
     <section class="panel slip" aria-live="polite">
@@ -65,7 +66,7 @@
       <div class="status ok" id="o-status"></div>
       <div class="lines">
         <div class="line"><span>취득세<em id="o-ratenote"></em></span><b id="o-acq"></b></div>
-        <div class="line"><span>생애최초 감면</span><b id="o-first"></b></div>
+        <div class="line"><span>생애최초 감면<em id="o-firstnote"></em></span><b id="o-first"></b></div>
         <div class="line"><span>지방교육세</span><b id="o-edu"></b></div>
         <div class="line"><span>농어촌특별세</span><b id="o-agri"></b></div>
         <div class="line"><span>합계 세율</span><b id="o-eff"></b></div>
@@ -98,29 +99,29 @@
     <p>중과세율이 적용되면 지방교육세는 0.4%, 농어촌특별세(85㎡ 초과)는 8%일 때 0.6%, 12%일 때 1.0%예요.</p>
     </div></details>
     <details class="sec" open><summary><h2>생애최초 감면</h2></summary><div class="sec-b">
-    <p>본인과 배우자가 집을 가진 적이 없고, 12억원 이하 주택을 처음 사면 취득세를 최대 <b>200만원</b>까지 줄여 줘요. 본인이 살 집이어야 하고, 산 날부터 3년 안에 팔거나 세를 주면 감면받은 세금을 다시 내요. 지방교육세와 농특세는 감면되지 않아요.</p>
+    <p>본인과 배우자가 집을 가진 적이 없고, 12억원 이하 주택을 처음 사면 취득세를 최대 <b>200만원</b>까지 줄여 줘요. <b>2027년 1월 1일부터 만 40세 미만은 최대 300만원</b>이고, 12억원 이하 오피스텔도 받을 수 있어요. 본인이 살 집이어야 하고, 산 날부터 3년 안에 팔거나 세를 주면 감면받은 세금을 다시 내요. 지방교육세와 농특세는 감면되지 않아요.</p>
     </div></details>
     <details class="sec" open><summary><h2>주의할 점</h2></summary><div class="sec-b">
     <ul>
       <li>조정대상지역은 정부 발표에 따라 바뀌어요. 2025년 10월부터 서울 전역과 경기 일부 지역이 지정돼 있어요. 매수 전 꼭 최신 지정 여부를 확인해 주세요.</li>
       <li>취득세는 잔금일(또는 등기일 중 빠른 날)부터 <b>60일 안에</b> 내야 해요.</li>
-      <li>분양권, 오피스텔, 상속·증여는 세율이 달라요. 정확한 세액은 위택스에서 확인해 주세요.</li>
+      <li>분양권, 오피스텔(농특세·교육세까지 4.6%), 상속·증여는 세율이 달라서 이 계산기로는 계산할 수 없어요. 정확한 세액은 위택스에서 확인해 주세요.</li>
     </ul>
     </div></details>
 <!-- v91 -->
     <details class="sec" open><summary><h2>집값별 취득세 (1주택, 85㎡ 이하)</h2></summary><div class="sec-b">
     <p>취득세 + 지방교육세를 더한 금액이에요. 85㎡를 넘으면 농어촌특별세 0.2%가 더 붙어요.</p>
     <div class="tbl"><table>
-      <thead><tr><th>매수 가격</th><th>세율 합계</th><th>내야 할 세금</th><th>생애최초 감면 뒤</th></tr></thead>
+      <thead><tr><th>매수 가격</th><th>세율 합계</th><th>내야 할 세금</th><th>생애최초 (40세 이상)</th><th>생애최초 (40세 미만)</th></tr></thead>
       <tbody>
-        <tr><td>3억원</td><td>1.1%</td><td>330만원</td><td>130만원</td></tr>
-        <tr><td>6억원</td><td>1.1%</td><td>660만원</td><td>460만원</td></tr>
-        <tr><td>7억5천만원</td><td>2.2%</td><td>1,650만원</td><td>1,450만원</td></tr>
-        <tr><td>9억원</td><td>3.3%</td><td>2,970만원</td><td>2,770만원</td></tr>
-        <tr><td>12억원</td><td>3.3%</td><td>3,960만원</td><td>3,760만원</td></tr>
+        <tr><td>3억원</td><td>1.1%</td><td>330만원</td><td>130만원</td><td>30만원</td></tr>
+        <tr><td>6억원</td><td>1.1%</td><td>660만원</td><td>460만원</td><td>360만원</td></tr>
+        <tr><td>7억5천만원</td><td>2.2%</td><td>1,650만원</td><td>1,450만원</td><td>1,350만원</td></tr>
+        <tr><td>9억원</td><td>3.3%</td><td>2,970만원</td><td>2,770만원</td><td>2,670만원</td></tr>
+        <tr><td>12억원</td><td>3.3%</td><td>3,960만원</td><td>3,760만원</td><td>3,660만원</td></tr>
       </tbody>
     </table></div>
-    <p>6억원과 7억5천만원은 집값이 25% 차이인데 세금은 2.5배예요. 6억~9억원 구간은 세율이 가격에 따라 계속 올라가서, 6억원을 조금만 넘어도 세금이 빠르게 늘어나요. 생애최초 감면(최대 200만원)은 취득세만 줄여 주고 지방교육세는 그대로예요.</p>
+    <p>6억원과 7억5천만원은 집값이 25% 차이인데 세금은 2.5배예요. 6억~9억원 구간은 세율이 가격에 따라 계속 올라가서, 6억원을 조금만 넘어도 세금이 빠르게 늘어나요. 생애최초 감면(최대 200만원, 만 40세 미만 300만원)은 취득세만 줄여 주고 지방교육세는 그대로예요. 2026년 12월 31일까지 잔금을 치르거나 등기한 집은 나이와 상관없이 200만원이에요.</p>
     </div></details>
     <details class="sec" open><summary><h2>일시적 2주택은 언제 1주택 세율?</h2></summary><div class="sec-b">
     <p>이사하려고 새 집을 먼저 사서 잠깐 2주택이 되면, <b>새 집을 산 날부터 3년 안에</b> 기존 집을 팔기로 하고 1주택 세율(1~3%)로 낼 수 있어요. 단, 기존 집과 새 집이 <b>둘 다 조정대상지역이면 2년 안</b>이에요(2026년 8월 26일까지 계약하고 계약금을 냈다면 3년). 기간 안에 팔지 못하면 조정대상지역 2주택 세율(8%)과의 차액에 가산세가 붙어 추징돼요.</p>
@@ -128,23 +129,25 @@
     </div></details>
     <details class="sec" open><summary><h2>생애최초 감면, 이것도 알아 두세요</h2></summary><div class="sec-b">
     <ul>
-      <li><b>2028년 12월 31일까지</b> 산 집에 적용돼요(2026년 지방세 개정으로 연장).</li>
-      <li><b>300만원까지 받는 경우</b> — 인구감소지역 주택, 그리고 전용 60㎡ 이하·3억원(수도권 6억원) 이하인 아파트가 아닌 소형주택(빌라·연립 등)은 한도가 300만원이에요.</li>
+      <li><b>2028년 12월 31일까지</b> 산 집에 적용돼요.</li>
+      <li><b>2027년 1월 1일부터 달라진 점</b> — 만 40세 미만은 한도가 200만원에서 300만원으로 늘고, 12억원 이하 오피스텔도 받을 수 있어요(2026년 12월 29일 국회 통과). 그 전에 잔금을 치르거나 등기한 집은 예전 기준이에요.</li>
+      <li><b>나이와 상관없이 300만원까지 받는 경우</b> — 인구감소지역 집, 그리고 전용 60㎡ 이하·3억원(수도권 6억원) 이하인 빌라·도시형 생활주택·다가구·오피스텔(아파트는 빼요).</li>
+      <li><b>부부 공동명의</b> — 두 사람 감면을 합쳐 200만원(300만원 대상이면 300만원)까지예요. 한 사람만 40세 미만이면 얼마까지 되는지 시·군·구청에 먼저 확인하세요.</li>
+      <li><b>예전에 작은 집이 있었다면</b> — 2027년부터는 전용 40㎡ 이하·시가표준액 2억원(수도권 4억원) 이하인 집(아파트 제외)을 한 채만 가졌다가 새 집을 사기 전이나 산 날부터 6개월 안에 팔면 생애최초로 봐요. 2027년 전에 산 오피스텔은 갖고 있어도 괜찮아요.</li>
       <li><b>혼인신고 전에 사면</b> 상대방은 배우자로 보지 않아서 그 사람의 집 기록은 따지지 않아요. 혼인신고 뒤에 사면 배우자 기록도 같이 봐요.</li>
       <li><b>3년 안에 팔거나 세를 주면 추징</b> — 산 날부터 3년 안에 팔거나 증여하거나(배우자에게 지분을 넘기는 경우는 제외) 세를 주면 감면받은 세금을 다시 내야 해요. 살 때 세입자의 남은 계약이 1년 이내면 그 계약이 끝난 날부터 3년을 세요.</li>
-      <li><b>바뀔 수 있는 점</b> — 정부의 2026년 지방세제 개편안에는 40세 미만 감면 한도 300만원, 주거용 오피스텔 포함이 들어 있어요. 국회 처리가 확정되면 반영할게요.</li>
     </ul>
     </div></details>
     <details class="sec" open><summary><h2>용어 풀이</h2></summary><div class="sec-b">
     <p>결과와 입력 칸의 <b>?</b> 표시를 누르면 같은 설명을 바로 볼 수 있어요.</p>
-    <dl class="terms"><div><dt>지방교육세</dt><dd>교육 재원으로 쓰는 지방세예요. 취득세나 자동차세에 일정 비율로 함께 붙어요.</dd></div><div><dt>농어촌특별세</dt><dd>전용면적 85㎡를 넘는 주택을 살 때 붙는 세금이에요. 일반 세율일 때 집값의 0.2%예요.</dd></div><div><dt>생애최초 감면</dt><dd>본인과 배우자가 집을 가진 적이 없고 12억원 이하 주택을 처음 살 때 취득세를 최대 200만원까지 줄여 주는 제도예요.</dd></div></dl>
+    <dl class="terms"><div><dt>지방교육세</dt><dd>교육 재원으로 쓰는 지방세예요. 취득세나 자동차세에 일정 비율로 함께 붙어요.</dd></div><div><dt>농어촌특별세</dt><dd>전용면적 85㎡를 넘는 주택을 살 때 붙는 세금이에요. 일반 세율일 때 집값의 0.2%예요.</dd></div><div><dt>생애최초 감면</dt><dd>본인과 배우자가 집을 가진 적이 없고 12억원 이하 주택을 처음 살 때 취득세를 최대 200만원(2027년부터 만 40세 미만은 300만원)까지 줄여 주는 제도예요.</dd></div></dl>
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>취득세는 언제까지 내야 하나요?</summary><p>잔금일과 등기일 중 빠른 날부터 60일 안에 내야 해요. 늦으면 가산세가 붙어요.</p></details><details open><summary>생애최초 감면은 누가 받을 수 있나요?</summary><p>본인과 배우자가 집을 가진 적이 없고 12억원 이하 주택을 처음 사는 경우예요. 본인이 살 집이어야 하고, 산 날부터 3년 안에 팔거나 세를 주면 감면받은 세금을 다시 내요.</p></details><details open><summary>85㎡ 초과 주택은 왜 세금이 더 나오나요?</summary><p>전용면적 85㎡를 넘으면 농어촌특별세가 붙어서 일반 세율 기준으로 0.2%가 더해져요.</p></details><details open><summary>일시적 2주택도 1주택 세율로 낼 수 있나요?</summary><p>네. 새 집을 산 날부터 3년 안에 기존 집을 팔면 1주택 세율(1~3%)이 적용돼요. 두 집이 모두 조정대상지역이면 2년 안이에요(2026년 8월 26일까지 계약하고 계약금을 냈다면 3년). 못 팔면 중과세율과의 차액에 가산세가 붙어 추징돼요.</p></details><details open><summary>생애최초 감면은 언제까지 받을 수 있나요?</summary><p>2028년 12월 31일까지 산 집이 대상이에요. 한도는 200만원이고, 인구감소지역 주택이나 아파트가 아닌 소형주택은 300만원이에요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "취득세는 언제까지 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "잔금일과 등기일 중 빠른 날부터 60일 안에 내야 해요. 늦으면 가산세가 붙어요."}}, {"@type": "Question", "name": "생애최초 감면은 누가 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "본인과 배우자가 집을 가진 적이 없고 12억원 이하 주택을 처음 사는 경우예요. 본인이 살 집이어야 하고, 산 날부터 3년 안에 팔거나 세를 주면 감면받은 세금을 다시 내요."}}, {"@type": "Question", "name": "85㎡ 초과 주택은 왜 세금이 더 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 85㎡를 넘으면 농어촌특별세가 붙어서 일반 세율 기준으로 0.2%가 더해져요."}}, {"@type": "Question", "name": "일시적 2주택도 1주택 세율로 낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 새 집을 산 날부터 3년 안에 기존 집을 팔면 1주택 세율(1~3%)이 적용돼요. 두 집이 모두 조정대상지역이면 2년 안이에요(2026년 8월 26일까지 계약하고 계약금을 냈다면 3년). 못 팔면 중과세율과의 차액에 가산세가 붙어 추징돼요."}}, {"@type": "Question", "name": "생애최초 감면은 언제까지 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2028년 12월 31일까지 산 집이 대상이에요. 한도는 200만원이고, 인구감소지역 주택이나 아파트가 아닌 소형주택은 300만원이에요."}}]}</script>
+    <div class="faq"><details open><summary>취득세는 언제까지 내야 하나요?</summary><p>잔금일과 등기일 중 빠른 날부터 60일 안에 내야 해요. 늦으면 가산세가 붙어요.</p></details><details open><summary>생애최초 감면은 누가 받을 수 있나요?</summary><p>본인과 배우자가 집을 가진 적이 없고 12억원 이하 주택(2027년부터 오피스텔도)을 처음 사는 경우예요. 한도는 만 40세 미만 300만원, 40세 이상 200만원이에요(2027년 1월 1일부터). 본인이 살 집이어야 하고, 산 날부터 3년 안에 팔거나 세를 주면 감면받은 세금을 다시 내요.</p></details><details open><summary>85㎡ 초과 주택은 왜 세금이 더 나오나요?</summary><p>전용면적 85㎡를 넘으면 농어촌특별세가 붙어서 일반 세율 기준으로 0.2%가 더해져요.</p></details><details open><summary>일시적 2주택도 1주택 세율로 낼 수 있나요?</summary><p>네. 새 집을 산 날부터 3년 안에 기존 집을 팔면 1주택 세율(1~3%)이 적용돼요. 두 집이 모두 조정대상지역이면 2년 안이에요(2026년 8월 26일까지 계약하고 계약금을 냈다면 3년). 못 팔면 중과세율과의 차액에 가산세가 붙어 추징돼요.</p></details><details open><summary>생애최초 감면은 언제까지 받을 수 있나요?</summary><p>2028년 12월 31일까지 산 집이 대상이에요. 2027년 1월 1일부터 한도는 만 40세 미만 300만원, 40세 이상 200만원이에요. 인구감소지역 집이나 아파트가 아닌 소형주택은 나이와 상관없이 300만원이에요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "취득세는 언제까지 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "잔금일과 등기일 중 빠른 날부터 60일 안에 내야 해요. 늦으면 가산세가 붙어요."}}, {"@type": "Question", "name": "생애최초 감면은 누가 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "본인과 배우자가 집을 가진 적이 없고 12억원 이하 주택(2027년부터 오피스텔도)을 처음 사는 경우예요. 한도는 만 40세 미만 300만원, 40세 이상 200만원이에요(2027년 1월 1일부터). 본인이 살 집이어야 하고, 산 날부터 3년 안에 팔거나 세를 주면 감면받은 세금을 다시 내요."}}, {"@type": "Question", "name": "85㎡ 초과 주택은 왜 세금이 더 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 85㎡를 넘으면 농어촌특별세가 붙어서 일반 세율 기준으로 0.2%가 더해져요."}}, {"@type": "Question", "name": "일시적 2주택도 1주택 세율로 낼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 새 집을 산 날부터 3년 안에 기존 집을 팔면 1주택 세율(1~3%)이 적용돼요. 두 집이 모두 조정대상지역이면 2년 안이에요(2026년 8월 26일까지 계약하고 계약금을 냈다면 3년). 못 팔면 중과세율과의 차액에 가산세가 붙어 추징돼요."}}, {"@type": "Question", "name": "생애최초 감면은 언제까지 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2028년 12월 31일까지 산 집이 대상이에요. 2027년 1월 1일부터 한도는 만 40세 미만 300만원, 40세 이상 200만원이에요. 인구감소지역 집이나 아파트가 아닌 소형주택은 나이와 상관없이 300만원이에요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a> · <a href="https://www.wetax.go.kr/" target="_blank" rel="noopener">위택스</a> · <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> · <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a><br>근거 법령 원문(국가법령정보센터): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95" target="_blank" rel="noopener">지방세법</a></p>
-    <p class="hint">최종 업데이트: 2026-12-20</p>
+    <p class="hint">최종 업데이트: 2026-12-30</p>
   </article>
   <a class="hub-link" href="/home-money/" style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--accent-soft);border-radius:var(--r);padding:14px 18px;margin:20px 0 4px;text-decoration:none;color:var(--ink)"><span><b style="color:var(--accent)">집 사기 돈 총정리</b> · 연봉별 주담대 한도, 계약금, 잔금일 세금, 월 상환액까지 순서대로</span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/home-budget/" data-k="집 살 때 필요한 돈 계산기 주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 살 때 필요한 돈 계산기</strong><span>주담대 한도·취득세·복비까지 합쳐 내 현금이 얼마 필요한지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/apt-9-11/" data-k="9억·10억·11억 아파트 대출·현금 계산기 서울 10억 아파트 대출 얼마·현금 얼마? 한 달 갚을 돈으로 살 수 있는 집값까지 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>9억·10억·11억 아파트 대출·현금 계산기</strong><span>서울 10억 아파트 대출 얼마·현금 얼마? 한 달 갚을 돈으로 살 수 있는 집값까지</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/buy-or-wait/" data-k="집 지금 살까 기다릴까 계산기 기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 떨어져야 기다린 게 이득인지 계산 부동산"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span class="ct"><span class="kicker">부동산</span><strong>집 지금 살까 기다릴까 계산기</strong><span>기다리는 동안 이자·세금과 집값 하락을 비교해 몇 % 떨어져야 기다린 게 이득인지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -162,21 +165,21 @@ function calc(){
   else if(n===3){rate=z?.12:.08;heavy=true;label=z?'조정대상지역 3주택 중과':'3주택 중과'}
   else{rate=.12;heavy=true;label='4주택 이상 중과'}
   const acq=Math.floor(P*rate);
-  const firstOk=$('first').checked&&n===1&&P<=12e8, cut=firstOk?Math.min(acq,2e6):0;
+  const first=$('first').checked,u40=$('u40').checked,firstOk=first&&n===1&&P<=12e8, cut=firstOk?Math.min(acq,u40?3e6:2e6):0;$('u40-w').hidden=!first;
   const edu=Math.floor(heavy?P*.004:acq*.1);
   const agri=big?Math.floor(P*(heavy?(rate===.12?.01:.006):.002)):0;
   const total=acq-cut+edu+agri;
   $('o-mode').textContent=label;$('o-ratenote').textContent=`세율 ${(rate*100).toFixed(2)}%`;
-  $('o-acq').textContent=won(acq);$('o-first').textContent=cut?'− '+won(cut):'해당 없음';
+  $('o-acq').textContent=won(acq);$('o-first').textContent=cut?'− '+won(cut):'해당 없음';$('o-firstnote').textContent=firstOk?(u40?'300만원까지':'200만원까지'):'';
   $('o-edu').textContent=won(edu);$('o-agri').textContent=big?won(agri):'해당 없음 (85㎡ 이하)';
   $('o-total').textContent=won(total);$('o-eff').textContent=(P?total/P*100:0).toFixed(2)+'%';
   const st=$('o-status');
-  if($('first').checked&&!firstOk){st.className='status warn';st.textContent='생애최초 감면은 1주택이면서 12억원 이하일 때만 받을 수 있어요.'}
-  else{st.className='status ok';st.textContent=`잔금일부터 60일 안에 약 ${man(total)}을 내야 해요.`}
+  if(first&&!firstOk){st.className='status warn';st.textContent='생애최초 감면은 1주택이면서 12억원 이하일 때만 받을 수 있어요.'}
+  else{st.className='status ok';st.textContent=`잔금일부터 60일 안에 약 ${man(total)}을 내야 해요.`+(firstOk&&!u40&&acq>2e6?' 만 40세 미만이면 2027년부터 최대 100만원을 더 깎아 줘요.':'')}
 }
 document.querySelectorAll('form input,form select').forEach(el=>el.addEventListener('input',calc));
-['temp','big','first'].forEach(i=>$(i).addEventListener('change',calc));
-$('reset').addEventListener('click',()=>{$('price').value=80000;$('count').value='1';$('zone').value='1';['temp','big','first'].forEach(i=>$(i).checked=false);calc()});
+['temp','big','first','u40'].forEach(i=>$(i).addEventListener('change',calc));
+$('reset').addEventListener('click',()=>{$('price').value=80000;$('count').value='1';$('zone').value='1';['temp','big','first','u40'].forEach(i=>$(i).checked=false);calc()});
 calc();
 </script>
 <script>
