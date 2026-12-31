@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(){var s=location.search,h=history.state,k=new URLSearchParams(),r=0;try{new URLSearchParams(s).forEach(function(v,n){if(/^(utm_|gclid|gbraid|wbraid|gad_|fbclid|srsltid)/.test(n))k.set(n,v);else r=1});k=k.toString();if(r)history.replaceState({cq:s},'',location.pathname+(k?'?'+k:'')+location.hash);else if(h&&h.cq)s=h.cq}catch(_){}window.CQ=s;window.cqs=function(u){try{CQ=new URL(u,location.href).search;history.replaceState({cq:CQ},'')}catch(_){}};window.cqu=function(){return location.origin+location.pathname+CQ}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대한항공·아시아나 합병 비행기값 계산기 · 얼마나 올랐을까? | 캘코</title>
+<meta name="description" content="대한항공·아시아나 합병 뒤 비행기값이 노선별로 얼마나 달라졌는지 계산해요. 미국 노선 운임, 유류할증료, 바뀐 항공편, 짐값까지 넣은 저가항공 비교도 있어요.">
+<link rel="canonical" href="https://calqo.kr/airfare/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="캘코 calqo">
+<meta property="og:title" content="대한항공·아시아나 합병 비행기값 계산기 · 얼마나 올랐을까? | 캘코">
+<meta property="og:description" content="대한항공·아시아나 합병 뒤 비행기값이 노선별로 얼마나 달라졌는지 계산해요. 미국 노선 운임, 유류할증료, 바뀐 항공편, 짐값까지 넣은 저가항공 비교도 있어요.">
+<meta property="og:url" content="https://calqo.kr/airfare/">
+<meta property="og:image" content="https://calqo.kr/assets/og/airfare.png?v=29">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="대한항공·아시아나 합병 비행기값 계산기 · 얼마나 올랐을까? | 캘코">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대한항공·아시아나 합병 비행기값 계산기 · 얼마나 올랐을까? | 캘코">
+<meta name="twitter:description" content="대한항공·아시아나 합병 뒤 비행기값이 노선별로 얼마나 달라졌는지 계산해요. 미국 노선 운임, 유류할증료, 바뀐 항공편, 짐값까지 넣은 저가항공 비교도 있어요.">
+<meta name="twitter:image" content="https://calqo.kr/assets/og/airfare.png?v=29">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo-48.png">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161b22" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5848737989606351" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XK0NB25QC3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XK0NB25QC3');</script>
+<style>
+.cq-say{display:flex;align-items:flex-end;gap:8px;margin:12px 0 2px}
+.cq-say[hidden]{display:none}
+.cq-say img{height:78px;width:auto;flex:none}
+.cq-bub{position:relative;flex:1;margin:0 0 6px;background:#fff4d6;border-radius:16px;padding:10px 14px;font-size:14.5px;line-height:1.5;color:#3b2a10}
+.cq-bub::before{content:"";position:absolute;left:-8px;bottom:16px;border:8px solid transparent;border-right-color:#fff4d6;border-left:0}
+.cq-n{display:block;font-size:12px;font-weight:800;color:#a15c00;margin-bottom:1px}
+.cq-t{font-weight:700}
+.cq-more{display:block;margin:2px 0 0 86px;font-size:12.5px;color:var(--ink-3);text-decoration:none}
+.cq-more:hover{color:var(--accent)}
+@media (prefers-color-scheme: dark){.cq-bub{background:#3a2f17;color:#fde9c2}.cq-bub::before{border-right-color:#3a2f17}.cq-n{color:#fbbf24}}
+h1,article h2{word-break:keep-all}
+.slip .line b{white-space:nowrap}
+table.fit{min-width:0;white-space:nowrap}
+table.fit small,table.hist small{color:var(--ink-3)}
+@media (max-width:420px){table.fit th,table.fit td{padding-inline:7px;font-size:13px}}
+@media (max-width:365px){table.fit th,table.fit td{padding-inline:5px;font-size:12px}table.fit small{font-size:11px}}
+table.hist{min-width:0}
+table.hist th,table.hist td{text-align:left;vertical-align:top}
+table.hist td:first-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코 <span>직장인 생활 계산기</span></a>
+  <nav aria-label="주요 메뉴"><a href="/#pay">급여·근로</a><a href="/#tax">절세</a><a href="/#loan">대출·금융</a><a href="/#home">부동산</a><a href="/#car" class=on aria-current=page>자동차</a><a href="/#life">생활</a><a href="/market/">시장</a></nav>
+</div></header>
+<main class="wrap">
+  <header>
+    <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#car">자동차·교통</a></div>
+    <h1>대한항공·아시아나 합병 비행기값 계산기 (얼마나 올랐을까?)</h1>
+    <p class="lead">노선을 고르면 1년 전보다 왕복에 얼마를 더 내는지, 그중 합병 때문인 것과 기름값 때문인 것이 얼마인지 나눠서 보여 드려요. 저가항공이 더 나은지도 짐값까지 넣어 비교해요.</p>
+    <span class="tag">2027년 1월에 사는 표 기준 · 12월 31일 확인</span>
+  </header>
+  <div class="grid">
+    <form class="panel" autocomplete="off" onsubmit="return false">
+      <div class="ftop"><button type="button" class="reset" id="reset" title="입력값을 예시 값으로 되돌려요"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>예시 값으로</button><span class="undo" id="undo" role="status" hidden></span></div>
+      <div class="seg" role="group" aria-label="계산 방식">
+        <button type="button" data-m="up" aria-pressed="true">얼마나 올랐나</button>
+        <button type="button" data-m="vs" aria-pressed="false">저가항공과 비교</button>
+      </div>
+      <div class="row2">
+        <label for="rt">어디로 가요?<select id="rt"><optgroup label="미국"><option value="lax" selected>LA</option><option value="jfk">뉴욕</option><option value="sfo">샌프란시스코</option><option value="sea">시애틀</option><option value="iad">워싱턴</option><option value="hnl">하와이</option></optgroup><optgroup label="유럽"><option value="cdg">파리</option><option value="fco">로마</option><option value="bcn">바르셀로나</option><option value="lhr">런던</option><option value="fra">프랑크푸르트</option></optgroup><optgroup label="일본"><option value="nrt">도쿄</option><option value="kix">오사카</option><option value="fuk">후쿠오카</option><option value="cts">삿포로</option><option value="oka">오키나와</option></optgroup><optgroup label="동남아"><option value="bkk">방콕</option><option value="dad">다낭</option><option value="ceb">세부</option><option value="sin">싱가포르</option><option value="hkt">푸껫</option></optgroup><optgroup label="그 밖"><option value="hkg">홍콩</option><option value="tpe">타이베이</option><option value="gum">괌</option><option value="syd">시드니</option></optgroup><optgroup label="국내선"><option value="cju">제주</option></optgroup></select></label>
+        <label for="ppl">몇 명이 가요?<input id="ppl" type="number" inputmode="numeric" min="1" max="9" step="1" value="1"></label>
+      </div>
+      <div class="row2" data-only="up">
+        <label for="was">전에 타던 항공사<select id="was"><option value="ke" selected>대한항공</option><option value="oz">아시아나</option></select></label>
+        <label for="mon">표 사는 달<select id="mon"><option value="2" selected>2027년 1월</option><option value="1">2026년 12월</option></select></label>
+      </div>
+      <label for="ke" data-only="vs">대한항공 왕복 총액 (1명, 원)<input id="ke" type="number" inputmode="numeric" min="0" step="1000" placeholder="앱에서 찾은 값"><span class="hint" id="ke-h"></span></label>
+      <div class="row2" data-only="vs">
+        <label for="al">비교할 항공사<select id="al"></select></label>
+        <label for="lc">왕복 총액 (1명, 원)<input id="lc" type="number" inputmode="numeric" min="0" step="1000" placeholder="앱에서 찾은 값"></label>
+      </div>
+      <label for="bag" data-only="vs">부치는 짐 추가 요금 (왕복, 1명, 원)<input id="bag" type="number" inputmode="numeric" min="0" step="5000" value="0"><span class="hint" id="bag-h"></span></label>
+      <span class="hint" id="ex"></span>
+    </form>
+    <section class="panel slip" aria-live="polite">
+      <h2>비행기값 결과 <small id="o-sub"></small></h2>
+      <div class="total"><span id="o-lab">1년 전보다 오른 유류할증료</span><b id="o-main"></b></div>
+      <div class="status ok" id="o-status"></div>
+      <div class="lines" id="o-lines"></div>
+      <div class="share-row"><button type="button" class="share" id="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>결과 링크 공유하기</button><span class="share-msg" id="share-msg" role="status"></span></div>
+    </section>
+  </div>
+  <article>
+    <h2>한 줄 답: 합병 뒤 오른 게 확인된 건 미국 노선 일부 표예요</h2>
+    <p>대한항공과 아시아나는 <b>2026년 12월 17일</b> 한 회사가 됐어요. 값이 달라진 이유는 둘로 나눠 봐야 해요.</p>
+    <ul>
+      <li><b>합병 무렵 바뀐 기본 운임:</b> 미국 11개 노선의 일반석 운임 99개 중 52개가 5만~35만원 올랐어요. 대신 제일 싼 표는 최대 60만원 내렸어요. 다른 노선은 기본 운임이 올랐다고 확인된 자료를 찾지 못했어요.</li>
+      <li><b>기름값:</b> 모든 노선에 붙는 유류할증료가 1년 만에 1.9~2.5배가 됐어요. 1월에 사면 도쿄·오사카는 왕복 45,200원, LA·파리는 276,800원을 더 내요.</li>
+    </ul>
+    <p>실제로 사람들이 낸 값도 올랐어요. 정부 물가 통계에서 2026년 국제항공료는 1년 전보다 <b>17.7%</b> 비싸졌어요.</p>
+
+    <details class="sec" open><summary><h2>미국 노선: 싼 표는 더 싸지고, 중간 표는 비싸졌어요</h2></summary><div class="sec-b">
+    <div class="tbl"><table class="fit">
+      <thead><tr><th>노선</th><th>제일 싼 표</th><th>중간 등급(S)</th></tr></thead>
+      <tbody><tr><td>뉴욕</td><td>145 → 85만<br><small>−60만원</small></td><td>270 → 305만<br><small>+35만원</small></td></tr><tr><td>워싱턴</td><td>155 → 120만<br><small>−35만원</small></td><td>270 → 305만<br><small>+35만원</small></td></tr><tr><td>LA·시애틀·<br>샌프란시스코</td><td>105 → 65만<br><small>−40만원</small></td><td>215 → 240만<br><small>+25만원</small></td></tr><tr><td>하와이</td><td>새로 생김<br><small>금액은 못 찾음</small></td><td>185 → 210만<br><small>+25만원</small></td></tr></tbody>
+    </table></div>
+    <p>제일 싼 표(Q등급)는 합병 첫날인 12월 17일에 새로 생겼어요. 저가항공이나 다른 항공사가 들어온 노선에 주로 생겼고, 시카고·보스턴·댈러스·라스베이거스에는 안 생겼어요. <b>경쟁이 있는 노선 위주로 싸진 셈</b>이에요.</p>
+    <p>중간 등급은 거꾸로예요. 공정거래위원회가 미국 노선에 걸어 둔 <b>운임 인상 제한이 2026년 10월 말까지 모두 풀렸고, 12월부터 값이 올랐어요.</b></p>
+    <p>비즈니스석(프레스티지)도 미국 11개 노선에서 한 등급 운임이 30만원씩 올랐어요. 대한항공은 물가와 환율을 반영한 최소한의 조정이고, 인위적인 인상은 없을 거라고 밝혔어요.</p>
+    <p class="hint">비수기 주중 왕복 1명, 유류할증료와 세금을 뺀 공시 운임이에요. 중간 등급은 일반석 9개 등급 중 S등급이에요. 2025년 6월과 2026년 12월을 비교한 값이고, 오른 운임은 12월부터 적용됐어요. 실제로는 할인해서 이보다 싸게 팔기도 해요.</p>
+    </div></details>
+    <details class="sec" open><summary><h2>유류할증료: 1년 전의 1.9~2.5배예요</h2></summary><div class="sec-b">
+    <p>유류할증료는 기름값에 따라 표에 따로 붙는 돈이에요. 2026년 5월에 제일 비쌌고(33단계), 2027년 1월은 17단계까지 내려왔어요. 그래도 1년 전보다는 한참 비싸요.</p>
+    <div class="tbl"><table class="fit">
+      <thead><tr><th>왕복 1명 (원)</th><th>2026년<br>1월</th><th>2027년<br>1월</th><th>차이</th></tr></thead>
+      <tbody><tr><td>후쿠오카</td><td>30,000</td><td>69,200</td><td><b>+39,200</b></td></tr><tr><td>도쿄·오사카</td><td>48,000</td><td>93,200</td><td><b>+45,200</b></td></tr><tr><td>홍콩</td><td>60,000</td><td>130,600</td><td><b>+70,600</b></td></tr><tr><td>다낭·세부</td><td>72,000</td><td>162,400</td><td><b>+90,400</b></td></tr><tr><td>방콕·싱가포르·괌</td><td>93,000</td><td>205,000</td><td><b>+112,000</b></td></tr><tr><td>하와이</td><td>153,000</td><td>343,400</td><td><b>+190,400</b></td></tr><tr><td>LA·파리·시드니</td><td>189,000</td><td>465,800</td><td><b>+276,800</b></td></tr><tr><td>뉴욕·워싱턴</td><td>231,000</td><td>513,800</td><td><b>+282,800</b></td></tr><tr><td>제주(국내선)</td><td>22,000</td><td>41,800</td><td><b>+19,800</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">대한항공, 한국 출발, 표를 산 달 기준이에요. 2026년 12월에 샀다면 LA는 672,800원, 도쿄·오사카는 139,000원이었어요.</p>
+    </div></details>
+    <details class="sec" open><summary><h2>아시아나를 타던 사람은 이만큼 달라졌어요</h2></summary><div class="sec-b">
+    <p>두 항공사는 유류할증료를 나누는 거리 구간이 달랐어요. 같은 2026년 12월 표로 견주면 <b>뉴욕은 왕복 110,800원 비싸졌고, 일본·동남아·하와이는 대부분 싸졌어요.</b></p>
+    <div class="tbl"><table class="fit">
+      <thead><tr><th>왕복 1명 (원)</th><th>아시아나</th><th>대한항공</th><th>차이</th></tr></thead>
+      <tbody><tr><td>뉴욕</td><td>644,800</td><td>755,600</td><td><b>+110,800</b></td></tr><tr><td>LA·파리·시드니</td><td>644,800</td><td>672,800</td><td><b>+28,000</b></td></tr><tr><td>방콕</td><td>329,200</td><td>339,200</td><td><b>+10,000</b></td></tr><tr><td>후쿠오카</td><td>115,000</td><td>101,600</td><td><b>−13,400</b></td></tr><tr><td>홍콩</td><td>222,000</td><td>195,000</td><td><b>−27,000</b></td></tr><tr><td>도쿄·오사카</td><td>168,600</td><td>139,000</td><td><b>−29,600</b></td></tr><tr><td>다낭·세부</td><td>275,600</td><td>240,400</td><td><b>−35,200</b></td></tr><tr><td>싱가포르·푸껫</td><td>380,000</td><td>339,200</td><td><b>−40,800</b></td></tr><tr><td>하와이</td><td>540,600</td><td>462,000</td><td><b>−78,600</b></td></tr></tbody>
+    </table></div>
+    <p>표값 자체는 원래 대한항공이 더 비쌌어요. 2025년 평균 운임은 대한항공이 아시아나보다 <b>미국 노선 28.4%, 유럽 노선 24.0%</b> 높았어요. 일부러 아시아나를 고르던 사람은 싼 선택지가 하나 줄어든 셈이에요.</p>
+    <p class="hint">평균 운임은 NICE신용평가가 거리를 맞춰 계산한 값이에요(한국경제TV 보도).</p>
+    </div></details>
+    <details class="sec" open><summary><h2>항공편은 이렇게 바뀌었어요</h2></summary><div class="sec-b">
+    <div class="tbl"><table class="hist">
+      <thead><tr><th>무엇이</th><th>어떻게 바뀌었나</th></tr></thead>
+      <tbody><tr><td>아시아나 편</td><td><b>편명이 OZ에서 KE로</b> 바뀌었어요<br><small>예약번호는 그대로예요. 인천은 제2터미널, 카운터와 라운지는 대한항공 것을 써요</small></td></tr><tr><td>뉴욕</td><td><b>하루 3번 → 4번</b><br><small>오전 8시·10시, 오후 7시·9시 출발. 가까운 뉴어크 노선도 2027년 5월에 생겨요</small></td></tr><tr><td>시드니</td><td><b>오후 7시·8시 → 오전 8시·오후 8시</b><br><small>두 항공사가 비슷한 시간에 뜨던 걸 나눴어요</small></td></tr><tr><td>김포~상하이</td><td><b>둘 다 오후 4시 → 오전 8시 25분·오후 4시</b></td></tr><tr><td>자카르타</td><td><b>오전 9시·오후 3시</b>로 나눴어요</td></tr><tr><td>매일 뜨는 곳</td><td>프랑크푸르트·로마·밀라노</td></tr><tr><td>편수 늘림</td><td>오사카·고베·후쿠오카·워싱턴</td></tr><tr><td>새 노선</td><td>히로시마(매일)와 멜버른(주 3번), 2026년 12월부터</td></tr><tr><td>국내선</td><td><b>좌석이 17.4% 줄었어요</b><br><small>대한항공 2026년 3분기, 1년 전과 비교. 승객에게 1km당 받은 돈은 23.3% 늘었어요</small></td></tr><tr><td>진에어</td><td>에어부산·에어서울과 <b>2027년 3월 17일</b> 진에어로 합쳐요</td></tr></tbody>
+    </table></div>
+    </div></details>
+    <details class="sec" open><summary><h2>저가항공이 훨씬 나은 표도 있어요</h2></summary><div class="sec-b">
+    <p>대한항공과 저가항공을 <b>같은 때 같은 조건으로 조사한 값</b>만 나란히 놓으면 이래요.</p>
+    <div class="tbl"><table class="fit">
+      <thead><tr><th>왕복 1명</th><th>대한항공</th><th>저가항공</th><th>차이</th></tr></thead>
+      <tbody><tr><td>파리</td><td>144만<br><small>아시아나 128만</small></td><td><b>79만</b><br><small>트리니티(옛 티웨이)</small></td><td><b>−65만</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">파리는 2026년 7월에 찾은 10월 출발 월평균 최저가예요. 값은 날마다 달라져요.</p>
+    <p>어떤 사람에게 어떤 표가 나은지 정리하면 이래요.</p>
+    <ul>
+      <li><b>미국·하와이를 싸게:</b> 에어프레미아. 12월 특가가 유류할증료와 공항세까지 넣어 왕복 LA 1,006,500원, 뉴욕 1,109,300원, 하와이 838,300원이었어요. 지연이 잦아 2025년 상반기 정시성 평가는 최하 등급(F++)이었지만, 2026년 상반기에는 A로 올랐고 미국 노선은 7개 항공사 중 1위였어요.</li>
+      <li><b>유럽을 싸게:</b> 트리니티항공(옛 티웨이). 파리·로마·바르셀로나에 가요. 다만 겨울에는 주 2~3번만 뜨고, 프랑크푸르트는 2026년 10월에 운항을 멈췄어요.</li>
+      <li><b>일본·동남아에 가방 하나 부치고:</b> 진에어. 특가 표에도 짐 15kg이 들어 있어요.</li>
+      <li><b>일본·동남아에 손가방만 들고:</b> 제주항공·이스타항공 특가. 부치는 짐이 없는 대신 표가 싸요.</li>
+      <li><b>짐이 많거나 시간을 골라 타고 싶으면:</b> 대한항공. 뉴욕은 하루 4번 뜨고, 미국은 짐을 2개까지 부칠 수 있어요. 싼 표는 1개일 수 있으니 결제 전에 확인하세요.</li>
+    </ul>
+    <p>표값을 빼고 <b>유류할증료만 비교해도</b> 차이가 나요. 2027년 1월에 살 때 제일 적은 항공사예요.</p>
+    <div class="tbl"><table class="fit">
+      <thead><tr><th>왕복 1명 (원)</th><th>대한항공</th><th>제일 적은 곳</th><th>차이</th></tr></thead>
+      <tbody><tr><td>후쿠오카</td><td>69,200</td><td>53,400<br><small>트리니티</small></td><td><b>−15,800</b></td></tr><tr><td>오사카</td><td>93,200</td><td>53,400<br><small>트리니티</small></td><td><b>−39,800</b></td></tr><tr><td>도쿄</td><td>93,200</td><td>82,200<br><small>파라타</small></td><td><b>−11,000</b></td></tr><tr><td>홍콩</td><td>130,600</td><td>108,700<br><small>제주항공·이스타</small></td><td><b>−21,900</b></td></tr><tr><td>다낭</td><td>162,400</td><td>129,900<br><small>제주항공·이스타</small></td><td><b>−32,500</b></td></tr><tr><td>방콕</td><td>205,000</td><td>148,500<br><small>제주항공·이스타</small></td><td><b>−56,500</b></td></tr><tr><td>싱가포르</td><td>205,000</td><td>162,600<br><small>트리니티</small></td><td><b>−42,400</b></td></tr><tr><td>파리·로마</td><td>465,800</td><td>365,200<br><small>트리니티</small></td><td><b>−100,600</b></td></tr><tr><td>LA</td><td>465,800</td><td>411,000<br><small>파라타</small></td><td><b>−54,800</b></td></tr></tbody>
+    </table></div>
+    <p class="hint">달러로 받는 항공사는 1달러 1,325.9원(12월 31일)으로 바꿔 100원 단위로 어림했어요. 에어프레미아의 1월 값은 찾지 못해 뺐어요. 파라타의 LA 노선은 2027년 5월 1일부터 떠요.</p>
+    </div></details>
+    <details class="sec" open><summary><h2>짐값까지 더해야 진짜 비교예요</h2></summary><div class="sec-b">
+    <div class="tbl"><table class="hist">
+      <thead><tr><th>항공사</th><th>무료로 부칠 수 있는 짐 (일반석)</th></tr></thead>
+      <tbody><tr><td>대한항공</td><td>미국 <b>23kg 2개</b>, 그 밖은 <b>23kg 1개</b><br><small>미국도 싼 표는 1개일 수 있으니 결제 전에 확인하세요</small></td></tr><tr><td>에어프레미아</td><td>미국은 라이트 표 <b>23kg 1개</b>, 스탠다드 표 2개<br><small>그 밖은 라이트 15kg, 스탠다드 23kg</small></td></tr><tr><td>트리니티항공</td><td>유럽 <b>15~23kg</b><br><small>그 밖의 국제선은 이벤트 표 0kg, 스마트 표 15kg, 일반 표 20kg</small></td></tr><tr><td>진에어</td><td><b>15kg</b> (특가 표도 똑같아요)</td></tr><tr><td>제주항공</td><td>특가 표는 <b>0kg</b><br><small>일본은 15kg을 미리 사면 편도 약 4만원</small></td></tr><tr><td>이스타항공</td><td>특가 표는 <b>0kg</b>, 그 밖은 15kg<br><small>일본은 15kg을 미리 사면 편도 약 4만 5천원</small></td></tr><tr><td>파라타항공</td><td>미국은 특가 표 <b>23kg 1개</b>, 그 밖의 표 2개</td></tr></tbody>
+    </table></div>
+    <p class="hint">표 종류와 노선에 따라 다르니 사기 전에 항공사 안내를 한 번 더 확인하세요. 짐은 공항에서 사면 더 비싸요.</p>
+    </div></details>
+    <details class="sec" open><summary><h2>대한항공이 운임을 함부로 못 올리는 노선</h2></summary><div class="sec-b">
+    <p>공정거래위원회는 경쟁이 줄어드는 노선에서 <b>평균 운임을 '2019년 운임 + 물가 오름폭'보다 더 올리지 못하게</b> 했어요. 다른 항공사가 자리를 잡은 노선부터 이 제한이 풀려요. 국제선 26개 중 2026년 10월까지 12개가 풀렸어요.</p>
+    <ul>
+      <li><b>풀린 노선:</b> LA·샌프란시스코·시애틀·하와이·뉴욕, 파리·로마·바르셀로나·프랑크푸르트·이스탄불, 자카르타·프놈펜</li>
+      <li><b>아직 묶인 노선:</b> 런던, 시드니, 괌, 푸껫, 팔라우, 장자제·시안·선전, 부산에서 가는 나고야·베이징·칭다오·세부·다낭·괌</li>
+      <li><b>처음부터 대상이 아닌 노선:</b> 도쿄·오사카·후쿠오카·방콕·홍콩·싱가포르·워싱턴, 인천에서 가는 다낭·세부</li>
+    </ul>
+    <p class="hint">표 한 장이 아니라 석 달 평균 운임을 묶는 거라서, 성수기 표는 여전히 비쌀 수 있어요. 제한은 길면 2034년 12월까지예요. 풀린 노선은 '유럽·미국은 뉴욕·런던을 빼고 모두 끝났다'는 보도와 노선 이름이 나온 보도를 26개 목록에 맞춰 정리했어요.</p>
+    </div></details>
+    <details class="sec" open><summary><h2>지금 표를 살 때 챙길 것</h2></summary><div class="sec-b">
+    <ol>
+      <li><b>유류할증료 발표일 보기:</b> 2월 값은 1월 중순에 나와요. 내려가면 2월에, 올라가면 1월 안에 사는 게 이득이에요.</li>
+      <li><b>1월 할인 확인하기:</b> 대한항공이 2027년 1월에 88개 노선을 최대 10% 할인한다고 예고했어요. 미국은 12월 17일에 생긴 제일 싼 표(Q)도 찾아보세요.</li>
+      <li><b>성수기 피하기:</b> 같은 등급이라도 LA 왕복 기본 운임이 비수기 240만원, 성수기 290만원이에요.</li>
+      <li><b>총액으로 비교하기:</b> 유류할증료와 세금이 들어간 왕복 총액에 짐값까지 더해 위 계산기에 넣어 보세요.</li>
+      <li><b>연휴 날짜 먼저 정하기:</b> <a href="/holiday-planner/">연차 꿀조합 계산기</a>로 덜 붐비는 날을 고르고, 일본에 간다면 <a href="/yen-exchange/">엔화 환전 계산기</a>로 경비도 같이 계산해 보세요.</li>
+    </ol>
+    </div></details>
+    <details class="sec" open><summary><h2>이렇게 계산해요</h2></summary><div class="sec-b">
+    <p><b>오른 유류할증료 = (지금 편도 − 1년 전 편도) × 2 × 인원</b>이에요. LA 1명이면 (232,900원 − 94,500원) × 2 = 276,800원이에요. 미국 노선은 여기에 기본 운임이 바뀐 만큼을 더해요.</p>
+    <p><b>저가항공으로 아끼는 돈 = 대한항공 총액 − (저가항공 총액 + 짐 추가 요금)</b>이에요. 파리 예시는 1,440,000원 − 790,000원 = 650,000원이에요.</p>
+    <p class="hint">공항세는 두 항공사가 같다고 보고 따로 비교하지 않았어요. 한국에서 출발하는 왕복 표 기준이에요.</p>
+    </div></details>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq"><details open><summary>합병 때문에 비행기값이 올랐나요?</summary><p>확인된 인상은 미국 노선이에요. 일반석 운임 99개 가운데 52개가 5만~35만원 올랐고, 대신 제일 싼 표는 최대 60만원 내렸어요. 일본·동남아·유럽은 합병 뒤 기본 운임이 올랐다고 확인된 자료를 아직 찾지 못했어요. 모든 노선에서 오른 건 유류할증료인데, 이건 합병이 아니라 기름값 때문이에요.</p></details><details open><summary>아시아나로 예약해 둔 표는 어떻게 되나요?</summary><p>그대로 탈 수 있어요. 예약번호도 바뀌지 않아요. 다만 편명이 OZ에서 KE로 바뀌었고, 체크인 카운터와 라운지도 대한항공 것을 써요. 인천공항에서는 제2터미널로 가면 돼요.</p></details><details open><summary>저가항공이 늘 더 싼가요?</summary><p>아니에요. 특가 표에는 부치는 짐이 없는 경우가 많아서 짐값을 더하면 비슷해지기도 해요. 유류할증료도 늘 싸지는 않아요. 2027년 1월 홍콩 왕복은 대한항공이 130,600원, 진에어가 약 145,800원이에요. 그래서 총액에 짐값을 더해서 비교해야 해요.</p></details><details open><summary>유류할증료는 언제 내려가나요?</summary><p>매달 바뀌어요. 2027년 1월은 17단계로 12월(25단계)보다 8단계 낮아졌어요. 다음 달 값은 보통 그 전달 중순에 나와요. 표를 산 날 기준이라, 산 뒤에 내려가도 돌려받지 못하고 올라가도 더 내지 않아요.</p></details><details open><summary>아시아나 마일리지는 없어지나요?</summary><p>아니에요. 10년 동안 따로 남아 있고, 예전 아시아나 공제표대로 대한항공 비행기에 쓸 수 있어요. 대한항공 마일리지로 바꾸면 비행기를 타서 모은 건 1마일이 1마일, 카드처럼 제휴로 모은 건 1마일이 0.82마일이 돼요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "합병 때문에 비행기값이 올랐나요?", "acceptedAnswer": {"@type": "Answer", "text": "확인된 인상은 미국 노선이에요. 일반석 운임 99개 가운데 52개가 5만~35만원 올랐고, 대신 제일 싼 표는 최대 60만원 내렸어요. 일본·동남아·유럽은 합병 뒤 기본 운임이 올랐다고 확인된 자료를 아직 찾지 못했어요. 모든 노선에서 오른 건 유류할증료인데, 이건 합병이 아니라 기름값 때문이에요."}}, {"@type": "Question", "name": "아시아나로 예약해 둔 표는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "그대로 탈 수 있어요. 예약번호도 바뀌지 않아요. 다만 편명이 OZ에서 KE로 바뀌었고, 체크인 카운터와 라운지도 대한항공 것을 써요. 인천공항에서는 제2터미널로 가면 돼요."}}, {"@type": "Question", "name": "저가항공이 늘 더 싼가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 특가 표에는 부치는 짐이 없는 경우가 많아서 짐값을 더하면 비슷해지기도 해요. 유류할증료도 늘 싸지는 않아요. 2027년 1월 홍콩 왕복은 대한항공이 130,600원, 진에어가 약 145,800원이에요. 그래서 총액에 짐값을 더해서 비교해야 해요."}}, {"@type": "Question", "name": "유류할증료는 언제 내려가나요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 바뀌어요. 2027년 1월은 17단계로 12월(25단계)보다 8단계 낮아졌어요. 다음 달 값은 보통 그 전달 중순에 나와요. 표를 산 날 기준이라, 산 뒤에 내려가도 돌려받지 못하고 올라가도 더 내지 않아요."}}, {"@type": "Question", "name": "아시아나 마일리지는 없어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 10년 동안 따로 남아 있고, 예전 아시아나 공제표대로 대한항공 비행기에 쓸 수 있어요. 대한항공 마일리지로 바꾸면 비행기를 타서 모은 건 1마일이 1마일, 카드처럼 제휴로 모은 건 1마일이 0.82마일이 돼요."}}]}</script>
+    <p class="hint srcs">공식 자료: <a href="https://news.koreanair.com/?p=34478" target="_blank" rel="noopener">대한항공 통합 출범 안내</a> · <a href="https://kr.img.news.koreanair.com/wp-content/uploads/2026/10/2026%EB%85%84-3%EB%B6%84%EA%B8%B0-%EC%9E%A0%EC%A0%95-%EC%8B%A4%EC%A0%81-IR-%EC%9E%90%EB%A3%8C.pdf" target="_blank" rel="noopener">대한항공 3분기 실적</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796155" target="_blank" rel="noopener">국가데이터처 12월 소비자물가</a> · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156781685" target="_blank" rel="noopener">공정위 마일리지 통합안 승인</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148957555" target="_blank" rel="noopener">국토교통부 대체 항공사 선정</a><br>유류할증료: <a href="https://airtravelinfo.kr/info_etc/10954963" target="_blank" rel="noopener">2027년 1월</a>·<a href="https://airtravelinfo.kr/info_etc/10949702" target="_blank" rel="noopener">2026년 12월</a>·<a href="https://airtravelinfo.kr/info_etc/1739920" target="_blank" rel="noopener">2026년 1월</a> 항공사 공지 모음(항공여행)</p>
+    <p class="hint">기사: 미국 운임 <a href="https://www.seoul.co.kr/news/economy/industry/2026/12/09/20261209500132" target="_blank" rel="noopener">서울신문 12.9</a>·<a href="https://news.nate.com/view/20261224n00331" target="_blank" rel="noopener">동아일보 12.24</a>·<a href="https://news.nate.com/view/20261226n02642" target="_blank" rel="noopener">이데일리 12.26</a>, 항공편 <a href="https://biz.heraldcorp.com/article/10980468" target="_blank" rel="noopener">헤럴드경제 12.26</a>·<a href="https://news.nate.com/view/20261226n02449" target="_blank" rel="noopener">조세일보 12.26</a>, 평균 운임과 파리 값 <a href="https://m.news.nate.com/view/20261217n32074" target="_blank" rel="noopener">한국경제TV 12.17</a>, 운임 제한 <a href="https://news.nate.com/view/20220222n15775" target="_blank" rel="noopener">연합뉴스 2022.2.22</a>·<a href="https://news.nate.com/view/20261012n00278" target="_blank" rel="noopener">동아일보 10.12</a>·<a href="https://news.nate.com/view/20260825n20183" target="_blank" rel="noopener">블로터 8.25</a>, 특가 <a href="https://m.news.nate.com/view/20261212n01554" target="_blank" rel="noopener">이투데이 12.12</a>·<a href="https://biz.heraldcorp.com/article/10807011" target="_blank" rel="noopener">헤럴드경제(진에어)</a>·<a href="https://m.news.nate.com/view/20260707n23880" target="_blank" rel="noopener">제주항공 7.7</a>, 유럽 저가항공 <a href="https://airtravelinfo.kr/column/1755867" target="_blank" rel="noopener">항공여행</a>·<a href="https://news.nate.com/view/20260816n01469" target="_blank" rel="noopener">서울경제 8.16</a>, 파라타 LA <a href="https://m.news.nate.com/view/20261117n12890" target="_blank" rel="noopener">11.17</a>, 정시성 <a href="https://news.nate.com/view/20261223n15329" target="_blank" rel="noopener">국토교통부 평가 12.23</a>·<a href="https://www.motorpd.com/news/articleView.html?idxno=13201" target="_blank" rel="noopener">모터피디</a>, 진에어 통합 <a href="https://www.hankookilbo.com/news/article/A2026111210510005716" target="_blank" rel="noopener">한국일보 11.12</a><br>짐 규정: <a href="https://airtravelinfo.kr/info_etc/347" target="_blank" rel="noopener">대한항공</a>, <a href="https://www.airpremia.com/a/en/inflight/class-service/ey" target="_blank" rel="noopener">에어프레미아</a>, <a href="https://www.trinityairways.com/app/serviceInfo/contents/1148" target="_blank" rel="noopener">트리니티항공</a>, <a href="https://www.eastarjet.com/newstar/PGWIU00001" target="_blank" rel="noopener">이스타항공</a>, <a href="https://www.parataair.com/ko/contents/information/showBaggageInformation.do" target="_blank" rel="noopener">파라타항공</a></p>
+    <p class="hint">최종 업데이트: 2026-12-31</p>
+  </article>
+  <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/yen-exchange/" data-k="엔화 환전 계산기 (100엔 환율) 10만엔 바꾸면 얼마? 은행 앱·창구·트래블카드·신용카드별 원화 차이와 남은 엔화 되팔 때 손해 대출·금융"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></span><span class="ct"><span class="kicker">대출·금융</span><strong>엔화 환전 계산기 (100엔 환율)</strong><span>10만엔 바꾸면 얼마? 은행 앱·창구·트래블카드·신용카드별 원화 차이와 남은 엔화 되팔 때 손해</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/holiday-planner/" data-k="연차 꿀조합 계산기 (2027 연휴 플래너) 2027 공휴일·대체공휴일에 연차를 어디에 붙이면 가장 길게 쉬는지 계산 생활·날짜"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="ct"><span class="kicker">생활·날짜</span><strong>연차 꿀조합 계산기 (2027 연휴 플래너)</strong><span>2027 공휴일·대체공휴일에 연차를 어디에 붙이면 가장 길게 쉬는지 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/transport-cost/" data-k="교통비 비교 계산기 (택시·대리·GTX) 택시 심야할증·대리운전·지하철·GTX·자가용 비용과 출퇴근 한 달 교통비 비교 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>교통비 비교 계산기 (택시·대리·GTX)</strong><span>택시 심야할증·대리운전·지하철·GTX·자가용 비용과 출퇴근 한 달 교통비 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{const g=n<0?'-':'',t=Math.round(Math.abs(n)/1000)/10;let e=Math.floor(t/10000),r=Math.round((t-e*10000)*10)/10;if(e)r=Math.round(r);if(r>=10000){e++;r-=10000}let o='';if(e)o+=e.toLocaleString('ko-KR')+'억';if(r)o+=(o?' ':'')+r.toLocaleString('ko-KR')+'만';return g+(o||'0')+'원'};  // v17: 1억 이상은 '2억 8,170만원'처럼 표시
+// 유류할증료: 한국 출발 편도(원), 표를 산 달 기준. KE=[2026년 1월, 2026년 12월, 2027년 1월], OZ=[2026년 1월, 2026년 12월], FS=[2026년 12월, 2027년 1월]
+const FX=1325.9,KE={"a":[15000,50800,34600],"b":[24000,69500,46600],"c":[30000,97500,65300],"d":[36000,120200,81200],"e":[46500,169600,102500],"f":[76500,231000,171700],"g":[94500,336400,232900],"h":[115500,377800,256900],"k":[11000,24200,20900]},OZ={"a":[16200,57500],"b":[25000,84300],"c":[32300,111000],"d":[39700,137800],"e":[48500,164600],"x":[55900,190000],"f":[79400,270300],"g":[94100,322400],"k":[11000,24200]};
+// c: 운임 인상 제한(1 풀림, 2 남음, 0 대상 아님), L 제일 싼 표, S 중간 등급 표 (왕복 기본 운임, 만원), f 항공편
+const RT={"lax":{"n":"LA","g":"us","b":"g","o":"g","c":1,"L":[105,65],"S":[215,240]},"jfk":{"n":"뉴욕","g":"us","b":"h","o":"g","c":1,"L":[145,85],"S":[270,305],"f":["하루 3번 → 4번","오전 8시·10시, 오후 7시·9시 출발"]},"sfo":{"n":"샌프란시스코","g":"us","b":"g","o":"g","c":1,"L":[105,65],"S":[215,240]},"sea":{"n":"시애틀","g":"us","b":"g","o":"g","c":1,"L":[105,65],"S":[215,240]},"iad":{"n":"워싱턴","g":"us","b":"h","o":"","c":0,"L":[155,120],"S":[270,305],"f":["편수를 늘려요","2026년 12월 대한항공 발표"]},"hnl":{"n":"하와이","g":"us","b":"f","o":"f","c":1,"S":[185,210]},"cdg":{"n":"파리","g":"eu","b":"g","o":"g","c":1},"fco":{"n":"로마","g":"eu","b":"g","o":"g","c":1,"f":["매일 떠요","2026년 12월 대한항공 발표"]},"bcn":{"n":"바르셀로나","g":"eu","b":"g","o":"g","c":1},"lhr":{"n":"런던","g":"eu","b":"g","o":"g","c":2},"fra":{"n":"프랑크푸르트","g":"eu","b":"g","o":"g","c":1,"f":["매일 떠요","2026년 12월 대한항공 발표"]},"nrt":{"n":"도쿄","g":"jp","b":"b","o":"b","c":0},"kix":{"n":"오사카","g":"jp","b":"b","o":"b","c":0,"f":["편수를 늘려요","2026년 12월 대한항공 발표"]},"fuk":{"n":"후쿠오카","g":"jp","b":"a","o":"a","c":0,"f":["편수를 늘려요","2026년 12월 대한항공 발표"]},"cts":{"n":"삿포로","g":"jp","b":"b","o":"b","c":0},"oka":{"n":"오키나와","g":"jp","b":"b","o":"b","c":0},"bkk":{"n":"방콕","g":"as","b":"e","o":"e","c":0},"dad":{"n":"다낭","g":"as","b":"d","o":"d","c":0},"ceb":{"n":"세부","g":"as","b":"d","o":"d","c":0},"sin":{"n":"싱가포르","g":"as","b":"e","o":"x","c":0},"hkt":{"n":"푸껫","g":"as","b":"e","o":"x","c":2},"hkg":{"n":"홍콩","g":"et","b":"c","o":"c","c":0},"tpe":{"n":"타이베이","g":"et","b":"b","o":"b","c":0},"gum":{"n":"괌","g":"et","b":"e","o":"","c":2},"syd":{"n":"시드니","g":"et","b":"g","o":"g","c":2,"f":["오전 8시 · 오후 8시","예전에는 오후 7시와 8시로 몰려 있었어요"]},"cju":{"n":"제주","g":"kr","b":"k","o":"k","c":9}};
+const AL={"ap":"에어프레미아","pa":"파라타항공","tr":"트리니티항공","jj":"제주항공","jn":"진에어","es":"이스타항공","as":"알래스카항공","va":"버진애틀랜틱","xx":"다른 항공사"},LC={"lax":["ap","pa"],"jfk":["ap"],"sfo":["ap"],"sea":["as"],"iad":["ap"],"hnl":["ap"],"cdg":["tr"],"fco":["tr"],"bcn":["tr"],"lhr":["va"],"fra":[],"nrt":["ap","jj","jn","es","tr","pa"],"kix":["jn","jj","es","tr","pa"],"fuk":["jn","jj","es","tr"],"cts":["ap","jj","jn","es","tr"],"oka":["jj","jn","es","tr"],"bkk":["ap","jj","jn","es","tr"],"dad":["jj","jn","es","tr","pa"],"ceb":["jj","jn","tr"],"sin":["jj","tr"],"hkt":["tr"],"hkg":["ap","jj","jn","es","tr"],"tpe":["jj","jn","tr"],"gum":["jj","jn","tr"],"syd":["tr"],"cju":["jj","jn","es","tr","pa"]};
+const USD=["ap","pa","jj","jn","es"],FS={"ap":{"nrt":[45,0],"hkg":[59,0],"bkk":[99,0],"hnl":[173,0],"lax":[218,0],"sfo":[218,0],"jfk":[273,0],"iad":[273,0]},"pa":{"kix":[34,23],"nrt":[47,31],"dad":[81,55],"lax":[230,155]},"jj":{"fuk":[40,27],"nrt":[51,34],"kix":[51,34],"cts":[51,34],"oka":[51,34],"tpe":[51,34],"hkg":[61,41],"dad":[73,49],"ceb":[73,49],"bkk":[82,56],"gum":[82,56],"sin":[95,64]},"jn":{"fuk":[34,23],"kix":[34,23],"nrt":[50,33],"cts":[50,33],"oka":[50,33],"tpe":[50,33],"hkg":[81,55],"dad":[88,60],"bkk":[88,60],"ceb":[88,60],"gum":[88,60]},"es":{"fuk":[40,27],"nrt":[51,34],"kix":[51,34],"cts":[51,34],"oka":[51,34],"hkg":[61,41],"dad":[73,49],"bkk":[82,56]},"tr":{"fuk":[40100,26700],"kix":[40100,26700],"nrt":[69600,46600],"cts":[69600,46600],"oka":[69600,46600],"tpe":[69600,46600],"hkg":[86900,58600],"bkk":[112400,76000],"dad":[112400,76000],"gum":[112400,76000],"ceb":[112400,76000],"hkt":[121700,81300],"sin":[121700,81300],"cdg":[272900,182600],"fco":[272900,182600],"bcn":[272900,182600],"syd":[272900,182600]}};
+const NOTE={"sale":"에어프레미아가 12월 20일까지 판 크리스마스 특가 총액","paris":"2026년 7월에 조사한 10월 출발 월평균 최저가(한국경제TV)"},EXK={"cdg":[1440000,"paris"]},EXL={"lax":{"ap":[1006500,"sale"]},"jfk":{"ap":[1109300,"sale"]},"sfo":{"ap":[1058500,"sale"]},"hnl":{"ap":[838300,"sale"]},"nrt":{"ap":[274400,"sale"]},"hkg":{"ap":[349600,"sale"]},"bkk":{"ap":[472800,"sale"]},"cts":{"ap":[407500,"sale"]},"cdg":{"tr":[790000,"paris"]}};
+const line=(a,b,c)=>'<div class="line"><span>'+a+(c?'<em>'+c+'</em>':'')+'</span><b>'+b+'</b></div>';
+const n=id=>Math.max(0,+$(id).value||0);
+const sg=v=>(v>0?'+':v<0?'−':'')+won(Math.abs(v));
+const ga=s=>{const c=s.charCodeAt(s.length-1);return s+(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이':'가')};
+const set=(ok,t)=>{const st=$('o-status');st.className='status '+(ok?'ok':'warn');st.textContent=t};
+const fsk=(al,r,i)=>{const v=(FS[al]||{})[r];if(!v||!v[i])return 0;return USD.includes(al)?Math.round(v[i]*2*FX/100)*100:v[i]*2};
+let mode='up',curR='',curA='';
+function up(){
+  const r=RT[$('rt').value],P=ppl(),m=+$('mon').value,k=KE[r.b],X=2*P,want=$('was').value==='oz',oz=want&&!!r.o,z=r.o?OZ[r.o]:null;
+  const now=k[m]*X,k0=k[0]*X,old=oz?z[0]*X:k0,d=now-old,R=[];let s;
+  $('o-lab').textContent='1년 전보다 오른 유류할증료';$('o-main').textContent=sg(d);
+  R.push(line('지금 유류할증료',won(now),(m===2?'2027년 1월':'2026년 12월')+'에 살 때 · 1년 전 '+(oz?'아시아나 ':'')+won(old)));
+  if(oz){const e=(k[1]-z[1])*X;
+    R.push(line('그중 대한항공으로 바뀐 몫',sg(e)||'0원','같은 12월 표 · 아시아나 '+won(z[1]*X)+', 대한항공 '+won(k[1]*X)));
+    s=e>0?'대한항공으로 바뀌면서 '+won(e)+' 비싸졌어요. 나머지는 기름값이 오른 몫이에요.':e<0?'대한항공으로 바뀐 건 오히려 '+won(-e)+' 이득이에요. 오른 건 기름값 때문이에요.':'항공사가 바뀐 영향은 없어요. 오른 건 기름값 때문이에요.';
+  }else if(r.S){
+    s='이건 기름값 때문이에요. 합병 무렵 기본 운임은 '+(r.L?'제일 싼 표가 '+(r.L[0]-r.L[1])+'만원 내렸고, 중간 등급 표는 '+(r.S[1]-r.S[0])+'만원 올랐어요.':'중간 등급 표가 '+(r.S[1]-r.S[0])+'만원 올랐고, 제일 싼 표(Q)가 새로 생겼어요.');
+    const f=(v,w)=>'기본 운임 '+v[0]+'만 → '+v[1]+'만원('+w+')에 오른 유류할증료를 더한 값';
+    if(r.L)R.push(line('제일 싼 표(Q)는 모두 합쳐',sg((r.L[1]-r.L[0])*1e4*P+d),f(r.L,'합병 날부터')));
+    R.push(line('중간 등급(S)은 모두 합쳐',sg((r.S[1]-r.S[0])*1e4*P+d),f(r.S,'12월부터')));
+  }else if(r.g==='kr')s='이건 기름값 때문이에요. 대한항공이 국내선 승객에게 1km당 받은 돈은 2026년 3분기에 1년 전보다 23.3% 늘었어요.';
+  else s='이건 기름값 때문이에요. 이 노선은 합병 뒤 기본 운임이 올랐다고 확인된 자료가 아직 없어요.';
+  if(want&&!r.o)s+=' 아시아나 값이 없는 노선이라 대한항공끼리 비교했어요.';
+  if(r.o&&r.g!=='kr')R.push(oz?line('대한항공을 타던 사람은',sg(now-k0),'1년 전 대한항공 '+won(k0)+'과 비교'):line('아시아나를 타던 사람은',sg(now-z[0]*X),'1년 전 아시아나 '+won(z[0]*X)+'과 비교'));
+  if(r.g==='us'||r.g==='eu')R.push(line('두 항공사 평균 운임','대한항공이 '+(r.g==='us'?'28.4':'24.0')+'%↑','2025년 '+(r.g==='us'?'미국':'유럽')+' 노선, 거리를 맞춰 비교'));
+  if(r.c===1)R.push(line('운임 인상 제한','풀렸어요','2026년 10월까지 차례로 풀린 노선'));
+  if(r.c===2)R.push(line('운임 인상 제한','남아 있어요','석 달 평균을 물가보다 더 못 올려요'));
+  if(r.c===0)R.push(line('운임 인상 제한','대상 아님','처음부터 제한이 없던 노선'));
+  if(r.f)R.push(line('항공편',r.f[0],r.f[1]));
+  if(r.g==='kr')R.push(line('국내선 좌석','−17.4%','대한항공 2026년 3분기, 1년 전과 비교'));
+  set(d<=0,s);$('o-lines').innerHTML=R.join('');
+}
+function vs(){
+  const id=$('rt').value,r=RT[id],P=ppl(),a=$('al').value||'xx',nm=AL[a],ke=n('ke'),lc=n('lc'),bag=n('bag'),tot=lc+bag,d=(ke-tot)*P,R=[];
+  const put=(l,v)=>{$('o-lab').textContent=l;$('o-main').textContent=v};
+  if(ke&&lc){const pc=Math.round(Math.abs(ke-tot)/ke*100);
+    put(d>0?ga(nm)+' 이만큼 싸요':d<0?'대한항공이 이만큼 싸요':'두 표 값이 똑같아요',won(Math.abs(d)));
+    if(d<0)set(1,'이번에는 대한항공이 나아요. 저가항공이라고 늘 싼 건 아니에요.');
+    else if(pc<5)set(1,'차이가 '+pc+'%로 작아요. 출발 시간이 좋거나 짐이 많으면 대한항공도 괜찮아요.');
+    else set(1,ga(nm)+' '+pc+'% 싸요. '+tip(a,r,id));
+    R.push(line('대한항공',won(ke*P),P>1?'1명 '+won(ke):'왕복 총액'));
+    R.push(line(nm,won(tot*P),'표 '+won(lc)+' + 짐 '+won(bag)+(P>1?' (1명)':'')));
+    if(d>0)R.push(line('짐값이 이보다 싸면 이득',won(ke-lc),'1명 왕복 · 넘으면 대한항공이 싸요'));
+  }else if(lc){put('대한항공이 이보다 비싸면 이득',won(tot*P));set(1,'대한항공이 이 값보다 비싸면 '+ga(nm)+' 이득이에요. 대한항공 앱에서 같은 날짜 왕복 총액을 찾아 넣어 보세요.');
+    R.push(line(nm,won(tot*P),'표 '+won(lc)+' + 짐 '+won(bag)+(P>1?' (1명)':'')));
+  }else if(ke){put('이보다 싼 표면 '+nm+' 이득',won(Math.max(0,ke-bag)*P));set(1,'짐값을 뺀 표값이 이보다 싸면 '+ga(nm)+' 이득이에요. '+nm+' 앱에서 같은 날짜 왕복 총액을 찾아 넣어 보세요.');
+    R.push(line('대한항공',won(ke*P),P>1?'1명 '+won(ke):'왕복 총액'));
+  }else{put('두 항공사 값을 넣어 주세요','–');set(0,'항공사 앱에서 같은 날짜로 찾은 왕복 총액을 넣으면 비교해 드려요.')}
+  const i=fsk(a,id,1)?1:0,f=fsk(a,id,i),kf=KE[r.b][i?2:1]*2;
+  if(f){const g=kf-f;R.push(line('유류할증료만 보면',g>0?won(g)+' 적음':g<0?won(-g)+' 많음':'똑같음',(i?'2027년 1월':'2026년 12월')+' 왕복 1명 · 대한항공 '+won(kf)+', '+nm+' '+(USD.includes(a)?'약 ':'')+won(f)))}
+  $('o-lines').innerHTML=R.join('');
+}
+const tip=(a,r,id)=>a==='ap'?(r.g==='us'?'2026년 상반기 정시성 평가에서 미국 노선 1위였어요.':'짐은 라이트 표 15kg, 스탠다드 표 23kg이에요.'):
+  a==='tr'?(r.g==='eu'?'다만 겨울에는 주 2~3번만 떠요. 돌아오는 날까지 맞는지 보세요.':'제일 싼 표는 부치는 짐이 없으니 짐값을 꼭 넣으세요.'):
+  a==='pa'?(id==='lax'?'2027년 5월 1일부터 뜨는 노선이에요.':'같은 날짜, 같은 조건인지 확인하세요.'):
+  a==='jn'?'특가 표에도 짐 15kg이 들어 있어요.':a==='jj'||a==='es'?'특가 표는 부치는 짐이 없으니 짐값을 넣었는지 확인하세요.':'같은 날짜, 같은 조건인지 확인하세요.';
+const bagTip=(a,r)=>a==='ap'?(r.g==='us'?'에어프레미아 라이트 표는 23kg 1개, 스탠다드 표는 2개까지 무료예요.':'에어프레미아 라이트 표는 15kg, 스탠다드 표는 23kg까지 무료예요.'):
+  a==='tr'?(r.g==='eu'?'트리니티항공 이벤트 표는 15kg, 나머지는 23kg까지 무료예요.':'트리니티항공은 표 종류에 따라 0~20kg이 무료예요.'):
+  a==='pa'?(r.g==='us'?'파라타항공 특가 표는 23kg 1개, 나머지는 2개까지 무료예요.':'파라타항공은 표 종류에 따라 달라요.'):
+  a==='jn'?'진에어는 특가 표도 15kg까지 무료예요.':
+  a==='jj'?'제주항공 특가 표는 부치는 짐이 없어요.'+(r.g==='jp'?' 일본은 15kg을 미리 사면 왕복 약 8만원이에요. 짐을 안 부치면 0을 넣으세요.':' 짐을 부치면 왕복 요금을 넣으세요.'):
+  a==='es'?'이스타항공 특가 표는 부치는 짐이 없어요.'+(r.g==='jp'?' 일본은 15kg을 미리 사면 왕복 약 9만원이에요. 짐을 안 부치면 0을 넣으세요.':' 짐을 부치면 왕복 요금을 넣으세요.'):'짐을 부칠 때 돈을 더 내면 왕복 요금을 넣으세요.';
+const ppl=()=>Math.min(9,Math.max(1,Math.round(+$('ppl').value)||1));
+const list=r=>[...LC[r],'xx'];
+const exl=(r,a)=>(EXL[r]||{})[a];
+function opts(){const r=$('rt').value;$('al').innerHTML=list(r).map(a=>'<option value="'+a+'">'+AL[a]+'</option>').join('');curR=r;$('ke').value=EXK[r]?EXK[r][0]:''}
+function fill(){const r=$('rt').value,a=$('al').value||list(r)[0],e=exl(r,a);curA=a;$('lc').value=e?e[0]:'';$('bag').value=RT[r].g==='jp'&&a==='jj'?80000:RT[r].g==='jp'&&a==='es'?90000:0}
+function calc(){
+  if(!RT[$('rt').value])go('lax');if(!$('al').value)$('al').value=curA;
+  if($('rt').value!==curR){opts();fill()}else if($('al').value!==curA)fill();
+  const id=$('rt').value,r=RT[id],a=$('al').value||'xx';
+  document.querySelectorAll('[data-only]').forEach(e=>{e.hidden=e.dataset.only!==mode});
+  $('o-sub').textContent=r.n+' 왕복 · '+ppl()+'명';
+  if(mode==='up'){$('ex').textContent='유류할증료는 표를 산 날 기준이에요. 언제 타는지는 상관없어요.';up();return}
+  $('ke-h').textContent=r.g==='us'?'짐 23kg 2개까지 무료예요. 싼 표는 1개일 수 있어요.':r.g==='kr'?'유류할증료와 공항이용료를 넣은 총액이에요.':'짐 23kg 1개까지 무료예요.';
+  $('bag-h').textContent=r.g==='kr'?'국내선 짐은 항공사와 표 종류에 따라 달라요. 돈을 더 내면 왕복 요금을 넣으세요.':bagTip(a,r);
+  const N=[...new Set([EXK[id],exl(id,a)].filter(Boolean).map(x=>NOTE[x[1]]))];
+  $('ex').textContent=N.length?'예시 값은 '+N.join(', ')+'이에요. 값은 날마다 달라지니 앱에서 찾은 값으로 바꿔 보세요.':'항공사 앱에서 같은 날짜로 찾은 왕복 총액(유류할증료·세금 포함)을 넣어 주세요.';
+  vs();
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',calc);e.addEventListener('change',calc)});
+// 되돌리기: 노선을 먼저 맞춰 둬야 항공사 목록과 값이 제자리로 돌아와요
+let prev=null;const go=(r,al)=>{$('rt').value=r;opts();if(al&&list(r).includes(al))$('al').value=al;fill()};
+$('reset').addEventListener('click',()=>{prev=[$('rt').value,$('al').value];$('ppl').value='1';$('was').value='ke';$('mon').value='2';go('lax');calc()});
+$('undo').addEventListener('click',e=>{if(prev&&e.target.closest('button'))go(prev[0],prev[1])},true);
+// 공유 링크: 노선과 항공사를 먼저 맞추고, 링크에 없는 값은 비워 둬요
+{const q=new URLSearchParams(window.CQ||''),r=q.get('rt');go(RT[r]?r:'lax',q.get('al'));if(RT[r])['ke','lc','bag'].forEach(i=>{if(!q.has(i))$(i).value=''})}
+calc();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel'),btn=document.getElementById('share'),msg=document.getElementById('share-msg');if(!form||!btn)return;
+const els=[...form.querySelectorAll('input[id],select[id]')];
+const seg=()=>document.querySelector('.seg button[aria-pressed="true"]');
+const p=new URLSearchParams(CQ);
+if(els.some(e=>p.has(e.id))){
+  if(p.has('m')){const b=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===p.get('m'));if(b)b.click()}
+  els.forEach(e=>{if(!p.has(e.id))return;if(e.type==='checkbox')e.checked=p.get(e.id)==='1';else e.value=p.get(e.id)});
+  els.forEach(e=>{if(p.has(e.id)){e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
+}
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',4000)};
+btn.addEventListener('click',async()=>{
+  const q=new URLSearchParams();const s=seg();if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  els.forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  try{cqs(url)}catch(_){}
+  const t=document.querySelector('.slip .total'),title=document.querySelector('h1').textContent;
+  const text=title+(t?' · '+t.querySelector('span').textContent+' '+t.querySelector('b').textContent:'');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);say('링크를 복사했어요. 카톡이나 메신저에 붙여 넣어 보내세요.')}
+  catch(_){msg.innerHTML='';const i=document.createElement('input');i.readOnly=true;i.value=url;i.style.marginTop='6px';msg.appendChild(i);i.select();}
+});})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||!window.HTMLCanvasElement)return;
+// v29: 결과 이미지 저장 — 결과 칸을 1080px 카드 이미지로 그려서 저장·공유해요
+const row=sb.parentNode,wrap=document.createElement('div');wrap.className='share-btns';row.insertBefore(wrap,sb);wrap.appendChild(sb);
+const ib=document.createElement('button');ib.type='button';ib.className='share';ib.id='saveimg';
+ib.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></svg>결과 이미지 저장';wrap.appendChild(ib);
+sb.lastChild.textContent='결과 링크 공유';
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const slug=location.pathname.replace(/^\/|\/$/g,'')||'calqo';
+let logo=null;const li=new Image();li.onload=()=>logo=li;li.src='/assets/logo-180.png';
+// v92: 캐릭터 그림(카부장 판정·볼빵이 꼬리) — 그릴 때 불러와요
+const CQI={},cqImg=src=>CQI[src]||(CQI[src]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));
+function collect(){
+  const h=document.querySelector('h1'),s=document.querySelector('.seg button[aria-pressed="true"]'),h2=slip.querySelector('h2');
+  const d={title:txt(h),mode:s?txt(s):'',sub:h2?txt(h2.querySelector('small')):'',totals:[],status:[],lines:[],bars:[]};
+  slip.querySelectorAll('.total').forEach(t=>{if(vis(t))d.totals.push([txt(t.querySelector('span')),txt(t.querySelector('b'))])});
+  slip.querySelectorAll('.status').forEach(t=>{const x=txt(t);if(x&&vis(t))d.status.push([x,t.classList.contains('warn')])});
+  slip.querySelectorAll('.bar i').forEach(i=>{if(vis(i.parentNode))d.bars.push(Math.max(0,Math.min(100,parseFloat(i.style.width)||0)))});
+  slip.querySelectorAll('.line').forEach(l=>{if(!vis(l))return;const sp=l.querySelector('span'),b=l.querySelector(':scope>b');const v=txt(b);if(!v)return;
+    d.lines.push([txt(sp),sp&&sp.querySelector('em')?sp.querySelector('em').textContent.trim():'',v])});
+  d.lines=d.lines.slice(0,12);
+  const sy=slip.querySelector('.cq-say');if(sy&&!sy.hidden&&vis(sy)){const im=sy.querySelector('img');d.say={name:txt(sy.querySelector('.cq-n')),text:txt(sy.querySelector('.cq-t')),src:im?im.getAttribute('src'):''}}
+  return d}
+function render(d){
+  const W=1080,P=64,F=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas'),x=c.getContext('2d');
+  const C={bg:'#fffaf7',card:'#ffffff',ink:'#111827',ink2:'#4b5563',ink3:'#6b7280',acc:'#c4512f',brand:'#e56a48',soft:'#fdeee8',line:'#eee3de',ok:'#15803d',warn:'#b45309'};
+  const fnt=(w,s)=>w+' '+s+'px '+F;
+  const wrap=(t,f,mw)=>{x.font=f;const out=[];let cur='';for(const ch of t.split(/(\s+)/)){const tt=cur+ch;if(x.measureText(tt).width<=mw||!cur.trim()){cur=tt;while(x.measureText(cur).width>mw){let i=cur.length;while(i>1&&x.measureText(cur.slice(0,i)).width>mw)i--;out.push(cur.slice(0,i));cur=cur.slice(i)}}else{out.push(cur.trim());cur=ch.trim()}}if(cur.trim())out.push(cur.trim());return out};
+  const rr=(x0,y0,w,h,r,fill)=>{x.beginPath();x.moveTo(x0+r,y0);x.arcTo(x0+w,y0,x0+w,y0+h,r);x.arcTo(x0+w,y0+h,x0,y0+h,r);x.arcTo(x0,y0+h,x0,y0,r);x.arcTo(x0,y0,x0+w,y0,r);x.closePath();x.fillStyle=fill;x.fill()};
+  function pass(draw){let y=P;const T=(t,f,col,X,Y,al)=>{if(!draw)return;x.font=f;x.fillStyle=col;x.textAlign=al||'left';x.textBaseline='top';x.fillText(t,X,Y)};
+    // 머리
+    if(draw&&logo)x.drawImage(logo,P,y,56,56);
+    T('캘코',fnt(800,32),C.ink,P+70,y+8);x.font=fnt(800,32);const lw=x.measureText('캘코').width;T('calqo.kr',fnt(500,26),C.ink3,P+82+lw,y+14);
+    const dt=new Date(),ds=dt.getFullYear()+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+String(dt.getDate()).padStart(2,'0')+' 계산';T(ds,fnt(500,24),C.ink3,W-P,y+16,'right');
+    y+=96;
+    // 카드
+    const cy=y,cx=P-8,cw=W-2*(P-8);if(draw){x.save();x.shadowColor='rgba(17,24,39,.08)';x.shadowBlur=30;x.shadowOffsetY=8;rr(cx,cy,cw,d._h||10,36,C.card);x.restore()}
+    y+=48;const L=P+32,R=W-P-32,IW=R-L;
+    for(const l of wrap(d.title,fnt(800,48),IW)){T(l,fnt(800,48),C.ink,L,y);y+=64}
+    const tag=[d.mode,d.sub].filter(Boolean).join(' · ');if(tag){y+=4;for(const l of wrap(tag,fnt(600,28),IW)){T(l,fnt(600,28),C.ink3,L,y);y+=40}}
+    y+=20;
+    d.totals.forEach(([lab,val])=>{let vs=76;x.font=fnt(800,vs);while(x.measureText(val).width>IW-56&&vs>40){vs-=4;x.font=fnt(800,vs)}
+      const ll=wrap(lab,fnt(700,32),IW-56),h=40+ll.length*44+vs*1.15+36;if(draw)rr(L,y,IW,h,28,C.soft);let yy=y+36;
+      ll.forEach(l=>{T(l,fnt(700,32),C.ink,L+28,yy);yy+=44});T(val,fnt(800,vs),C.acc,L+28,yy+4);y+=h+20});
+    d.bars.forEach(p=>{if(draw){rr(L,y,IW,22,11,'#f1e7e3');if(p>0)rr(L,y,Math.max(22,IW*p/100),22,11,C.brand)}y+=44});
+    d.status.forEach(([s,w])=>{const ll=wrap(s,fnt(600,28),IW-48),h=ll.length*42+36;if(draw)rr(L,y,IW,h,22,w?'#fdf3e4':'#e9f6ee');let yy=y+18;ll.forEach(l=>{T(l,fnt(600,28),w?C.warn:C.ok,L+24,yy);yy+=42});y+=h+20});
+    if(d.lines.length){y+=6;d.lines.forEach(([lab,em,val],i)=>{x.font=fnt(700,32);let vw=Math.min(x.measureText(val).width,IW*.55);
+      const ll=wrap(lab,fnt(500,30),IW-vw-28),el=em?wrap(em,fnt(500,23),IW-vw-28):[];const h=Math.max(ll.length*42+el.length*32,42)+36;
+      let yy=y+18;ll.forEach(l=>{T(l,fnt(500,30),C.ink2,L,yy);yy+=42});el.forEach(l=>{T(l,fnt(500,23),C.ink3,L,yy);yy+=32});
+      let vs=32;x.font=fnt(700,vs);while(x.measureText(val).width>IW*.55&&vs>20){vs-=2;x.font=fnt(700,vs)}T(val,fnt(700,vs),C.ink,R,y+18+(32-vs)/2,'right');
+      y+=h;if(draw&&i<d.lines.length-1){x.fillStyle=C.line;x.fillRect(L,y,IW,2)}})}
+    if(d.say&&d.say.text){y+=28;const ah=150,aw=d.say.img?Math.round(d.say.img.width*ah/d.say.img.height):0,bx=L+(aw?aw+22:0),bw=R-bx;
+      const tl=wrap(d.say.text,fnt(700,32),bw-56),bh=Math.max(ah,24+38+tl.length*46+24);
+      if(draw){rr(bx,y,bw,bh,28,'#fff4d6');if(aw){x.beginPath();x.moveTo(bx+2,y+bh-64);x.lineTo(bx-20,y+bh-40);x.lineTo(bx+2,y+bh-30);x.closePath();x.fillStyle='#fff4d6';x.fill();x.drawImage(d.say.img,L,y+bh-ah,aw,ah)}}
+      T(d.say.name,fnt(800,26),'#a15c00',bx+28,y+24);let yy=y+62;tl.forEach(l=>{T(l,fnt(700,32),C.ink,bx+28,yy);yy+=46});y+=bh+4}
+    y+=40;d._h=y-cy;y+=40;
+    // 꼬리
+    const fy=y;if(draw)rr(P-8,fy,W-2*(P-8),132,30,C.brand);
+    if(draw&&d.foot){const fh=150,fw=Math.round(d.foot.width*fh/d.foot.height);x.drawImage(d.foot,W-P-20-fw,fy+128-fh,fw,fh)}
+    T('내 조건으로 계산해 보기',fnt(700,28),'#ffe7dd',P+24,fy+26);T('calqo.kr/'+slug,fnt(800,40),'#ffffff',P+24,fy+66);
+    y+=132+28;T('계산 결과는 참고용이에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인하세요.',fnt(500,22),C.ink3,W/2,y,'center');y+=30+P-20;return y}
+  const H=Math.ceil(pass(false));c.width=W;c.height=H;x.fillStyle=C.bg;x.fillRect(0,0,W,H);pass(true);return c}
+function modal(c,file){
+  const m=document.createElement('div');m.className='imgm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','결과 이미지');
+  const canShare=navigator.canShare&&navigator.canShare({files:[file]});
+  m.innerHTML='<div class="imgm-b"><div class="imgm-h"><b>결과 이미지</b><button type="button" class="imgm-x" aria-label="닫기">✕</button></div><div class="imgm-p"><img alt="계산 결과 이미지"></div><p class="imgm-t">저장이 안 되면 이미지를 <b>길게 눌러</b> 저장하세요.</p><div class="imgm-a"><a class="share" download></a>'+(canShare?'<button type="button" class="share imgm-s">카톡·메신저로 보내기</button>':'')+'</div></div>';
+  m.querySelector('img').src=c.toDataURL('image/png');
+  const a=m.querySelector('a[download]'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.textContent='이미지 저장하기';
+  const close=()=>{m.remove();URL.revokeObjectURL(u);document.removeEventListener('keydown',k);ib.focus()},k=e=>{if(e.key==='Escape')close()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.imgm-x'))close()});document.addEventListener('keydown',k);
+  const s=m.querySelector('.imgm-s');if(s)s.addEventListener('click',async()=>{try{await navigator.share({files:[file],title:document.title})}catch(_){}});
+  document.body.appendChild(m);m.querySelector('.imgm-x').focus()}
+ib.addEventListener('click',async()=>{ib.disabled=true;try{try{await document.fonts.ready}catch(_){}
+  const d=collect();if(!d.totals.length&&!d.lines.length){ib.disabled=false;return}
+  d.foot=await cqImg('/assets/char/hamster-happy.png');if(d.say&&d.say.src)d.say.img=await cqImg(d.say.src);
+  const c=render(d);c.toBlob(bl=>{ib.disabled=false;if(!bl)return;const t=new Date();
+    const f=new File([bl],'calqo-'+slug+'-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0')+'.png',{type:'image/png'});modal(c,f)},'image/png')}
+  catch(e){ib.disabled=false;console.error(e)}});
+})();
+</script>
+<script>
+(function(){const sb=document.getElementById('share'),slip=document.querySelector('.slip');if(!sb||!slip||document.getElementById('ks')||document.getElementById('copy'))return;
+const row=sb.closest('.share-row');if(!row)return;const form=document.querySelector('form.panel');
+const b=document.createElement('button');b.type='button';b.className='share';b.id='kk';b.textContent='카톡으로 결과 보내기';b.style.cssText='background:#fee500;border-color:#fee500;color:#191919';
+row.insertBefore(b,row.firstChild);
+// v59: 카카오 공유 SDK — 결과 숫자 제목·미리보기 이미지·'결과 보기' 버튼이 있는 카드로 보내요. SDK가 안 되면 예전 방식(공유 창·문구 복사)
+const KEY='f7f7f69141f9b1b7929ec2a96611e8b6';
+const kready=()=>{try{return!!(window.Kakao&&Kakao.isInitialized()&&Kakao.Share)}catch(_){return false}};
+(function(){if(window.Kakao){try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}return}
+  const sc=document.createElement('script');sc.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+  sc.integrity='sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka';sc.crossOrigin='anonymous';sc.async=true;
+  sc.onload=()=>{try{if(!Kakao.isInitialized())Kakao.init(KEY)}catch(_){}};document.head.appendChild(sc)})();
+const vis=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+const txt=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('em,button,.tip,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function url(){const q=new URLSearchParams();const s=document.querySelector('.seg button[aria-pressed="true"]');if(s&&s.dataset.m)q.set('m',s.dataset.m);
+  if(form)form.querySelectorAll('input[id],select[id]').forEach(e=>{if(e.type==='checkbox')q.set(e.id,e.checked?'1':'0');else if(e.value!=='')q.set(e.id,e.value)});
+  return location.origin+location.pathname+(q.toString()?'?'+q.toString():'')}
+function data(){const h=txt(document.querySelector('h1')).replace(/\s*\(.*?\)\s*$/,''),s=document.querySelector('.seg button[aria-pressed="true"]');
+  const tot=[...slip.querySelectorAll('.total')].filter(vis).map(t=>[txt(t.querySelector('span')),txt(t.querySelector('b'))]);
+  const st=[...slip.querySelectorAll('.status')].find(t=>vis(t)&&txt(t));
+  const ln=[...slip.querySelectorAll('.line')].filter(vis).slice(0,4).map(x=>{const a=x.children[0],v=x.querySelector('b');return a&&v?[txt(a),txt(v)]:null}).filter(Boolean);
+  return{h,mode:s?txt(s):'',tot,st:st?txt(st):'',ln}}
+function plain(d,u){const NL=String.fromCharCode(10),L=['[캘코 '+d.h+']'+(d.mode?' '+d.mode:'')];
+  d.tot.forEach(([a,v])=>L.push(a+': '+v));if(d.st)L.push(d.st);if(d.ln.length){L.push('');d.ln.forEach(([a,v])=>L.push('- '+a+': '+v))}
+  return L.join(NL)+NL+NL+'내 조건으로 계산해 보기 👉 '+u}
+const msg=document.getElementById('share-msg'),say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',6000)};
+async function copy(m){try{await navigator.clipboard.writeText(m);say('복사했어요. 카톡 창에 붙여 넣으세요 (컴퓨터는 Ctrl+V).')}catch(_){msg.innerHTML='';const x=document.createElement('textarea');x.value=m;x.rows=8;x.style.width='100%';msg.appendChild(x);x.select()}}
+function card(d,u){const og=document.querySelector('meta[property="og:image"]'),base=location.origin+location.pathname;
+  const t=d.tot[0],title=cut(t?t[0]+' '+t[1]:d.h,60);
+  const desc=cut(d.st||(d.ln[0]?d.ln[0][0]+' '+d.ln[0][1]:d.h),48);
+  const link={mobileWebUrl:u,webUrl:u};
+  Kakao.Share.sendDefault({objectType:'feed',content:{title,description:desc,imageUrl:og?og.content:location.origin+'/assets/logo-512.png',imageWidth:1200,imageHeight:630,link},
+    buttons:[{title:'결과 보기',link},{title:'내 조건으로 계산',link:{mobileWebUrl:base,webUrl:base}}]})}
+b.addEventListener('click',async()=>{const u=url();try{cqs(u)}catch(_){}
+  const d=data(),m=plain(d,u);
+  if(kready()){try{card(d,u);
+      if(!matchMedia('(pointer:coarse)').matches){msg.innerHTML='카카오톡 공유 창을 열었어요. 창이 안 뜨면 <button type="button" class="linkbtn">문구로 복사</button>';
+        const c=msg.querySelector('button');c.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer';c.addEventListener('click',()=>copy(m))}
+      return}catch(e){console.error(e)}}
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:m});return}catch(e){if(e.name==='AbortError')return}}
+  copy(m)});
+})();
+</script>
+<script>
+(function(){const t=document.querySelector('.slip .total'),slip=document.querySelector('.slip');if(!t||!slip||!('IntersectionObserver' in window))return;
+const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<div class="ml"><span></span><b></b></div><button type="button">결과 자세히</button>';
+document.body.appendChild(bar);document.body.classList.add('has-mbar');
+const sync=()=>{bar.querySelector('span').textContent=t.querySelector('span').textContent;bar.querySelector('b').textContent=t.querySelector('b').textContent};
+sync();new MutationObserver(sync).observe(t,{subtree:true,childList:true,characterData:true});
+bar.querySelector('button').addEventListener('click',()=>slip.scrollIntoView({behavior:'smooth',block:'start'}));
+new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:.1}).observe(slip);})();
+</script>
+<script>
+(function(){const form=document.querySelector('form.panel');if(!form)return;
+const f=v=>{const e=Math.floor(v/10000),r=Math.round((v-e*10000)*100)/100;let s='';if(e)s+=e.toLocaleString('ko-KR')+'억';if(r)s+=(s?' ':'')+r.toLocaleString('ko-KR')+'만';return(s||'0')+' 원'};
+const list=[];
+form.querySelectorAll('input[type=number]').forEach(inp=>{const lab=inp.closest('label');if(!lab)return;
+  if(!('man' in inp.dataset)&&!/\(만원\)/.test(lab.textContent))return;
+  const o=document.createElement('span');o.className='manv';o.setAttribute('aria-live','polite');inp.insertAdjacentElement('afterend',o);
+  list.push([inp,o,+(inp.dataset.warn||1e6)]);});
+const upd=()=>list.forEach(([inp,o,lim])=>{const v=parseFloat(inp.value);o.classList.remove('bad');o.textContent='';
+  if(!(v>0))return;
+  if(v<lim){o.textContent='= '+f(v);return}
+  let n=v/10000;n=inp.step==='any'?Math.round(n*100)/100:Math.round(n);
+  o.classList.add('bad');const m=document.createElement('span');m.textContent=f(v)+'이 맞나요? 원 단위로 넣으셨다면 만원 단위로 바꿔 주세요.';
+  const b=document.createElement('button');b.type='button';b.textContent=f(n)+'으로 고치기';
+  b.addEventListener('click',()=>{inp.value=n;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));inp.focus()});
+  o.append(m,b);});
+const later=()=>setTimeout(upd,0);
+form.addEventListener('input',later);form.addEventListener('change',later);form.addEventListener('click',e=>{if(e.target.closest('button'))later()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',later));
+upd();})();
+</script>
+<script>
+(function(){const dl=document.querySelector('dl.terms');if(!dl)return;
+const T={};dl.querySelectorAll('div').forEach(d=>{T[d.querySelector('dt').textContent]=d.querySelector('dd').textContent});
+const keys=Object.keys(T).sort((a,b)=>b.length-a.length);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+let cur=null;
+const close=()=>{tip.hidden=true;if(cur){cur.setAttribute('aria-expanded','false');cur.removeAttribute('aria-describedby')}cur=null};
+const open=(b,k)=>{if(cur===b){close();return}close();cur=b;b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','tip');
+  tip.textContent='';const h=document.createElement('b');h.textContent=k;tip.append(h,document.createTextNode(T[k]));tip.hidden=false;
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,vw=document.documentElement.clientWidth;
+  let x=r.left+r.width/2-w/2;x=Math.max(12,Math.min(x,vw-w-12));tip.style.left=(x+scrollX)+'px';tip.style.top=(r.bottom+8+scrollY)+'px'};
+document.querySelectorAll('.slip .line>span:first-child, form.panel label').forEach(el=>{if(el.id)return;const n=el.firstChild;if(!n||n.nodeType!==3)return;
+  const t=n.nodeValue.trim();const k=keys.find(k=>t===k||t.startsWith(k+' ')||t.startsWith(k+'('));if(!k)return;
+  const w=document.createElement('span');w.className='lt';el.insertBefore(w,n);w.appendChild(n);
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent='?';b.setAttribute('aria-label',k+' 뜻 보기');b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open(b,k)});w.appendChild(b);});
+document.addEventListener('click',e=>{if(cur&&!tip.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const b=cur;close();b.focus()}});
+document.addEventListener('input',close);
+addEventListener('resize',close);})();
+</script>
+<script>
+(function(){const r=document.getElementById('reset'),u=document.getElementById('undo'),form=document.querySelector('form.panel');if(!r||!u||!form)return;
+let snap=null,t=null;
+r.addEventListener('click',()=>{const seg=document.querySelector('.seg button[aria-pressed="true"]');
+  snap={m:seg&&seg.dataset.m,v:[...form.querySelectorAll('input[id],select[id]')].map(e=>[e,e.type==='checkbox'?e.checked:e.value])};
+  u.innerHTML='';const a=document.createElement('span');a.textContent='예시 값으로 바꿨어요';const b=document.createElement('button');b.type='button';b.textContent='취소';
+  b.addEventListener('click',()=>{if(!snap)return;if(snap.m){const x=[...document.querySelectorAll('.seg button')].find(x=>x.dataset.m===snap.m);if(x)x.click()}
+    snap.v.forEach(([e,v])=>{if(e.type==='checkbox')e.checked=v;else e.value=v});snap.v.forEach(([e])=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+    snap=null;u.hidden=true;r.focus()});
+  u.append(a,b);u.hidden=false;clearTimeout(t);t=setTimeout(()=>{u.hidden=true;snap=null},8000)},true);})();
+</script>
+<footer class="site-foot"><div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="logo" href="/"><img src="/assets/logo-48.png" alt="" width="30" height="30">캘코</a>
+    <p>직장인이 매일 마주치는 돈 계산을 공식 기준으로 정확하게 풀어 드려요.</p>
+    <p>계산 결과와 시장 정보는 참고용이며 투자 권유가 아니에요. 중요한 결정 전에는 공식 기관과 계약서를 꼭 확인해 주세요.</p>
+    <p>© 2026 캘코 calqo.kr</p>
+  </div>
+  <div class="fcols">
+    <div><h4>분류</h4><ul><li><a href="/#pay">급여·근로</a></li><li><a href="/#tax">연말정산·절세</a></li><li><a href="/#loan">대출·금융</a></li><li><a href="/#home">부동산</a></li><li><a href="/#car">자동차·교통</a></li><li><a href="/#life">생활·날짜</a></li><li><a href="/2027/">2027 달라지는 돈</a></li><li><a href="/home-money/">집 사기 돈 총정리</a></li><li><a href="/stats/">숫자로 보는 통계</a></li><li><a href="/wedding-money/">결혼 준비 돈 총정리</a></li><li><a href="/market/">오늘의 시장</a></li></ul></div>
+    <div><h4>캘코</h4><ul><li><a href="/about/">사이트 소개</a></li><li><a href="/updates/">업데이트 소식</a></li><li><a href="/terms/">이용약관·면책고지</a></li><li><a href="/privacy/">개인정보처리방침</a></li><li><a href="/contact/">문의</a></li></ul></div>
+  </div>
+</div></footer>
+<script>
+(function(){if(!window.gtag)return;var n=0,F=new Set(),P=location.pathname;function ev(e,o){try{gtag('event',e,Object.assign({calc:P},o||{}))}catch(_){}}
+function onIn(e){if(!e.isTrusted)return;var t=e.target;if(!t||!t.closest||t.closest('header,footer'))return;if(!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;n++;if(n===1)ev('calc_use');F.add(t);if(F.size===2)ev('calc_engaged')}
+document.addEventListener('input',onIn,true);document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT'&&n===0)onIn(e)},true);
+document.addEventListener('click',function(e){if(!e.isTrusted||!e.target.closest)return;var b=e.target.closest('#share,.imgm-s,.linkbtn');if(b)ev('calc_share',{how:b.id||b.className})},true)})();
+</script>
+<!-- v92 --><script>
+(function(){const slip=document.querySelector('.slip');if(!slip)return;const st=slip.querySelector('.status');if(!st)return;
+// v92: 결과 칸 글자를 읽어 캐릭터가 한 줄로 판정해요 (계산 결과 숫자로만)
+const NM={capybara:'카부장 판정',hamster:'볼빵이',cat:'냥대리'};
+const box=document.createElement('div');box.className='cq-say';box.hidden=true;
+box.innerHTML='<img alt="" width="64" height="78" decoding="async"><p class="cq-bub"><span class="cq-n"></span><span class="cq-t"></span></p>';
+const more=document.createElement('a');more.className='cq-more';more.href='/choice/';more.textContent='다른 선택 판독기 보기 →';more.hidden=true;
+st.after(box);box.after(more);
+const T=id=>{const e=document.getElementById(id);return e?e.textContent.replace(/\s+/g,' ').trim():''};
+const M=v=>{v=String(v);if(/만원|억/.test(v))return v;const n=Math.round(+v.replace(/[^\d.-]/g,''));if(!isFinite(n))return v;
+  if(n>=1e8){const e=Math.floor(n/1e8),r=Math.round(n%1e8/1e4);return e+'억'+(r?' '+r.toLocaleString()+'만원':'원')}
+  return n>=1e5?Math.round(n/1e4).toLocaleString()+'만원':n.toLocaleString()+'원'};
+const RULE=function(T,M){const s=T('o-status'),y=T('o-main'),l=T('o-lab');
+ if(s.includes('제일 싼 표가'))return['cat','normal','합병보다 기름값이 더 문제네. 미국 갈 거면 제일 싼 표(Q)부터 찾아.'];
+ if(s.startsWith('대한항공으로 바뀌면서'))return['hamster','sad','아시아나 탈 때보다 더 내야 해요… 다른 항공사도 꼭 비교해 봐요.'];
+ if(s.startsWith('대한항공으로 바뀐 건'))return['hamster','normal','할증료는 살짝 이득이에요. 그래도 표값은 꼭 비교해 봐요!'];
+ if(s.startsWith('이건 기름값')||s.startsWith('항공사가 바뀐'))return['cat','normal','합병 탓이 아니라 기름값 탓이야. 2월 할증료 나오는 거 보고 사.'];
+ if(s.startsWith('이번에는 대한항공'))return['capybara','happy','이럴 땐 대한항공이지. 마일리지도 쌓이고 말이야.'];
+ if(s.startsWith('차이가'))return['cat','normal','그 정도 차이면 시간 좋은 비행기 타. 피곤한 게 더 손해야.'];
+ if(l.includes('이만큼 싸요'))return['hamster','happy',y+'나 아꼈어요! 여행 가서 맛있는 거 더 먹어요.'];
+ if(l.includes('이득'))return['capybara','normal','앱에서 같은 날짜로 찾아보게. 총액으로 비교하는 게 기본이야.'];return null;};
+let last='';
+function run(){let r=null;try{r=RULE(T,M)}catch(e){r=null}
+  const key=r?r.join('|'):'';if(key===last)return;last=key;
+  if(!r||!r[2]){box.hidden=true;more.hidden=true;return}
+  const im=box.querySelector('img'),src='/assets/char/'+r[0]+'-'+r[1]+'.png';if(im.getAttribute('src')!==src)im.setAttribute('src',src);
+  im.alt=NM[r[0]].replace(' 판정','');box.querySelector('.cq-n').textContent=NM[r[0]];box.querySelector('.cq-t').textContent=r[2];box.hidden=false;more.hidden=false}
+new MutationObserver(ms=>{if(ms.every(m=>box.contains(m.target)||m.target===box||m.target===more))return;clearTimeout(run.t);run.t=setTimeout(run,60)})
+  .observe(slip,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','aria-pressed']});
+run();})();
+</script>
+</body>
+</html>
