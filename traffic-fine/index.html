@@ -42,8 +42,8 @@
   <header>
     <div class="crumb"><a href="/">홈</a><span>›</span><a href="/#car">자동차·교통</a></div>
     <h1>교통 과태료·벌점 계산기 (과속·주정차·음주)</h1>
-    <p class="lead">과속(고정식·후면·구간단속·암행순찰차) 과태료와 범칙금·벌점, 주정차 과태료, 음주운전 처벌과 면허 취소·결격기간, 술 종류별(소주·맥주·소맥·와인·하이볼) 깨는 시각, 벌점 누적 면허정지까지 한 번에 계산해요. 2026년 12월 기준.</p>
-    <span class="tag">승용차 기준 · 도로교통법 시행령·시행규칙 2026년 11월 기준</span>
+    <p class="lead">과속(고정식·후면·구간단속·암행순찰차) 과태료와 범칙금·벌점, 주정차 과태료, 음주운전 처벌과 면허 취소·결격기간, 술 종류별(소주·맥주·소맥·와인·하이볼) 깨는 시각, 벌점 누적 면허정지까지 한 번에 계산해요. 2027년 1월 기준.</p>
+    <span class="tag">승용차 기준 · 도로교통법 시행령·시행규칙 2027년 1월 기준</span>
   </header>
   <div class="grid">
     <form class="panel" onsubmit="return false">
@@ -64,7 +64,11 @@
         <label for="spd" data-cam="fix mob car pol">단속된 속도 (km/h)<input id="spd" type="number" inputmode="numeric" min="0" step="1" value="75"><span class="hint">고지서의 주행 속도</span></label>
         <label for="secd" data-cam="sec">구간 거리 (km)<input id="secd" type="number" inputmode="decimal" min="0" step="0.1" value="5"><span class="hint">구간단속 안내 표지판의 거리</span></label>
       </div>
-      <label for="sect" data-only="speed" data-cam="sec">구간 통과 시간 (분)<input id="sect" type="number" inputmode="decimal" min="0" step="0.1" value="5"><span class="hint">시작 카메라부터 끝 카메라까지 걸린 시간</span></label>
+      <label for="sect" data-only="speed" data-cam="sec">구간 통과 시간 (분)<input id="sect" type="number" inputmode="decimal" min="0" step="0.1" value="5"><span class="hint">시작 카메라부터 끝 카메라까지 걸린 시간 · 비우면 최소 몇 분인지 알려 드려요</span></label>
+      <div class="row2" data-only="speed" data-cam="sec">
+        <label for="secg">지금까지 달린 거리 (km)<input id="secg" type="number" inputmode="decimal" min="0" step="0.1" value="" placeholder="0"><span class="hint">중간에 빨라졌을 때만</span></label>
+        <label for="secv">그때까지 평균 속도 (km/h)<input id="secv" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="0"><span class="hint">내비에 나오는 구간 평균</span></label>
+      </div>
       <label for="place" data-only="park">세운 곳<select id="place"><option value="gen" selected>일반 금지구역 (도로·인도·버스정류소·횡단보도·교차로 모퉁이)</option><option value="fire">소화전 5m 안 (안전표지 있는 곳)</option><option value="old">노인·장애인 보호구역</option><option value="kid">어린이보호구역 (08~20시)</option><option value="dis">장애인 전용주차구역</option><option value="ev">전기차 충전구역</option></select></label>
       <div class="row2" data-only="park">
         <label style="flex-direction:row;align-items:center;gap:8px;font-weight:400"><input id="long" type="checkbox" style="width:auto"> 같은 곳에 2시간 넘게 세웠어요 (+1만원)</label>
@@ -172,7 +176,7 @@
         <tr><td>60km/h 넘게</td><td>16만원</td><td>15만원</td><td>120점</td></tr>
       </tbody>
     </table></div>
-    <p>4톤 넘는 화물차·승합차는 1만원씩 더 많아요. 초과 속도는 실제 속도가 아니라 <b>제한속도보다 얼마나 빨랐는지</b>로 따져요. 제한속도 30km/h 스쿨존을 45km/h로 지나면 15km/h 초과예요.</p>
+    <p>4톤 넘는 화물차·승합차는 1만원씩 더 많아요. 20km/h 이하로 넘겼을 때는 과태료가 똑같이 4만원이에요. 초과 속도는 실제 속도가 아니라 <b>제한속도보다 얼마나 빨랐는지</b>로 따져요. 제한속도 30km/h 스쿨존을 45km/h로 지나면 15km/h 초과예요.</p>
     </div></details>
     <details class="sec" open><summary><h2>과속 단속 방법 총정리</h2></summary><div class="sec-b">
     <p>예전처럼 '카메라 앞에서만 속도를 줄이면 된다'는 말은 이제 통하지 않아요. 카메라를 지난 뒤에 찍는 후면 카메라, 평균속도를 재는 구간단속, 같이 달리며 재는 암행순찰차까지 단속 방법이 다양해졌어요.</p>
@@ -189,12 +193,45 @@
       </tbody>
     </table></div>
     <ul>
-      <li><b>구간단속 계산법:</b> 평균속도 = 구간 거리 ÷ 통과 시간이에요. 10km 구간(제한속도 100km/h)은 6분보다 빨리 빠져나오면 과속이에요. 중간에 휴게소에 들르지 않는 한, 시작과 끝에서만 속도를 줄여도 평균이 넘으면 찍혀요.</li>
+      <li><b>구간단속 계산법:</b> 평균속도 = 구간 거리 ÷ 통과 시간이에요. 10km 구간(제한속도 100km/h)은 6분보다 빨리 빠져나오면 과속이에요. 시작과 끝에서만 속도를 줄여도 평균이 넘으면 위반이에요.</li>
       <li><b>후면 카메라:</b> 카메라를 지나자마자 다시 속도를 올리면 뒤에서 찍혀요. 카메라 앞뒤 모두 제한속도를 지켜야 해요.</li>
       <li><b>"10km/h까지는 봐준다"?</b> 법에 그런 기준은 없어요. 장비 오차를 감안해 운영할 수는 있지만 기준은 공개되지 않고, 제한속도를 1km/h라도 넘으면 과속이에요.</li>
-      <li><b>계기판과 실제 속도:</b> 차 계기판은 실제보다 조금 높게 나오는 경우가 많고, 내비게이션 속도와도 다를 수 있어요. 어느 쪽이든 제한속도 아래로 달리는 게 안전해요.</li>
+      <li><b>계기판과 실제 속도:</b> 계기판은 실제보다 느리게 보이면 안 된다고 자동차 안전기준(제110조)에 정해져 있어요. 그래서 계기판이 100km/h면 실제는 85~100km/h 사이이고, 내비게이션 속도와도 달라요. 어느 쪽이든 제한속도 아래로 달리는 게 안전해요.</li>
       <li><b>카메라 앞 급감속:</b> 뒤차와 추돌할 위험이 커요. 미리 천천히 줄이는 게 좋아요.</li>
-      <li><b>새로 늘어나는 AI 단속:</b> 2026년부터 교차로 꼬리물기를 AI 카메라로 잡는 시범 단속도 시작됐어요(승용차 과태료 5만원).</li>
+      <li><b>새로 늘어나는 AI 단속:</b> 교차로 꼬리물기를 AI 카메라로 잡는 단속이 2025년 12월 서울 강남에서 시범으로 시작됐고, 2027년부터 전국으로 늘릴 계획이에요(승용차 과태료 5만원).</li>
+    </ul>
+    </div></details>
+    <details class="sec" open><summary><h2 id="section">구간단속, 몇 분 안에 지나가면 위반일까?</h2></summary><div class="sec-b">
+    <p>구간단속은 <b>시작 지점, 끝 지점, 구간 평균</b> 세 가지 속도를 재요. 하나만 제한속도를 넘어도 위반이고, 셋 다 넘어도 과태료는 가장 많이 넘긴 것 하나만 나와요. 아래 시간보다 빨리 빠져나오면 평균속도 위반이에요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>제한속도</th><th>5km</th><th>10km</th><th>15km</th><th>20km</th></tr></thead>
+      <tbody><tr><td>80km/h</td><td>3분 45초</td><td>7분 30초</td><td>11분 15초</td><td>15분</td></tr><tr><td>90km/h</td><td>3분 20초</td><td>6분 40초</td><td>10분</td><td>13분 20초</td></tr><tr><td>100km/h</td><td>3분</td><td>6분</td><td>9분</td><td>12분</td></tr><tr><td>110km/h</td><td>2분 44초</td><td>5분 27초</td><td>8분 11초</td><td>10분 55초</td></tr><tr><td>120km/h</td><td>2분 30초</td><td>5분</td><td>7분 30초</td><td>10분</td></tr></tbody>
+    </table></div>
+    <p>승용차로 제한속도 100km/h인 10km 구간을 더 빨리 달리면 이렇게 돼요. 120km/h로 달려도 <b>1분 먼저</b> 도착할 뿐인데 과태료는 4만원이에요.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>평균 속도</th><th>과태료</th><th>먼저 도착</th><th>지나는 시간</th></tr></thead>
+      <tbody><tr><td>100km/h</td><td>없음</td><td>-</td><td>6분</td></tr><tr><td>110km/h</td><td>4만원</td><td>33초</td><td>5분 27초</td></tr><tr><td>120km/h</td><td>4만원</td><td>1분</td><td>5분</td></tr><tr><td>130km/h</td><td>7만원</td><td>1분 23초</td><td>4분 37초</td></tr><tr><td>140km/h</td><td>7만원</td><td>1분 43초</td><td>4분 17초</td></tr><tr><td>150km/h</td><td>10만원</td><td>2분</td><td>4분</td></tr><tr><td>160km/h</td><td>10만원</td><td>2분 15초</td><td>3분 45초</td></tr><tr><td>170km/h</td><td>13만원</td><td>2분 28초</td><td>3분 32초</td></tr></tbody>
+    </table></div>
+    <ul>
+      <li><b>중간에 빨라졌다면:</b> 앞 5km를 120km/h로 달렸다면 남은 5km는 85km/h 아래로 가야 평균이 100km/h를 넘지 않아요. 계산기에서 구간단속을 고르고 지금까지 달린 거리와 평균 속도를 넣으면 내 구간으로 계산해요.</li>
+      <li><b>평균의 함정:</b> 절반은 120km/h, 절반은 80km/h로 달리면 평균은 100이 아니라 96km/h예요. 느리게 달린 시간이 더 길기 때문이에요.</li>
+      <li><b>휴게소에서 쉬면?</b> 시작 지점에서 넘긴 속도는 쉬어도 그대로 남아요. 휴게소에 머문 시간을 빼고 평균을 내는 구간도 있어요.</li>
+      <li><b>평균만 맞추면 된다?</b> 2017년 죽령터널 단속 1만 3,722건 가운데 65.7%가 시작이나 끝 지점에서 넘긴 경우였어요.</li>
+    </ul>
+    </div></details>
+    <details class="sec" open><summary><h2>도로별 제한속도, 비 오면 더 느려져요</h2></summary><div class="sec-b">
+    <div class="tbl"><table>
+      <thead><tr><th>어떤 길</th><th>마른 길</th><th>비로 젖은 길</th><th>폭우·빙판</th></tr></thead>
+      <tbody><tr><td>고속도로 (편도 2차로 이상)</td><td>100km/h</td><td>80km/h</td><td>50km/h</td></tr><tr><td>고속도로 (따로 정한 구간)</td><td>최고 120km/h</td><td>96km/h</td><td>60km/h</td></tr><tr><td>고속도로 (편도 1차로)</td><td>80km/h</td><td>64km/h</td><td>40km/h</td></tr><tr><td>자동차전용도로</td><td>90km/h</td><td>72km/h</td><td>45km/h</td></tr><tr><td>주거·상업·공업지역 도로</td><td>50km/h</td><td>40km/h</td><td>25km/h</td></tr><tr><td>그 밖의 도로 (편도 2차로 이상)</td><td>80km/h</td><td>64km/h</td><td>40km/h</td></tr><tr><td>그 밖의 도로 (편도 1차로)</td><td>60km/h</td><td>48km/h</td><td>30km/h</td></tr></tbody>
+    </table></div>
+    <p>표지판에 적힌 속도가 있으면 표지판을 따라요. 비로 길이 젖거나 눈이 2cm 미만 쌓이면 20%, 100m 앞이 안 보이거나 길이 얼거나 눈이 2cm 이상 쌓이면 50%를 줄여야 해요. 1.5톤 넘는 화물차는 편도 2차로 이상 고속도로에서 80km/h(따로 정한 구간은 90km/h)예요(도로교통법 시행규칙 제19조).</p>
+    </div></details>
+    <details class="sec" open><summary><h2>구간단속은 누가 언제 만들었을까?</h2></summary><div class="sec-b">
+    <p>속도 측정기는 뜻밖에도 <b>자동차 경주 선수</b>에게서 시작됐어요. 1953년 몬테카를로 랠리에서 우승한 네덜란드 선수 모리스 가초니더스예요. 길에 고무호스 두 줄을 깔고 차가 첫째 줄과 둘째 줄을 밟는 시간 차이로 속도를 쟀고, 1958년에 측정기 회사를 세웠어요. 두 지점 사이를 지나는 시간으로 속도를 재는 점이 지금의 구간단속과 같아요.</p>
+    <p>구간단속은 1997년 말 네덜란드 고속도로 3km에서 시험했어요. 우리나라는 2003년 서울 내부순환로에서 먼저 시험했고, 2006년 서해대교 연쇄 추돌 사고 뒤인 2007년 12월 영동고속도로 둔내터널부터 실제 단속을 시작했어요. 카메라 앞에서만 속도를 줄이는 '캥거루 운전'을 막으려는 거였어요.</p>
+    <ul>
+      <li><b>사고가 줄었나요?</b> 도로교통공단이 고속도로 28개 구간을 살펴보니 설치 전후만 비교하면 사고가 42%, 반대 방향 길과 비교해 다른 영향을 빼면 31% 줄었어요(한국안전학회지, 2019년).</li>
+      <li><b>앞으로는?</b> 달리면서 재는 암행순찰차가 2022년부터 고속도로에서, 2025년부터 서울 올림픽대로·강변북로에서 단속해요. 교차로 꼬리물기를 잡는 AI 카메라는 2027년부터 전국으로 늘릴 계획이에요(경찰청 2025년 11월 발표).</li>
     </ul>
     </div></details>
     <details class="sec" open><summary><h2>주정차 과태료 (승용차)</h2></summary><div class="sec-b">
@@ -281,10 +318,10 @@
     </div></details>
 
     <h2>자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>과태료와 범칙금 중 뭘 내는 게 나아요?</summary><p>과태료는 범칙금보다 1만원쯤 비싸지만 벌점이 없어요. 사전통지 기간에 내면 20%를 깎아 줘서, 20~40km/h 과속이면 과태료 5만 6천원으로 범칙금 6만원(벌점 15점)보다 싸요.</p></details><details open><summary>구간단속은 어떻게 계산하나요?</summary><p>시작 카메라와 끝 카메라를 지난 시각으로 평균속도(구간 거리 ÷ 통과 시간)를 계산해요. 10km 구간에 제한속도 100km/h면 6분보다 빨리 빠져나올 때 과속이에요. 시작·끝 지점의 순간 속도도 따로 재요.</p></details><details open><summary>후면 단속 카메라는 뭘 찍어요?</summary><p>카메라를 지나간 차의 뒷 번호판을 찍어요. 앞 번호판이 없는 오토바이를 잡으려고 도입됐지만 승용차의 과속·신호위반도 함께 단속해서, 카메라를 지나자마자 속도를 올리면 찍힐 수 있어요.</p></details><details open><summary>과속은 10km/h까지 봐준다던데 맞나요?</summary><p>법에 정해진 기준이 아니에요. 장비 오차를 감안해 운영할 수는 있지만 공개되지 않고, 제한속도를 넘으면 과속이에요.</p></details><details open><summary>어린이보호구역 과속은 언제 더 비싸져요?</summary><p>오전 8시부터 오후 8시까지 걸리면 과태료·범칙금이 오르고 벌점은 두 배예요. 60km/h 넘게 빠르면 벌점 120점으로 한 번에 면허가 정지돼요.</p></details><details open><summary>벌점은 언제 없어져요?</summary><p>처분벌점이 40점 미만이면 마지막 위반·사고일부터 1년 동안 위반·사고가 없을 때 사라져요. 40점 미만일 때 벌점 감경 교육을 받으면 20점을 바로 줄일 수 있어요(1년에 1번).</p></details><details open><summary>혈중알코올농도 0.03% 미만이면 괜찮나요?</summary><p>형사 처벌 기준 아래일 뿐이에요. 숙취가 남아 있으면 반응이 느려지고, 시간이 지나며 수치가 오르기도 해요. 0%가 될 때까지는 운전하지 마세요.</p></details><details open><summary>음주운전 방지장치는 누가 달아야 하나요?</summary><p>5년 안에 2번 이상 음주운전을 한 사람이 결격기간 뒤 다시 면허를 따면, 결격기간과 같은 기간 동안 방지장치를 단 차만 운전할 수 있어요. 2026년 10월 24일부터 실제로 적용되기 시작했어요.</p></details><details open><summary>과태료를 안 내면 어떻게 돼요?</summary><p>납부 기한이 지나면 3%가 더 붙고, 그 뒤 매달 1.2%씩 최대 60개월까지 늘어나요. 계속 안 내면 차량 압류 같은 체납 처분을 받을 수 있어요.</p></details><details open><summary>소주 1병 마시고 몇 시간 뒤에 운전할 수 있어요?</summary><p>위드마크 평균값으로 70kg 남성은 다 마신 뒤 약 4시간 20분, 55kg 여성은 약 6시간 20분이 지나야 0%가 돼요. 사람마다 2배 넘게 차이 날 수 있으니 넉넉히 기다리세요.</p></details><details open><summary>소맥처럼 섞어 마시면 더 빨리 취하나요?</summary><p>알코올 양이 같으면 최고 농도는 비슷하지만, 탄산이 든 소맥·하이볼은 흡수가 빨라 더 빨리 취할 수 있어요. 계산기에서 소주·맥주와 다른 술을 함께 넣으면 섞어 마신 알코올 합계로 계산해요.</p></details><details open><summary>숙취해소제나 커피를 마시면 빨리 깨나요?</summary><p>아니에요. 간이 알코올을 분해하는 속도는 거의 일정해서 숙취해소제·커피·사우나로는 혈중알코올농도가 빨리 떨어지지 않아요. 시간이 지나야만 깨요.</p></details></div>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "과태료와 범칙금 중 뭘 내는 게 나아요?", "acceptedAnswer": {"@type": "Answer", "text": "과태료는 범칙금보다 1만원쯤 비싸지만 벌점이 없어요. 사전통지 기간에 내면 20%를 깎아 줘서, 20~40km/h 과속이면 과태료 5만 6천원으로 범칙금 6만원(벌점 15점)보다 싸요."}}, {"@type": "Question", "name": "구간단속은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "시작 카메라와 끝 카메라를 지난 시각으로 평균속도(구간 거리 ÷ 통과 시간)를 계산해요. 10km 구간에 제한속도 100km/h면 6분보다 빨리 빠져나올 때 과속이에요. 시작·끝 지점의 순간 속도도 따로 재요."}}, {"@type": "Question", "name": "후면 단속 카메라는 뭘 찍어요?", "acceptedAnswer": {"@type": "Answer", "text": "카메라를 지나간 차의 뒷 번호판을 찍어요. 앞 번호판이 없는 오토바이를 잡으려고 도입됐지만 승용차의 과속·신호위반도 함께 단속해서, 카메라를 지나자마자 속도를 올리면 찍힐 수 있어요."}}, {"@type": "Question", "name": "과속은 10km/h까지 봐준다던데 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "법에 정해진 기준이 아니에요. 장비 오차를 감안해 운영할 수는 있지만 공개되지 않고, 제한속도를 넘으면 과속이에요."}}, {"@type": "Question", "name": "어린이보호구역 과속은 언제 더 비싸져요?", "acceptedAnswer": {"@type": "Answer", "text": "오전 8시부터 오후 8시까지 걸리면 과태료·범칙금이 오르고 벌점은 두 배예요. 60km/h 넘게 빠르면 벌점 120점으로 한 번에 면허가 정지돼요."}}, {"@type": "Question", "name": "벌점은 언제 없어져요?", "acceptedAnswer": {"@type": "Answer", "text": "처분벌점이 40점 미만이면 마지막 위반·사고일부터 1년 동안 위반·사고가 없을 때 사라져요. 40점 미만일 때 벌점 감경 교육을 받으면 20점을 바로 줄일 수 있어요(1년에 1번)."}}, {"@type": "Question", "name": "혈중알코올농도 0.03% 미만이면 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "형사 처벌 기준 아래일 뿐이에요. 숙취가 남아 있으면 반응이 느려지고, 시간이 지나며 수치가 오르기도 해요. 0%가 될 때까지는 운전하지 마세요."}}, {"@type": "Question", "name": "음주운전 방지장치는 누가 달아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "5년 안에 2번 이상 음주운전을 한 사람이 결격기간 뒤 다시 면허를 따면, 결격기간과 같은 기간 동안 방지장치를 단 차만 운전할 수 있어요. 2026년 10월 24일부터 실제로 적용되기 시작했어요."}}, {"@type": "Question", "name": "과태료를 안 내면 어떻게 돼요?", "acceptedAnswer": {"@type": "Answer", "text": "납부 기한이 지나면 3%가 더 붙고, 그 뒤 매달 1.2%씩 최대 60개월까지 늘어나요. 계속 안 내면 차량 압류 같은 체납 처분을 받을 수 있어요."}}, {"@type": "Question", "name": "소주 1병 마시고 몇 시간 뒤에 운전할 수 있어요?", "acceptedAnswer": {"@type": "Answer", "text": "위드마크 평균값으로 70kg 남성은 다 마신 뒤 약 4시간 20분, 55kg 여성은 약 6시간 20분이 지나야 0%가 돼요. 사람마다 2배 넘게 차이 날 수 있으니 넉넉히 기다리세요."}}, {"@type": "Question", "name": "소맥처럼 섞어 마시면 더 빨리 취하나요?", "acceptedAnswer": {"@type": "Answer", "text": "알코올 양이 같으면 최고 농도는 비슷하지만, 탄산이 든 소맥·하이볼은 흡수가 빨라 더 빨리 취할 수 있어요. 계산기에서 소주·맥주와 다른 술을 함께 넣으면 섞어 마신 알코올 합계로 계산해요."}}, {"@type": "Question", "name": "숙취해소제나 커피를 마시면 빨리 깨나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 간이 알코올을 분해하는 속도는 거의 일정해서 숙취해소제·커피·사우나로는 혈중알코올농도가 빨리 떨어지지 않아요. 시간이 지나야만 깨요."}}]}</script>
+    <div class="faq"><details open><summary>과태료와 범칙금 중 뭘 내는 게 나아요?</summary><p>과태료는 범칙금보다 1만원쯤 비싸지만 벌점이 없어요. 사전통지 기간에 내면 20%를 깎아 줘서, 20~40km/h 과속이면 과태료 5만 6천원으로 범칙금 6만원(벌점 15점)보다 싸요.</p></details><details open><summary>구간단속은 어떻게 계산하나요?</summary><p>시작 카메라와 끝 카메라를 지난 시각으로 평균속도(구간 거리 ÷ 통과 시간)를 계산해요. 제한속도 100km/h면 1km에 36초라서 10km 구간은 6분보다 빨리 빠져나올 때 과속이에요. 시작·끝 지점의 순간 속도도 따로 재고, 셋 중 가장 많이 넘긴 것 하나로 과태료를 매겨요.</p></details><details open><summary>구간단속 중간에 휴게소에서 쉬면 괜찮나요?</summary><p>시작 지점에서 넘긴 속도는 쉬어도 그대로 남아요. 휴게소에 머문 시간을 빼고 평균속도를 내는 구간도 있어서, 쉬는 것으로 평균을 낮추기는 어려워요.</p></details><details open><summary>구간단속은 누가 언제 만들었나요?</summary><p>속도 측정기는 1958년 측정기 회사를 세운 네덜란드 자동차 경주 선수 모리스 가초니더스에게서 시작됐어요. 구간단속은 1997년 말 네덜란드 고속도로에서 시험했고, 우리나라는 2007년 12월 영동고속도로 둔내터널부터 실제 단속을 시작했어요.</p></details><details open><summary>후면 단속 카메라는 뭘 찍어요?</summary><p>카메라를 지나간 차의 뒷 번호판을 찍어요. 앞 번호판이 없는 오토바이를 잡으려고 도입됐지만 승용차의 과속·신호위반도 함께 단속해서, 카메라를 지나자마자 속도를 올리면 찍힐 수 있어요.</p></details><details open><summary>과속은 10km/h까지 봐준다던데 맞나요?</summary><p>법에 정해진 기준이 아니에요. 장비 오차를 감안해 운영할 수는 있지만 공개되지 않고, 제한속도를 넘으면 과속이에요.</p></details><details open><summary>어린이보호구역 과속은 언제 더 비싸져요?</summary><p>오전 8시부터 오후 8시까지 걸리면 과태료·범칙금이 오르고 벌점은 두 배예요. 60km/h 넘게 빠르면 벌점 120점으로 한 번에 면허가 정지돼요.</p></details><details open><summary>벌점은 언제 없어져요?</summary><p>처분벌점이 40점 미만이면 마지막 위반·사고일부터 1년 동안 위반·사고가 없을 때 사라져요. 40점 미만일 때 벌점 감경 교육을 받으면 20점을 바로 줄일 수 있어요(1년에 1번).</p></details><details open><summary>혈중알코올농도 0.03% 미만이면 괜찮나요?</summary><p>형사 처벌 기준 아래일 뿐이에요. 숙취가 남아 있으면 반응이 느려지고, 시간이 지나며 수치가 오르기도 해요. 0%가 될 때까지는 운전하지 마세요.</p></details><details open><summary>음주운전 방지장치는 누가 달아야 하나요?</summary><p>5년 안에 2번 이상 음주운전을 한 사람이 결격기간 뒤 다시 면허를 따면, 결격기간과 같은 기간 동안 방지장치를 단 차만 운전할 수 있어요. 2026년 10월 24일부터 실제로 적용되기 시작했어요.</p></details><details open><summary>과태료를 안 내면 어떻게 돼요?</summary><p>납부 기한이 지나면 3%가 더 붙고, 그 뒤 매달 1.2%씩 최대 60개월까지 늘어나요. 계속 안 내면 차량 압류 같은 체납 처분을 받을 수 있어요.</p></details><details open><summary>소주 1병 마시고 몇 시간 뒤에 운전할 수 있어요?</summary><p>위드마크 평균값으로 70kg 남성은 다 마신 뒤 약 4시간 20분, 55kg 여성은 약 6시간 20분이 지나야 0%가 돼요. 사람마다 2배 넘게 차이 날 수 있으니 넉넉히 기다리세요.</p></details><details open><summary>소맥처럼 섞어 마시면 더 빨리 취하나요?</summary><p>알코올 양이 같으면 최고 농도는 비슷하지만, 탄산이 든 소맥·하이볼은 흡수가 빨라 더 빨리 취할 수 있어요. 계산기에서 소주·맥주와 다른 술을 함께 넣으면 섞어 마신 알코올 합계로 계산해요.</p></details><details open><summary>숙취해소제나 커피를 마시면 빨리 깨나요?</summary><p>아니에요. 간이 알코올을 분해하는 속도는 거의 일정해서 숙취해소제·커피·사우나로는 혈중알코올농도가 빨리 떨어지지 않아요. 시간이 지나야만 깨요.</p></details></div>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "과태료와 범칙금 중 뭘 내는 게 나아요?", "acceptedAnswer": {"@type": "Answer", "text": "과태료는 범칙금보다 1만원쯤 비싸지만 벌점이 없어요. 사전통지 기간에 내면 20%를 깎아 줘서, 20~40km/h 과속이면 과태료 5만 6천원으로 범칙금 6만원(벌점 15점)보다 싸요."}}, {"@type": "Question", "name": "구간단속은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "시작 카메라와 끝 카메라를 지난 시각으로 평균속도(구간 거리 ÷ 통과 시간)를 계산해요. 제한속도 100km/h면 1km에 36초라서 10km 구간은 6분보다 빨리 빠져나올 때 과속이에요. 시작·끝 지점의 순간 속도도 따로 재고, 셋 중 가장 많이 넘긴 것 하나로 과태료를 매겨요."}}, {"@type": "Question", "name": "구간단속 중간에 휴게소에서 쉬면 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "시작 지점에서 넘긴 속도는 쉬어도 그대로 남아요. 휴게소에 머문 시간을 빼고 평균속도를 내는 구간도 있어서, 쉬는 것으로 평균을 낮추기는 어려워요."}}, {"@type": "Question", "name": "구간단속은 누가 언제 만들었나요?", "acceptedAnswer": {"@type": "Answer", "text": "속도 측정기는 1958년 측정기 회사를 세운 네덜란드 자동차 경주 선수 모리스 가초니더스에게서 시작됐어요. 구간단속은 1997년 말 네덜란드 고속도로에서 시험했고, 우리나라는 2007년 12월 영동고속도로 둔내터널부터 실제 단속을 시작했어요."}}, {"@type": "Question", "name": "후면 단속 카메라는 뭘 찍어요?", "acceptedAnswer": {"@type": "Answer", "text": "카메라를 지나간 차의 뒷 번호판을 찍어요. 앞 번호판이 없는 오토바이를 잡으려고 도입됐지만 승용차의 과속·신호위반도 함께 단속해서, 카메라를 지나자마자 속도를 올리면 찍힐 수 있어요."}}, {"@type": "Question", "name": "과속은 10km/h까지 봐준다던데 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "법에 정해진 기준이 아니에요. 장비 오차를 감안해 운영할 수는 있지만 공개되지 않고, 제한속도를 넘으면 과속이에요."}}, {"@type": "Question", "name": "어린이보호구역 과속은 언제 더 비싸져요?", "acceptedAnswer": {"@type": "Answer", "text": "오전 8시부터 오후 8시까지 걸리면 과태료·범칙금이 오르고 벌점은 두 배예요. 60km/h 넘게 빠르면 벌점 120점으로 한 번에 면허가 정지돼요."}}, {"@type": "Question", "name": "벌점은 언제 없어져요?", "acceptedAnswer": {"@type": "Answer", "text": "처분벌점이 40점 미만이면 마지막 위반·사고일부터 1년 동안 위반·사고가 없을 때 사라져요. 40점 미만일 때 벌점 감경 교육을 받으면 20점을 바로 줄일 수 있어요(1년에 1번)."}}, {"@type": "Question", "name": "혈중알코올농도 0.03% 미만이면 괜찮나요?", "acceptedAnswer": {"@type": "Answer", "text": "형사 처벌 기준 아래일 뿐이에요. 숙취가 남아 있으면 반응이 느려지고, 시간이 지나며 수치가 오르기도 해요. 0%가 될 때까지는 운전하지 마세요."}}, {"@type": "Question", "name": "음주운전 방지장치는 누가 달아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "5년 안에 2번 이상 음주운전을 한 사람이 결격기간 뒤 다시 면허를 따면, 결격기간과 같은 기간 동안 방지장치를 단 차만 운전할 수 있어요. 2026년 10월 24일부터 실제로 적용되기 시작했어요."}}, {"@type": "Question", "name": "과태료를 안 내면 어떻게 돼요?", "acceptedAnswer": {"@type": "Answer", "text": "납부 기한이 지나면 3%가 더 붙고, 그 뒤 매달 1.2%씩 최대 60개월까지 늘어나요. 계속 안 내면 차량 압류 같은 체납 처분을 받을 수 있어요."}}, {"@type": "Question", "name": "소주 1병 마시고 몇 시간 뒤에 운전할 수 있어요?", "acceptedAnswer": {"@type": "Answer", "text": "위드마크 평균값으로 70kg 남성은 다 마신 뒤 약 4시간 20분, 55kg 여성은 약 6시간 20분이 지나야 0%가 돼요. 사람마다 2배 넘게 차이 날 수 있으니 넉넉히 기다리세요."}}, {"@type": "Question", "name": "소맥처럼 섞어 마시면 더 빨리 취하나요?", "acceptedAnswer": {"@type": "Answer", "text": "알코올 양이 같으면 최고 농도는 비슷하지만, 탄산이 든 소맥·하이볼은 흡수가 빨라 더 빨리 취할 수 있어요. 계산기에서 소주·맥주와 다른 술을 함께 넣으면 섞어 마신 알코올 합계로 계산해요."}}, {"@type": "Question", "name": "숙취해소제나 커피를 마시면 빨리 깨나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 간이 알코올을 분해하는 속도는 거의 일정해서 숙취해소제·커피·사우나로는 혈중알코올농도가 빨리 떨어지지 않아요. 시간이 지나야만 깨요."}}]}</script>
     <p class="hint srcs">공식 기준 확인하기: <a href="https://www.efine.go.kr/" target="_blank" rel="noopener">경찰청 교통민원24</a> · <a href="https://www.police.go.kr/" target="_blank" rel="noopener">경찰청</a> · <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a><br>근거 법령 원문(국가법령정보센터): <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EB%B2%95" target="_blank" rel="noopener">도로교통법</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%88%EC%84%9C%EC%9C%84%EB%B0%98%ED%96%89%EC%9C%84%EA%B7%9C%EC%A0%9C%EB%B2%95" target="_blank" rel="noopener">질서위반행위규제법</a></p>
-    <p class="hint">최종 업데이트: 2026-12-19</p>
+    <p class="hint">최종 업데이트: 2027-01-02</p>
   </article>
   <section class="related"><h2>함께 쓰면 좋은 계산기</h2><div class="cards"><a class="card" href="/go-home/" data-k="술 마신 날 귀가 계산기 (택시비·대리비 미리 보기) 집까지 거리로 지금 시각 할증 넣은 택시비, 대리운전, 차 두고 택시 비교와 택시 바가지 체크 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>술 마신 날 귀가 계산기 (택시비·대리비 미리 보기)</strong><span>집까지 거리로 지금 시각 할증 넣은 택시비, 대리운전, 차 두고 택시 비교와 택시 바가지 체크</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/transport-cost/" data-k="교통비 비교 계산기 (택시·대리·GTX) 택시 심야할증·대리운전·지하철·GTX·자가용 비용과 출퇴근 한 달 교통비 비교 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>교통비 비교 계산기 (택시·대리·GTX)</strong><span>택시 심야할증·대리운전·지하철·GTX·자가용 비용과 출퇴근 한 달 교통비 비교</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="card" href="/car-tax/" data-k="자동차세 계산기 (연납·차령 경감) 1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산 자동차·교통"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></span><span class="ct"><span class="kicker">자동차·교통</span><strong>자동차세 계산기 (연납·차령 경감)</strong><span>1월 연납 할인과 차령 경감, 앞으로 10년 자동차세 계산</span></span><svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div></section>
 </main>
@@ -304,11 +341,22 @@ function lateAdd(base,m){return m>0?Math.floor(base*(0.03+0.012*Math.min(m,60))/
 function show(){document.querySelectorAll('[data-only],[data-cam]').forEach(e=>{const o=e.dataset.only||e.parentElement.closest('[data-only]').dataset.only;const on=o.split(' ').includes(mode)&&(!e.dataset.how||e.dataset.how===$('how').value)&&(!e.dataset.cam||mode!=='speed'||e.dataset.cam.split(' ').includes($('cam').value));e.style.display=on?'':'none'})}
 function out(lab,main,st,stc,rows,sub){$('o-extra').innerHTML='';$('o-lab').textContent=lab;$('o-main').textContent=main;const s=$('o-status');s.className='status '+stc;s.textContent=st;$('o-lines').innerHTML=rows.join('');$('o-sub').textContent=sub}
 const CAMT={fix:['고정식 카메라','도로 위 카메라가 지점 속도를 재요 · 차 주인에게 과태료 고지서'],mob:['이동식 카메라','옮겨 다니는 카메라 · 차 주인에게 과태료 고지서'],sec:['구간단속','시작·끝 통과 시각으로 평균속도를 재요 · 과태료 고지서'],car:['암행순찰차','달리며 앞차 속도를 재요 · 영상으로 고지서가 오거나 현장에서 세워요'],pol:['경찰관 현장 단속','운전한 사람에게 범칙금과 벌점']};
-const mmss=x=>{const t=Math.round(x*60);return Math.floor(t/60)+'분 '+(t%60)+'초'};
+const mmss=x=>{const t=Math.round(x*60),a=Math.floor(t/60),b=t%60;return (a?a+'분':'')+(a&&b?' ':'')+(b||!a?b+'초':'')};
+const r1=x=>Math.round(x*10)/10;
+let secOn=false;
+function secEx(){if($('cam').value!=='sec'||secOn)return;secOn=true;if(v('lim')===50)$('lim').value=100;if(v('secd')===5&&v('sect')===5)$('secd').value=10;
+  $('tf-ex').textContent='예시: 제한속도 100km/h인 10km 구간을 5분에 지난 승용차예요. 통과 시간을 비우면 최소 몇 분인지, 지금까지 달린 거리와 평균 속도를 넣으면 남은 길은 몇 km/h로 가야 하는지 알려 드려요. 운전 중에는 만지지 마세요.'}
 function speed(){
-  const z=$('zone').value,cam=$('cam').value,lim=v('lim'),T=SP[z],early=$('early').checked,m=Math.round(v('late')),C=CAMT[cam],rows=[];let spd;
-  if(cam==='sec'){const d=v('secd'),t=v('sect');if(!(lim>0&&d>0&&t>0)){out('구간단속','–','제한속도, 구간 거리, 통과 시간을 넣어 주세요.','warn',[],'');return}
-    spd=Math.round(d/(t/60)*10)/10;rows.push(line('구간 평균속도',spd+'km/h',d+'km를 '+t+'분에 통과'));rows.push(line('제한속도로 달리면 걸리는 시간',mmss(d/lim*60),'이보다 빨리 빠져나오면 과속'));}
+  const z=$('zone').value,cam=$('cam').value,lim=v('lim'),T=SP[z],early=$('early').checked,m=Math.round(v('late')),C=CAMT[cam],rows=[];let spd,early1='';
+  if(cam==='sec'){const d=v('secd'),t=v('sect'),g=v('secg'),gv=v('secv'),T0=lim>0?d/lim*60:0;let rest=null;
+    if(!(lim>0&&d>0)){out('구간단속','–','제한속도와 구간 거리를 넣어 주세요.','warn',[],'');return}
+    if(t>0){spd=Math.round(d/(t/60)*10)/10;rows.push(line('구간 평균속도',spd+'km/h',d+'km를 '+t+'분에 통과'))}
+    rows.push(line('위반이 안 되는 최소 시간',mmss(T0),'1km에 '+r1(3600/lim)+'초 · 이보다 빨리 빠져나오면 과속'));
+    if(t>0&&t<T0){early1=mmss(T0-t);rows.push(line('먼저 도착한 시간',early1,'제한속도로 갔을 때보다'))}
+    if(g>0&&gv>0){const q=r1(d-g),u=g/gv*60,x=u>=T0?lim:Math.min(lim,(d-g)/((T0-u)/60)),n=Math.floor(x+1e-9);
+      rest=g>=d?['–','지금까지 달린 거리가 구간 거리보다 짧아야 해요']:gv<=lim?[lim+'km/h까지','지금까지 평균이 제한속도 안이에요']:n<lim/2?['맞추기 어려워요','평균을 맞추려면 '+n+'km/h로 가야 해서 위험해요. 급하게 줄이지 말고 제한속도로 가세요']:[n+'km/h 아래로','그래야 구간 평균이 '+lim+'km/h를 넘지 않아요'];
+      rows.push(line(g>=d?'남은 길':'남은 '+q+'km는',rest[0],rest[1]))}
+    if(!(t>0)){const two=rest&&rest[0]!=='–';out(two?'남은 길은':'최소 통과 시간',two?rest[0]:mmss(T0),(two?rest[1]+'. ':'이 시간보다 빨리 빠져나오면 평균속도 위반이에요. ')+'시작·끝 카메라에서 순간 속도도 따로 재요.',two&&rest[0][0]==='맞'?'warn':'ok',rows,'제한 '+lim+'km/h · '+d+'km');return}}
   else spd=v('spd');
   if(!(lim>0)||!(spd>0)){out('과속','–','제한속도와 단속된 속도를 넣어 주세요.','warn',[],'');return}
   const ov=Math.round((spd-lim)*10)/10,zn=(z==='k'?'어린이보호구역':'일반 도로')+' · '+C[0];
@@ -329,7 +377,7 @@ function speed(){
   else if(early)rows.push(line('사전통지 기간에 내면',WON(kt*0.8),'20% 감경 · '+WON(kt*0.2)+' 아껴요'));
   rows.push(line('운전자를 밝혀 범칙금으로 내면',WON(fn),'벌점 '+(pt?pt+'점':'없음')));
   const st=pay<fn?'과태료로 내면 범칙금보다 '+WON(fn-pay)+' 싸고 벌점도 없어요.':pay>fn?'범칙금이 '+WON(pay-fn)+' 싸지만 '+(pt?'벌점 '+pt+'점이 붙어요.':'벌점은 없어요.'):'과태료와 범칙금이 같고, 과태료는 벌점이 없어요.';
-  out('내야 할 과태료',WON(pay),(cam==='car'?'암행순찰차가 그 자리에서 세웠다면 범칙금과 벌점이 나와요. ':'')+st,'ok',rows,zn+' · '+ov+'km/h 초과');
+  out('내야 할 과태료',WON(pay),(cam==='car'?'암행순찰차가 그 자리에서 세웠다면 범칙금과 벌점이 나와요. ':early1?early1+' 먼저 도착하는 대신 내는 돈이에요. ':'')+st,'ok',rows,zn+' · '+ov+'km/h 초과');
 }
 function park(){
   const P=PK[$('place').value],lg=$('long').checked&&P[2],early=$('early').checked,m=Math.round(v('late')),n=Math.max(1,Math.round(v('cnt'))||1);
@@ -403,10 +451,11 @@ const WON=n=>won(n);
 function calc(){({speed,park,dui,point})[mode]()}
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   $('tf-ex').textContent={speed:'예시: 제한속도 50km/h 도로에서 75km/h로 카메라에 찍힌 승용차예요. 단속 방법을 바꾸면 구간단속 평균속도나 현장 범칙금도 계산해요.',park:'예시: 일반 도로에 세워 둔 승용차예요. 장소를 바꿔 보세요.',dui:'예시: 혈중알코올농도 0.05%로 처음 걸린 경우예요. ‘마신 양으로 추정’을 고르면 소주·맥주·소맥·와인·하이볼을 섞어 넣고 완전히 깨는 시각도 볼 수 있어요.',point:'예시: 신호위반 1번(15점)과 과속 20~40km/h 1번(15점)이에요.'}[mode];show();calc()}));
-document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',()=>{show();calc()});e.addEventListener('change',()=>{show();calc()})});
-$('reset').addEventListener('click',()=>{const D={lim:50,spd:75,secd:5,sect:5,late:0,cnt:1,bac:0.05,soju:7,beer:0,q1:1,q2:1,wt:70,hrs:2,endt:'23:00',prev:0,n1:1,n2:1,n3:1,n4:1,mile:0},S={cam:'fix',zone:'g',place:'gen',how:'meas',d1:'none',d2:'none',sex:'m',last:'none',acc:'none',s1:'sig',s2:'sp20',s3:'none',s4:'none'};
-  Object.keys(D).forEach(k=>$(k).value=D[k]);Object.keys(S).forEach(k=>$(k).value=S[k]);$('early').checked=true;['long','ref','edu','field'].forEach(k=>$(k).checked=false);show();calc()});
+document.querySelectorAll('form.panel input,form.panel select').forEach(e=>{e.addEventListener('input',()=>{secEx();show();calc()});e.addEventListener('change',()=>{secEx();show();calc()})});
+$('reset').addEventListener('click',()=>{const D={lim:50,spd:75,secd:5,sect:5,secg:'',secv:'',late:0,cnt:1,bac:0.05,soju:7,beer:0,q1:1,q2:1,wt:70,hrs:2,endt:'23:00',prev:0,n1:1,n2:1,n3:1,n4:1,mile:0},S={cam:'fix',zone:'g',place:'gen',how:'meas',d1:'none',d2:'none',sex:'m',last:'none',acc:'none',s1:'sig',s2:'sp20',s3:'none',s4:'none'};
+  Object.keys(D).forEach(k=>$(k).value=D[k]);Object.keys(S).forEach(k=>$(k).value=S[k]);$('early').checked=true;['long','ref','edu','field'].forEach(k=>$(k).checked=false);secOn=false;show();calc()});
 const m0=new URLSearchParams(CQ).get('m');const b0=m0&&document.querySelector('.seg button[data-m="'+m0+'"]');
+if(m0==='sec'){$('cam').value='sec';secEx()}
 if(b0)b0.click();else{show();calc()}
 </script>
 <script>
